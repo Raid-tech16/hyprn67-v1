@@ -1,0 +1,119 @@
+/* HYPRN-67 design tokens (M3 CP1). One token set for all nine sections.
+   Palette A (Premium Industrial) is the spine; B (night) is reserved for immersive sections;
+   C (Engineering Editorial) uses the off-white drawing-sheet surface. State colours are reserved
+   for status and always paired with a glyph and a text label. Contrast ratios: see
+   Verification_Evidence/M3/cp1/contrast.json (measured, not assumed). */
+:root {
+  /* ---- palette A: premium industrial ---- */
+  --c-graphite: #17191c;
+  --c-gunmetal: #2a2e33;
+  --c-silver: #c8ccd1;
+  --c-offwhite: #efede8;
+  --c-copper: #b8733a;
+  --c-copper-hi: #cd8a50;      /* hover / pressed lift of the accent on dark */
+  /* ---- palette B: night (immersive only); matches the M1b render backdrop (#0E1013 measured) ---- */
+  --c-night: #0e1013;
+  --c-night-2: #121418;
+  /* ---- derived neutrals ---- */
+  --c-steel: #8b9097;          /* tertiary text on dark; meta labels */
+  --c-rule-dark: #33383e;      /* hairlines on dark */
+  --c-rule-light: #cfccc4;     /* hairlines on the drawing sheet */
+  --c-ink: #17191c;            /* text on the drawing sheet */
+  --c-ink-2: #4a4f56;          /* secondary text on the drawing sheet */
+
+  /* ---- operational state colours (reserved; never decorative) ---- */
+  --s-normal: #efede8;         /* normal operation: white */
+  --s-maint: #d99a2b;          /* maintenance / advisory: amber */
+  --s-emergency: #e0554b;      /* emergency: red */
+  --s-online: #4fb393;         /* online / confirmed: muted teal-green (D5) */
+  --s-offline: #7c828a;        /* offline / unavailable: grey */
+  /* decision outcomes reuse the semantics with text always present */
+  --d-go: var(--s-online);
+  --d-nogo: var(--s-emergency);
+  --d-need: var(--s-maint);
+
+  /* ---- semantic roles (dark default) ---- */
+  --bg: var(--c-graphite);
+  --surface: var(--c-gunmetal);
+  --text: var(--c-offwhite);
+  --text-2: var(--c-silver);
+  --text-3: var(--c-steel);
+  --rule: var(--c-rule-dark);
+  --accent: var(--c-copper);
+  --focus: var(--c-copper-hi);
+
+  /* ---- typography ---- */
+  --f-display: "Archivo SemiExpanded", "Segoe UI", system-ui, sans-serif;
+  --f-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  /* fluid scale: tuned so 1366 x 768 and 1920 x 1080 both read at a comfortable size */
+  --t-display: clamp(2.5rem, 1.2rem + 3.4vw, 5.5rem);
+  --t-h1: clamp(2rem, 1.25rem + 2vw, 3.5rem);
+  --t-h2: clamp(1.5rem, 1.1rem + 1.1vw, 2.25rem);
+  --t-h3: clamp(1.125rem, 1rem + 0.35vw, 1.375rem);
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-micro: 0.75rem;
+  --lh-tight: 1.05;
+  --lh-head: 1.15;
+  --lh-body: 1.55;
+  --track-caps: 0.12em;
+  --measure: 66ch;
+
+  /* ---- spacing (4 px base) ---- */
+  --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem; --sp-5: 1.5rem;
+  --sp-6: 2rem; --sp-7: 3rem; --sp-8: 4rem; --sp-9: 6rem; --sp-10: 8rem;
+  --gutter: clamp(1rem, 0.4rem + 2.4vw, 3rem);
+  --content-max: 88rem;
+  --section-pad: clamp(3rem, 1.5rem + 5vh, 7rem);
+
+  /* ---- shape: 18 degree ramp motif ---- */
+  --ramp-deg: 18deg;
+  --ramp-tan: 0.3249;          /* tan(18 deg) */
+  --chamfer: 0.625rem;         /* corner cut size for chamfered controls */
+  --radius: 2px;
+  --hair: 1px;
+
+  /* ---- layout chrome ---- */
+  --nav-h: 3rem;               /* reserved for the CP2 navigation bar */
+  --pitch-h: 0px;              /* presenter bar height; set from the real bar by presentation.js (0 in Explore) */
+  /* the visible frame of an immersive scene: viewport minus nav bar minus presenter bar */
+  --frame-h: calc(100vh - var(--nav-h) - var(--pitch-h));
+  --imm-pad: clamp(1.5rem, 5vh, 4.5rem);   /* breathing space inside an immersive frame */
+
+  /* ---- motion ---- */
+  --dur-1: 120ms; --dur-2: 200ms; --dur-3: 320ms; --dur-4: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---- layering ---- */
+  --z-base: 0; --z-raised: 10; --z-nav: 100; --z-drawer: 200; --z-modal: 300; --z-toast: 400;
+}
+
+@supports (height: 100svh) { :root { --frame-h: calc(100svh - var(--nav-h) - var(--pitch-h)); } }   /* svh: stable on mobile toolbars */
+@media (max-width: 899px) { :root { --nav-h: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; }
+}
+
+/* Engineering-editorial surface: the off-white drawing sheet */
+.sheet {
+  --bg: var(--c-offwhite);
+  --surface: #e4e1da;
+  --text: var(--c-ink);
+  --text-2: var(--c-ink-2);
+  --text-3: #5f646b;
+  --rule: var(--c-rule-light);
+  --accent: #9a5a26;           /* copper darkened for contrast on off-white */
+  --focus: #9a5a26;
+  --s-normal: #4a4f56;         /* "normal white" cannot read on white: neutral ink + glyph + label */
+  --s-maint: #9a6410;
+  --s-emergency: #b3261e;
+  --s-online: #1f7a5c;
+  --s-offline: #5f646b;
+  /* the outcome aliases resolve where they are declared, so they are declared again for the sheet's own state colours */
+  --d-go: var(--s-online); --d-nogo: var(--s-emergency); --d-need: var(--s-maint);
+}
+
+/* Immersive night surface */
+.night { --bg: var(--c-night); --surface: var(--c-night-2); }

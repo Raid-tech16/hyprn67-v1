@@ -1,0 +1,12 @@
+{
+  "checkpoint": "M2b CP3",
+  "date": "2026-12-15",
+  "status": "Record of computational checks run in this checkpoint. Read by the decision engine for the computational-validity dimension. Not physical, commercial or market validation.",
+  "cost_tests": {"pass": 153, "fail": 0, "harness": "07_BUSINESS_AND_TMC/cost_engine/tests/cost_tests.html"},
+  "js_python_max_rel": 1.07e-15,
+  "js_python_values_compared": 4341,
+  "engineering": {"browser_pass": 232, "browser_fail": 0, "reference_match": 34, "reference_total": 34,
+                  "note": "engine_tests.html and reference_engine.py; reference_results.json unchanged in git"},
+  "hashes": {"match": 15, "total": 15, "file": "baseline_integrity.json"},
+  "reference_independence_limitation": "The Python reference reuses the CP1 manufacturing calculation (cp1_bom_calc.py) for manufacturing cost. Deployment, lifecycle, manufacturer, target-costing and decision logic are re-implemented independently."
+}

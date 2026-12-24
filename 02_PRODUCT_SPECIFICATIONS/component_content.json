@@ -1,0 +1,1206 @@
+{
+ "dataset": "HYPRN-67 component content for the Product Explorer",
+ "revision": "M4-CP1",
+ "date": "2026-12-15",
+ "status": "Pending Director content review (M4 CP1, decision D5). Presentation content only: it adds no geometry, no engineering values used in calculation and no prices.",
+ "authority": "Identity, name, zone, layer, material, quantity, evidence and assumptions come from the frozen 03_SHARED_ASSETS/3D_Models/registry/component_registry.json at run time and are not repeated here. This file adds only: a function summary per component, its subsystem, source-stated specifications with page references, component limitations, and the Engineering Lab topic each component relates to (used from CP2).",
+ "translation_note": "SRC-03 pp. 16-21 (COMPONENT_FUNCTIONS_SOURCE.md) is machine-extracted Malay text. Summaries marked basis 'translated' are English summaries by Claude Code of that text, kept close to the original wording; consult the original PDF for tables. Summaries marked 'source_en' summarise the English text of SRC-03 pp. 2-4 (SPATIAL_LAYOUT_AND_CONSTRAINTS.md). 'registry' means the source pages do not describe the part's function and the summary states only what the registry name and evidence record say.",
+ "basis": {
+  "translated": "Source-derived summary (translated from SRC-03, Malay)",
+  "source_en": "Source-derived summary (SRC-03, English)",
+  "registry": "Registry description only: function not described in the cited source pages"
+ },
+ "subsystems": {
+  "thermal": {
+   "order": 1,
+   "label": "Thermal energy harvesting",
+   "summary": "Rail heat passes through a thermal pad, the hot base plate and a thermoelectric generator (TEG) into a copper heatsink cooled by passing traffic. PTFE breaks, foam and a partition keep that heat away from the battery and electronics."
+  },
+  "vibration": {
+   "order": 2,
+   "label": "Vibration energy harvesting",
+   "summary": "A piezoelectric cantilever with a tip mass, anchored to the base plate in the lower harvesting bay, converts traffic vibration into a small additional energy input."
+  },
+  "storage_power": {
+   "order": 3,
+   "label": "Energy storage and power management",
+   "summary": "Two power-management ICs condition the TEG and piezo outputs. A LiFePO4 cell stores energy, a supercapacitor buffers current pulses and a battery-management IC protects the cell."
+  },
+  "electronics_comms": {
+   "order": 4,
+   "label": "Electronics and communications",
+   "summary": "The main PCB carries the MCU and LoRa radio, the impact accelerometer, the light sensor, the NFC tag and reed switch for maintenance mode, behind a polycarbonate RF window."
+  },
+  "optical": {
+   "order": 5,
+   "label": "Optical and lighting assembly",
+   "summary": "A unidirectional optical pod with an 18 degree ramp holds red, amber and white LEDs behind narrow TIR lenses, a recessed anti-glare pocket and a polycarbonate impact lens."
+  },
+  "enclosure_mounting": {
+   "order": 6,
+   "label": "Enclosure and mounting",
+   "summary": "An anodised aluminium cassette, its seals and a conceptual clamp-on mount using spare guardrail perforations. The mounting concept is assumed and not structurally or road-authority approved."
+  }
+ },
+ "lab_topics": {
+  "thermal": "Thermal stack and heatsink",
+  "harvest": "Harvested energy",
+  "storage": "Storage and battery reserve",
+  "power": "Power management",
+  "optical": "Optical geometry",
+  "modes": "Operating modes and autonomy",
+  "spatial": "Spatial and engineering checks"
+ },
+ "general_limitations": [
+  "The product is a proposed concept and academic proof of concept. No prototype has been built or measured.",
+  "Modelled envelopes are axis-aligned bounds of the registry geometry. They are not manufacturing dimensions or tolerances.",
+  "IP67 is an uncertified design target (G7). Sealing, structural, crash, thermal and optical performance are not validated.",
+  "No component prices, supplier rates or BOM costs are shown in the public interface."
+ ],
+ "components": {
+  "H67-M-CLAMP-01": {
+   "subsystem": "enclosure_mounting",
+   "basis": "source_en",
+   "source": "SRC-03 p.4",
+   "function": "Rear 304 stainless-steel clamp bar on the -X side. With its pair, it grips the upper and lower W-beam lips so the cassette can be mounted without drilling new holes.",
+   "specs": [
+    [
+     "Clamp extent",
+     "X 10-110 mm, Y -18 to 108 mm (both bars)",
+     "SRC-03 p.4"
+    ]
+   ],
+   "limitations": [
+    "Conceptual mounting, Assumed (A-15). Not structurally, vibration, crash-release or road-safety validated.",
+    "Uses spare existing rail perforations only, an assumed installation condition pending engineering and road-authority approval."
+   ],
+   "lab": [
+    "spatial"
+   ],
+   "public_name": "Rear Clamp Bar (−X)"
+  },
+  "H67-M-CLAMP-02": {
+   "subsystem": "enclosure_mounting",
+   "basis": "source_en",
+   "source": "SRC-03 p.4",
+   "function": "Rear 304 stainless-steel clamp bar on the +X side, the pair of the -X bar, gripping the W-beam lips from behind.",
+   "specs": [
+    [
+     "Clamp extent",
+     "X 10-110 mm, Y -18 to 108 mm (both bars)",
+     "SRC-03 p.4"
+    ]
+   ],
+   "limitations": [
+    "Conceptual mounting, Assumed (A-15). Not structurally, vibration, crash-release or road-safety validated."
+   ],
+   "lab": [
+    "spatial"
+   ],
+   "public_name": "Rear Clamp Bar (+X)"
+  },
+  "H67-M-BOLT-01": {
+   "subsystem": "enclosure_mounting",
+   "basis": "translated",
+   "source": "SRC-03 p.17, p.4",
+   "function": "Tamper-proof Torx-pin bolts that hold the cassette and base together with the clamp bars, discouraging theft.",
+   "specs": [],
+   "limitations": [
+    "Size and positions Assumed (conceptual mounting).",
+    "Must not use, remove or load existing structural guardrail bolts (Director decision, 14 Dec 2026)."
+   ],
+   "lab": [],
+   "public_name": "Mounting Bolts"
+  },
+  "H67-M-WASH-01": {
+   "subsystem": "enclosure_mounting",
+   "basis": "translated",
+   "source": "SRC-03 p.17, p.4",
+   "function": "Nord-Lock washer pairs that resist loosening of the mounting bolts under traffic vibration.",
+   "specs": [],
+   "limitations": [
+    "Size and positions Assumed. Vibration resistance not tested."
+   ],
+   "lab": [],
+   "public_name": "Locking Washers"
+  },
+  "H67-M-INSERT-01": {
+   "subsystem": "enclosure_mounting",
+   "basis": "registry",
+   "source": "Registry (conceptual mounting)",
+   "function": "Blind captive M8 threaded inserts in the base that receive the mounting bolts. Introduced with the conceptual mounting; not described in SRC-03.",
+   "specs": [],
+   "limitations": [
+    "Assumed part, size and position."
+   ],
+   "lab": [],
+   "public_name": "Threaded Inserts"
+  },
+  "H67-I-MBUSH-01": {
+   "subsystem": "enclosure_mounting",
+   "basis": "source_en",
+   "source": "SRC-03 p.4 (rule 2)",
+   "function": "PEEK isolation sleeve at the cold-base mounting insert, so the mounting hardware does not form a metal thermal bridge around the PTFE gasket.",
+   "specs": [
+    [
+     "Rule",
+     "No continuous metal bridge may bypass the PTFE gasket",
+     "SRC-03 p.4"
+    ]
+   ],
+   "limitations": [
+    "Material class source-stated; size Assumed."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "Mounting Isolation Sleeve"
+  },
+  "H67-I-PAD-01": {
+   "subsystem": "thermal",
+   "basis": "translated",
+   "source": "SRC-03 p.16, p.3",
+   "function": "Conductive silicone pad behind Zone A only. It fills the micro air gaps between the guardrail steel and the base plate so rail heat reaches the stack.",
+   "specs": [
+    [
+     "Thickness",
+     "1.0 mm",
+     "SRC-03 p.16"
+    ],
+    [
+     "Conductivity",
+     "3.0 W/m·K",
+     "SRC-03 p.16"
+    ],
+    [
+     "Extent",
+     "X 0-58 mm (Zone A rear only)",
+     "SRC-03 p.3"
+    ]
+   ],
+   "limitations": [
+    "Y extent Assumed. Contact quality against a galvanised W-beam is not measured."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "Thermal Pad"
+  },
+  "H67-I-FOAM-01": {
+   "subsystem": "thermal",
+   "basis": "translated",
+   "source": "SRC-03 p.16, p.4",
+   "function": "Insulating silicone foam behind Zones B and C, used instead of the conductive pad so rail heat is kept away from the battery and electronics.",
+   "specs": [
+    [
+     "Thickness",
+     "1.0 mm",
+     "SRC-03 p.4"
+    ],
+    [
+     "Extent",
+     "X 58-120 mm",
+     "SRC-03 p.4"
+    ]
+   ],
+   "limitations": [
+    "Y extent Assumed. Insulating performance not measured."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "Insulating Foam"
+  },
+  "H67-S-BASE-01": {
+   "subsystem": "thermal",
+   "basis": "translated",
+   "source": "SRC-03 p.16, p.3",
+   "function": "Hot section of the Al 6061 base plate. It absorbs and spreads rail heat before it passes to the TEG.",
+   "specs": [
+    [
+     "Thickness",
+     "3.0 mm",
+     "SRC-03 p.16"
+    ],
+    [
+     "Conductivity",
+     "167 W/m·K",
+     "SRC-03 p.16"
+    ],
+    [
+     "Position",
+     "Z 1.0-4.0 mm",
+     "SRC-03 p.3"
+    ]
+   ],
+   "limitations": [
+    "Thermal behaviour modelled only by the SRC-03 one-dimensional resistance model (E04-a)."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "Base Plate, Hot Section"
+  },
+  "H67-S-BASE-02": {
+   "subsystem": "enclosure_mounting",
+   "basis": "translated",
+   "source": "SRC-03 p.16, p.3",
+   "function": "Cold section of the Al 6061 base plate under Zones B and C, separated from the hot section by the PTFE-filled thermal-break slot.",
+   "specs": [
+    [
+     "Thickness",
+     "3.0 mm",
+     "SRC-03 p.16"
+    ]
+   ],
+   "limitations": [
+    "Battery temperature limit (<55 °C) is a design intent, not a measured result."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "Base Plate, Cold Section"
+  },
+  "H67-I-SLOT-01": {
+   "subsystem": "thermal",
+   "basis": "translated",
+   "source": "SRC-03 p.16, p.3",
+   "function": "PTFE-filled thermal-break slot machined through the base plate at X = 58 mm. It stops heat spreading sideways into the storage and electronics zones.",
+   "specs": [
+    [
+     "Slot",
+     "2.5 mm, X 57.0-59.5 mm",
+     "SRC-03 p.3"
+    ]
+   ],
+   "limitations": [
+    "Lateral heat leakage is not modelled by the engine (E04-a)."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "Thermal-Break Slot"
+  },
+  "H67-I-GASK-01": {
+   "subsystem": "thermal",
+   "basis": "translated",
+   "source": "SRC-03 p.17, p.3",
+   "function": "Virgin PTFE perimeter gasket separating the aluminium outer shell from the hot base plate, so heat does not bypass the TEG. It also contributes to the IP67 seal.",
+   "specs": [
+    [
+     "Thickness",
+     "3.0 mm",
+     "SRC-03 p.17"
+    ],
+    [
+     "Conductivity",
+     "0.25 W/m·K",
+     "SRC-03 p.17"
+    ],
+    [
+     "Position",
+     "Z 4.0-7.0 mm",
+     "SRC-03 p.3"
+    ]
+   ],
+   "limitations": [
+    "The engine applies the gasket's parallel leak only in the t_PTFE = 0 demonstration case (E04-a).",
+    "IP67 sealing is an uncertified design target (G7)."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "Perimeter Gasket"
+  },
+  "H67-I-PART-01": {
+   "subsystem": "thermal",
+   "basis": "source_en",
+   "source": "SRC-03 p.3",
+   "function": "Internal insulating partition wall between the harvesting bay and the storage bay, part of the thermal isolation between Zone A and Zone B.",
+   "specs": [
+    [
+     "Wall",
+     "2.0 mm at X 58.0-60.0 mm, Y 3.0-87.0 mm",
+     "SRC-03 p.3"
+    ]
+   ],
+   "limitations": [
+    "Z span to the shell front wall Assumed."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "Insulating Partition"
+  },
+  "H67-I-BUSH-01": {
+   "subsystem": "enclosure_mounting",
+   "basis": "translated",
+   "source": "SRC-03 p.17, p.4 (rule 2)",
+   "function": "PEEK/nylon shoulder bushings at the shell-to-base interface points. Fasteners pass through them so no metal path bridges hot and cold parts.",
+   "specs": [],
+   "limitations": [
+    "Positions Assumed."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "Shoulder Bushings"
+  },
+  "H67-A-TIM1-01": {
+   "subsystem": "thermal",
+   "basis": "translated",
+   "source": "SRC-03 p.16, p.3",
+   "function": "Thermal paste between the base plate and the TEG. It fills microscopic gaps so the contact resistance stays low.",
+   "specs": [
+    [
+     "Thickness",
+     "0.1 mm",
+     "SRC-03 p.16"
+    ]
+   ],
+   "limitations": [
+    "Paste performance and ageing not measured."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "Thermal Paste, Base Side"
+  },
+  "H67-A-TEG-01": {
+   "subsystem": "thermal",
+   "basis": "translated",
+   "source": "SRC-03 p.16",
+   "function": "SP1848-27145 bismuth-telluride thermoelectric generator. It converts the temperature difference across it directly into DC electrical power.",
+   "specs": [
+    [
+     "Size",
+     "40 × 40 × 3.4 mm",
+     "SRC-03 p.16"
+    ],
+    [
+     "Seebeck coefficient α",
+     "0.0485 V/K",
+     "SRC-03 p.16"
+    ],
+    [
+     "Internal resistance",
+     "4.0 Ω",
+     "SRC-03 p.16"
+    ]
+   ],
+   "limitations": [
+    "3.4 mm is the nominal thickness, pending the manufacturer datasheet (G3); 3.8 and 4.0 mm are sensitivity cases.",
+    "Electrical output is a matched-load model result, not a measurement."
+   ],
+   "lab": [
+    "thermal",
+    "harvest"
+   ],
+   "public_name": "Thermoelectric Generator"
+  },
+  "H67-A-TIM2-01": {
+   "subsystem": "thermal",
+   "basis": "translated",
+   "source": "SRC-03 p.16, p.3",
+   "function": "Thermal paste between the TEG and the copper heatsink, keeping the cold-side contact resistance low.",
+   "specs": [
+    [
+     "Thickness",
+     "0.1 mm",
+     "SRC-03 p.16"
+    ]
+   ],
+   "limitations": [
+    "Paste performance and ageing not measured."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "Thermal Paste, Heatsink Side"
+  },
+  "H67-A-PZANC-01": {
+   "subsystem": "vibration",
+   "basis": "source_en",
+   "source": "SRC-03 p.3",
+   "function": "Anchor block that rigidly fixes the piezo cantilever to the Al 6061 base plate in the lower harvesting bay.",
+   "specs": [],
+   "limitations": [
+    "Part and size Assumed."
+   ],
+   "lab": [
+    "harvest"
+   ],
+   "public_name": "Piezo Anchor Block"
+  },
+  "H67-A-PZT-01": {
+   "subsystem": "vibration",
+   "basis": "translated",
+   "source": "SRC-03 p.17, p.3",
+   "function": "PZT-5H bimorph cantilever in a 10 mm free cavity in lower Zone A. It generates energy from traffic vibration.",
+   "specs": [
+    [
+     "Beam",
+     "50 × 15 mm",
+     "SRC-03 p.17"
+    ],
+    [
+     "Tuning",
+     "15-25 Hz with tip mass",
+     "SRC-03 p.17"
+    ]
+   ],
+   "limitations": [
+    "The engine uses a fixed source figure for daily piezo energy; there is no vibration model (E04-a).",
+    "Thickness and orientation Assumed."
+   ],
+   "lab": [
+    "harvest"
+   ],
+   "public_name": "Piezoelectric Cantilever"
+  },
+  "H67-A-PZCLP-01": {
+   "subsystem": "vibration",
+   "basis": "registry",
+   "source": "Registry (Assumed)",
+   "function": "Clamp cap holding the root of the piezo cantilever on its anchor block. Not described in SRC-03.",
+   "specs": [],
+   "limitations": [
+    "Assumed part."
+   ],
+   "lab": [
+    "harvest"
+   ],
+   "public_name": "Piezo Clamp Cap"
+  },
+  "H67-A-PZMASS-01": {
+   "subsystem": "vibration",
+   "basis": "translated",
+   "source": "SRC-03 p.17",
+   "function": "Brass or tungsten tip mass on the cantilever, used to tune its natural frequency to traffic vibration.",
+   "specs": [
+    [
+     "Target band",
+     "15-25 Hz",
+     "SRC-03 p.17"
+    ]
+   ],
+   "limitations": [
+    "Size Assumed. Frequency response not measured."
+   ],
+   "lab": [
+    "harvest"
+   ],
+   "public_name": "Piezo Tip Mass"
+  },
+  "H67-B-STAND-01": {
+   "subsystem": "storage_power",
+   "basis": "source_en",
+   "source": "SRC-03 p.3",
+   "function": "Thermally insulating standoffs that lift the battery cell holder, helping to keep the cell below 55 °C.",
+   "specs": [
+    [
+     "Design intent",
+     "Cell kept below 55 °C",
+     "SRC-03 p.3"
+    ]
+   ],
+   "limitations": [
+    "Size Assumed. Cell temperature not measured."
+   ],
+   "lab": [
+    "storage"
+   ],
+   "public_name": "Cell Standoffs"
+  },
+  "H67-B-HOLD-01": {
+   "subsystem": "storage_power",
+   "basis": "source_en",
+   "source": "SRC-03 p.3",
+   "function": "Holder for the vertical 18650 cell in the storage bay, beside the supercapacitor pack.",
+   "specs": [
+    [
+     "Height",
+     "about 72 mm",
+     "SRC-03 p.3"
+    ]
+   ],
+   "limitations": [
+    "Cross-section Assumed."
+   ],
+   "lab": [
+    "storage"
+   ],
+   "public_name": "Cell Holder"
+  },
+  "H67-B-CELL-01": {
+   "subsystem": "storage_power",
+   "basis": "translated",
+   "source": "SRC-03 p.18",
+   "function": "18650 LiFePO4 cell storing the harvested energy. The source states it is stable at guardrail temperatures and safer than Li-ion NMC.",
+   "specs": [
+    [
+     "Nominal",
+     "3.2 V, 1,500 mAh",
+     "SRC-03 p.18"
+    ],
+    [
+     "Usable energy",
+     "3,360 mWh at 70 % depth of discharge",
+     "SRC-03 p.18"
+    ],
+    [
+     "Stated temperature",
+     "up to 60 °C",
+     "SRC-03 p.18"
+    ]
+   ],
+   "limitations": [
+    "Reserve figures are theoretical: self-discharge, ageing, temperature and BMS quiescent draw are not modelled (E07-a).",
+    "Temperature stability is a source statement, not a test result."
+   ],
+   "lab": [
+    "storage",
+    "modes"
+   ],
+   "public_name": "LiFePO4 Battery Cell"
+  },
+  "H67-B-SCAP-01": {
+   "subsystem": "storage_power",
+   "basis": "translated",
+   "source": "SRC-03 p.18",
+   "function": "Low-ESR supercapacitor buffer that supplies the instantaneous current for LED pulses and the LoRa SOS burst without brown-out.",
+   "specs": [
+    [
+     "Rating",
+     "5 F, 5.5 V",
+     "SRC-03 p.18"
+    ],
+    [
+     "Temperature rating",
+     "85 °C (EDLC)",
+     "SRC-03 p.18"
+    ]
+   ],
+   "limitations": [
+    "Envelope Assumed (G4, provisional). Pulse performance not modelled or tested."
+   ],
+   "lab": [
+    "storage"
+   ],
+   "public_name": "Supercapacitor Pack"
+  },
+  "H67-C-STAND-01": {
+   "subsystem": "electronics_comms",
+   "basis": "source_en",
+   "source": "SRC-03 p.3",
+   "function": "Insulated standoffs that mount the main PCB in Zone C.",
+   "specs": [],
+   "limitations": [
+    "Size and position Assumed."
+   ],
+   "lab": [],
+   "public_name": "PCB Standoffs"
+  },
+  "H67-C-BOSS-01": {
+   "subsystem": "electronics_comms",
+   "basis": "source_en",
+   "source": "SRC-03 p.3",
+   "function": "Chassis mounting boss that rigidly couples the ADXL362 accelerometer to the structure, for clean transmission of impacts above 8 g.",
+   "specs": [],
+   "limitations": [
+    "Size and position Assumed. Impact transmission not tested."
+   ],
+   "lab": [],
+   "public_name": "Sensor Mounting Boss"
+  },
+  "H67-C-PCB-01": {
+   "subsystem": "electronics_comms",
+   "basis": "source_en",
+   "source": "SRC-03 p.3, p.19",
+   "function": "Four-layer ENIG main PCB carrying the MCU and radio, sensors, power management and LED drivers. The source also lists crystals, pull-ups, decoupling and TVS protection as passive parts.",
+   "specs": [
+    [
+     "Footprint",
+     "X 88-114 mm, Y 6-84 mm",
+     "SRC-03 p.3"
+    ]
+   ],
+   "limitations": [
+    "Z position follows the approved G1 decision; 1.6 mm thickness Assumed. No circuit design exists."
+   ],
+   "lab": [],
+   "public_name": "Main Circuit Board"
+  },
+  "H67-C-WIO-01": {
+   "subsystem": "electronics_comms",
+   "basis": "translated",
+   "source": "SRC-03 p.18, p.20",
+   "function": "Seeed Wio-E5 module (STM32WLE5JC MCU with LoRa transceiver). It runs the node and sends long-range alerts to the highway control centre gateway.",
+   "specs": [
+    [
+     "Deep sleep",
+     "6 µA",
+     "SRC-03 p.18"
+    ],
+    [
+     "Band",
+     "AS923-1 (920-923 MHz)",
+     "SRC-03 p.18"
+    ],
+    [
+     "Size",
+     "12 × 12 × 2.5 mm",
+     "Registry (source-stated size)"
+    ]
+   ],
+   "limitations": [
+    "Position Assumed. Radio range and alert timing are not tested (E02-a: timing shown as simulated)."
+   ],
+   "lab": [
+    "modes"
+   ],
+   "public_name": "LoRa Radio Module"
+  },
+  "H67-C-ANT-01": {
+   "subsystem": "electronics_comms",
+   "basis": "translated",
+   "source": "SRC-03 p.20, p.4",
+   "function": "Internal sub-GHz LoRa antenna, placed away from the aluminium so the signal is not blocked, behind the polycarbonate window with a metal keep-out of at least 5 mm.",
+   "specs": [
+    [
+     "Metal keep-out",
+     "≥ 5.0 mm",
+     "SRC-03 p.4"
+    ]
+   ],
+   "limitations": [
+    "Envelope and position Assumed. RF performance not tested."
+   ],
+   "lab": [],
+   "public_name": "LoRa Antenna"
+  },
+  "H67-C-NFC-01": {
+   "subsystem": "electronics_comms",
+   "basis": "source_en",
+   "source": "SRC-03 p.4",
+   "function": "PCB loop antenna for the ST25DV04K NFC tag, behind the Zone C window with a metal keep-out of at least 5 mm.",
+   "specs": [
+    [
+     "Metal keep-out",
+     "≥ 5.0 mm",
+     "SRC-03 p.4"
+    ]
+   ],
+   "limitations": [
+    "Envelope and position Assumed."
+   ],
+   "lab": [],
+   "public_name": "NFC Antenna"
+  },
+  "H67-C-NFCIC-01": {
+   "subsystem": "electronics_comms",
+   "basis": "translated",
+   "source": "SRC-03 p.19",
+   "function": "ST25DV04K dynamic NFC tag. A maintenance crew taps a phone at the Zone C window to switch the node to roadwork (amber) mode and mute false impact alarms.",
+   "specs": [
+    [
+     "Standby",
+     "0 µA",
+     "SRC-03 p.19"
+    ]
+   ],
+   "limitations": [
+    "Envelope and position Assumed. Operating logic is simulated (E01)."
+   ],
+   "lab": [
+    "modes"
+   ],
+   "public_name": "NFC Tag IC"
+  },
+  "H67-C-ADXL-01": {
+   "subsystem": "electronics_comms",
+   "basis": "translated",
+   "source": "SRC-03 p.19",
+   "function": "ADXL362 three-axis MEMS accelerometer, always on at micro-power. It detects impacts above 8 g and wakes the MCU.",
+   "specs": [
+    [
+     "Impact threshold",
+     "> 8 g",
+     "SRC-03 p.19"
+    ],
+    [
+     "Wake time",
+     "< 5 ms",
+     "SRC-03 p.19"
+    ]
+   ],
+   "limitations": [
+    "Threshold and sensor full-scale range pending datasheet (E01). No impact waveform has been validated."
+   ],
+   "lab": [
+    "modes"
+   ],
+   "public_name": "Accelerometer"
+  },
+  "H67-C-LUX-01": {
+   "subsystem": "electronics_comms",
+   "basis": "translated",
+   "source": "SRC-03 p.19",
+   "function": "VEML7700 I²C ambient light sensor that detects day/night and dark-rain transitions so the LEDs switch on automatically and strobe intensity is adjusted.",
+   "specs": [],
+   "limitations": [
+    "Envelope and position Assumed (under the RF window)."
+   ],
+   "lab": [
+    "modes"
+   ],
+   "public_name": "Ambient Light Sensor"
+  },
+  "H67-C-REED-01": {
+   "subsystem": "electronics_comms",
+   "basis": "translated",
+   "source": "SRC-03 p.19",
+   "function": "Sealed magnetic reed switch: a backup maintenance trigger operated with a magnet wand at the Zone C window.",
+   "specs": [
+    [
+     "Standby",
+     "0 µA",
+     "SRC-03 p.19"
+    ]
+   ],
+   "limitations": [
+    "Envelope and position Assumed."
+   ],
+   "lab": [
+    "modes"
+   ],
+   "public_name": "Maintenance Reed Switch"
+  },
+  "H67-C-DRV-01": {
+   "subsystem": "optical",
+   "basis": "translated",
+   "source": "SRC-03 p.20, p.19",
+   "function": "Three-channel MOSFET constant-current LED drivers. The MCU cannot drive bright LEDs directly; the drivers limit and control LED current by PWM.",
+   "specs": [
+    [
+     "Channels",
+     "3 (red, amber, white)",
+     "SRC-03 p.19"
+    ]
+   ],
+   "limitations": [
+    "Envelope and position Assumed. No driver design exists."
+   ],
+   "lab": [
+    "modes"
+   ],
+   "public_name": "LED Drivers"
+  },
+  "H67-C-PMIC-01": {
+   "subsystem": "storage_power",
+   "basis": "translated",
+   "source": "SRC-03 p.18",
+   "function": "TEG power-management IC (LTC3108 or AEM20940) with a 1:100 step-up transformer. It cold-starts from the TEG's millivolt output and raises it to the battery charging voltage.",
+   "specs": [
+    [
+     "Average efficiency",
+     "65 %",
+     "SRC-03 p.18"
+    ]
+   ],
+   "limitations": [
+    "LTC3108 with transformer is the provisional baseline, subject to datasheet review; AEM20940 is the alternative. Efficiency is a fixed model input (E04-a)."
+   ],
+   "lab": [
+    "power",
+    "harvest"
+   ],
+   "public_name": "Thermal Harvester PMIC"
+  },
+  "H67-C-PMIC-02": {
+   "subsystem": "storage_power",
+   "basis": "translated",
+   "source": "SRC-03 p.17",
+   "function": "LTC3588-1 piezo harvester: a low-loss full-wave rectifier and nanopower buck regulator that converts the piezo's AC output to stable DC.",
+   "specs": [],
+   "limitations": [
+    "Envelope and position Assumed."
+   ],
+   "lab": [
+    "power",
+    "harvest"
+   ],
+   "public_name": "Piezo Harvester PMIC"
+  },
+  "H67-C-BMS-01": {
+   "subsystem": "storage_power",
+   "basis": "translated",
+   "source": "SRC-03 p.18",
+   "function": "Single-cell protection and thermal-cutoff IC protecting the LiFePO4 cell from overcharge, overdischarge, short circuit and temperature extremes.",
+   "specs": [],
+   "limitations": [
+    "Quiescent draw is not included in the energy model (E07-a)."
+   ],
+   "lab": [
+    "storage"
+   ],
+   "public_name": "Battery Protection (BMS)"
+  },
+  "H67-O-LEDPCB-01": {
+   "subsystem": "optical",
+   "basis": "registry",
+   "source": "Registry (Assumed)",
+   "function": "Carrier board holding the three LEDs inside the optical pod, connected to the main PCB by a harness. Not described in SRC-03.",
+   "specs": [],
+   "limitations": [
+    "Assumed part."
+   ],
+   "lab": [],
+   "public_name": "LED Carrier Board"
+  },
+  "H67-O-LED-01": {
+   "subsystem": "optical",
+   "basis": "translated",
+   "source": "SRC-03 p.20, p.4",
+   "function": "Red 625 nm LED (top of the stack) for emergency or crash mode: fast flashing at 20 % duty cycle, together with LoRa alerts.",
+   "specs": [
+    [
+     "Wavelength",
+     "625 nm",
+     "SRC-03 p.20"
+    ],
+    [
+     "Duty cycle",
+     "20 %",
+     "SRC-03 p.20"
+    ]
+   ],
+   "limitations": [
+    "LED state in the 3D view is illustrative, not photometric (E05).",
+    "Size Assumed."
+   ],
+   "lab": [
+    "modes",
+    "optical"
+   ],
+   "public_name": "Red Emergency LED"
+  },
+  "H67-O-LED-02": {
+   "subsystem": "optical",
+   "basis": "translated",
+   "source": "SRC-03 p.20, p.4",
+   "function": "Amber 590 nm LED (middle of the stack) for roadwork and maintenance mode: flashing at 15 % duty cycle.",
+   "specs": [
+    [
+     "Wavelength",
+     "590 nm",
+     "SRC-03 p.20"
+    ],
+    [
+     "Duty cycle",
+     "15 %",
+     "SRC-03 p.20"
+    ]
+   ],
+   "limitations": [
+    "LED state in the 3D view is illustrative, not photometric (E05).",
+    "Size Assumed."
+   ],
+   "lab": [
+    "modes",
+    "optical"
+   ],
+   "public_name": "Amber Maintenance LED"
+  },
+  "H67-O-LED-03": {
+   "subsystem": "optical",
+   "basis": "translated",
+   "source": "SRC-03 p.20, p.4",
+   "function": "White LED (bottom of the stack) for standard night-time lane marking.",
+   "specs": [],
+   "limitations": [
+    "LED state in the 3D view is illustrative, not photometric (E05).",
+    "Size Assumed."
+   ],
+   "lab": [
+    "modes",
+    "optical"
+   ],
+   "public_name": "White Guidance LED"
+  },
+  "H67-S-SHELL-01": {
+   "subsystem": "enclosure_mounting",
+   "basis": "translated",
+   "source": "SRC-03 p.17, p.3",
+   "function": "Anodised Al 6061 cassette shell, recessed into the W-beam valley. It divides the node into Zone A (thermal and piezo harvesting), Zone B (battery and supercapacitor, engraved logo panel) and Zone C (PCB, RF, NFC and optical pod), with flush louvres over the heatsink.",
+   "specs": [
+    [
+     "Envelope",
+     "120 × 90 × 40 mm",
+     "SRC-03 p.17"
+    ],
+    [
+     "Recess",
+     "43 mm behind the 83 mm W-beam crests",
+     "SRC-03 p.17, p.3"
+    ]
+   ],
+   "limitations": [
+    "Wall thicknesses Assumed (A-01). The impact shadow is a geometric figure, not crash protection evidence.",
+    "Partial ventilation accepted for the digital proof of concept; no thermal-performance claim."
+   ],
+   "lab": [
+    "spatial"
+   ],
+   "public_name": "Outer Enclosure"
+  },
+  "H67-O-POD-01": {
+   "display_name_note": "Public name 'Optical Pod Housing' follows SRC-03 'pod optik' (Malay) and '18° CNC Runway-Ramp housing' (Hardware BOM source). 'Runway-Ramp' is kept out of public text under Director decision C01; the 18° angle is shown as a specification. Registry name unchanged.",
+   "subsystem": "optical",
+   "basis": "translated",
+   "source": "SRC-03 p.19, p.4",
+   "function": "Unidirectional optical pod facing oncoming traffic (+X), with an 18 degree CNC deflection ramp and a 7.0 mm recessed anti-glare pocket. The source states it saves about half the energy of a two-sided layout.",
+   "specs": [
+    [
+     "Ramp",
+     "18°",
+     "SRC-03 p.19"
+    ],
+    [
+     "Pocket recess",
+     "7.0 mm",
+     "SRC-03 p.19"
+    ],
+    [
+     "Position",
+     "X 104-120 mm, Y 14-76 mm, Z 16-40 mm",
+     "SRC-03 p.4"
+    ]
+   ],
+   "limitations": [
+    "The ramp's normal-force reduction is a relative model output, not crash evidence (E05).",
+    "Internals Assumed."
+   ],
+   "lab": [
+    "optical"
+   ],
+   "public_name": "Optical Pod Housing"
+  },
+  "H67-O-BAFF-01": {
+   "subsystem": "optical",
+   "basis": "translated",
+   "source": "SRC-03 p.19, p.4",
+   "function": "Internal light-isolation baffles separating the three colour channels inside the pod.",
+   "specs": [],
+   "limitations": [
+    "Size Assumed."
+   ],
+   "lab": [],
+   "public_name": "Light Baffles"
+  },
+  "H67-A-HS-01": {
+   "subsystem": "thermal",
+   "basis": "translated",
+   "source": "SRC-03 p.16, p.3, p.4",
+   "function": "C11000 copper heatsink with eight horizontal fins along the X axis. It releases heat from the TEG's cold side by convection from passing traffic, and seals into the shell through a stepped IP67 flange.",
+   "specs": [
+    [
+     "Conductivity",
+     "400 W/m·K",
+     "SRC-03 p.16"
+    ],
+    [
+     "Size",
+     "50 × 50 × 30 mm (3.0 mm base + 27.0 mm fins)",
+     "SRC-03 p.3"
+    ],
+    [
+     "Fins",
+     "8 × 1 mm, 6.0 mm channels",
+     "SRC-03 p.3"
+    ]
+   ],
+   "limitations": [
+    "Flange thickness Assumed (A-02). Convection is a model input (h), not measured airflow."
+   ],
+   "lab": [
+    "thermal",
+    "spatial"
+   ],
+   "public_name": "Copper Heatsink"
+  },
+  "H67-A-TEGSCR-01": {
+   "subsystem": "thermal",
+   "basis": "source_en",
+   "source": "SRC-03 p.4 (rule 2)",
+   "function": "M3 screws that clamp the TEG between the base plate and the heatsink, passing through insulating bushings so they do not short-circuit the heat path.",
+   "specs": [],
+   "limitations": [
+    "Size and positions Assumed. Clamping pressure not specified."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "TEG Clamp Screws"
+  },
+  "H67-I-TEGBUSH-01": {
+   "subsystem": "thermal",
+   "basis": "source_en",
+   "source": "SRC-03 p.4 (rule 2)",
+   "function": "PEEK shoulder bushings for the TEG clamp screws, so no continuous metal path bypasses the TEG.",
+   "specs": [],
+   "limitations": [
+    "Size Assumed."
+   ],
+   "lab": [
+    "thermal"
+   ],
+   "public_name": "TEG Clamp Bushings"
+  },
+  "H67-I-ORING-01": {
+   "subsystem": "enclosure_mounting",
+   "basis": "source_en",
+   "source": "SRC-03 p.4 (rule 1)",
+   "function": "Compressed silicone O-ring sealing the heatsink's stepped flange into the shell cut-out, so only the fins are exposed to the airflow recess.",
+   "specs": [],
+   "limitations": [
+    "No modelled geometry: the registry records this seal as a design target only (G7). Nothing is highlighted in 3D.",
+    "IP67 is an uncertified design target. Groove sizing and compression are not designed or validated."
+   ],
+   "lab": [],
+   "public_name": "Heatsink Seal"
+  },
+  "H67-C-WIN-01": {
+   "subsystem": "electronics_comms",
+   "basis": "source_en",
+   "source": "SRC-03 p.4",
+   "function": "2.0 mm UV-stabilised polycarbonate window in front of the LoRa antenna, NFC loop and light sensor, so radio, NFC and light pass through the metal shell.",
+   "specs": [
+    [
+     "Thickness",
+     "2.0 mm",
+     "SRC-03 p.4"
+    ],
+    [
+     "Position",
+     "X 88-104 mm, Y 12-78 mm, Z 38-40 mm",
+     "SRC-03 p.4"
+    ]
+   ],
+   "limitations": [
+    "UV durability and sealing not tested."
+   ],
+   "lab": [],
+   "public_name": "RF and Sensor Window"
+  },
+  "H67-O-LENS-01": {
+   "subsystem": "optical",
+   "basis": "translated",
+   "source": "SRC-03 p.21, p.19",
+   "function": "2.8 mm UV polycarbonate impact lens, flush with the pod, on an IP67 silicone O-ring. Impact and UV resistant.",
+   "specs": [
+    [
+     "Thickness",
+     "2.8 mm",
+     "SRC-03 p.19"
+    ]
+   ],
+   "limitations": [
+    "Impact resistance and sealing not tested. Placement Assumed."
+   ],
+   "lab": [
+    "optical"
+   ],
+   "public_name": "Impact Lens"
+  },
+  "H67-O-TIR-01": {
+   "subsystem": "optical",
+   "basis": "translated",
+   "source": "SRC-03 p.21, p.19",
+   "function": "Narrow-beam TIR lens for the red channel. It focuses the LED output along the driver's line of sight so it is visible from a distance at low power.",
+   "specs": [
+    [
+     "Beam",
+     "15° FWHM",
+     "SRC-03 p.19"
+    ],
+    [
+     "Toe-out",
+     "4°",
+     "SRC-03 p.19"
+    ]
+   ],
+   "limitations": [
+    "Relative intensity and axial gain are model outputs, not photometric measurements (E05). Size Assumed."
+   ],
+   "lab": [
+    "optical"
+   ],
+   "public_name": "Red TIR Optic"
+  },
+  "H67-O-TIR-02": {
+   "subsystem": "optical",
+   "basis": "translated",
+   "source": "SRC-03 p.21, p.19",
+   "function": "Narrow-beam TIR lens for the amber channel, aimed with the same toe-out as the other channels.",
+   "specs": [
+    [
+     "Beam",
+     "15° FWHM",
+     "SRC-03 p.19"
+    ],
+    [
+     "Toe-out",
+     "4°",
+     "SRC-03 p.19"
+    ]
+   ],
+   "limitations": [
+    "Relative model outputs only (E05). Size Assumed."
+   ],
+   "lab": [
+    "optical"
+   ],
+   "public_name": "Amber TIR Optic"
+  },
+  "H67-O-TIR-03": {
+   "subsystem": "optical",
+   "basis": "translated",
+   "source": "SRC-03 p.21, p.19",
+   "function": "Narrow-beam TIR lens for the white channel, aimed with the same toe-out as the other channels.",
+   "specs": [
+    [
+     "Beam",
+     "15° FWHM",
+     "SRC-03 p.19"
+    ],
+    [
+     "Toe-out",
+     "4°",
+     "SRC-03 p.19"
+    ]
+   ],
+   "limitations": [
+    "Relative model outputs only (E05). Size Assumed."
+   ],
+   "lab": [
+    "optical"
+   ],
+   "public_name": "White TIR Optic"
+  },
+  "H67-I-ORING-02": {
+   "subsystem": "enclosure_mounting",
+   "basis": "source_en",
+   "source": "SRC-03 p.4, p.19",
+   "function": "Silicone O-ring cord sealing the RF window and the optical impact lens into the shell.",
+   "specs": [],
+   "limitations": [
+    "No modelled geometry: the registry records this seal as a design target only (G7). Nothing is highlighted in 3D.",
+    "IP67 is an uncertified design target. Sealing is not designed or validated."
+   ],
+   "lab": [],
+   "public_name": "Optical Window Seal"
+  }
+ },
+ "public_name_note": "public_name: concise public-facing names (M4 CP1-R, R05). Registry names, IDs and specifications are unchanged and remain the technical designation. Descriptions remain pending the Director's content review."
+}

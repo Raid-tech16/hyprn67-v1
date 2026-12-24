@@ -1,0 +1,212 @@
+/* TMC Command Centre (M5 CP1). Lazy-loaded with the section module (S7 shell budget unchanged).
+   Operational surface: dark, dense, readable. State colours are reserved for status and always paired
+   with a glyph shape and a text label (tokens.css). */
+
+.tmc { display: grid; gap: var(--sp-4); margin-top: var(--sp-5); font-size: var(--t-small); }
+/* The loading-state height reservation lives in the shell (components.css) so it applies before this file loads. */
+
+/* ---- control bar (CP3: two compact rows; transport, then time) ---- */
+.tmc-bar { display: grid; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); background: var(--surface); border: var(--hair) solid var(--rule); }
+.tmc-bar__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.tmc-bar__grp { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.tmc-bar__end { margin-left: auto; }
+.tmc-bar__time { border-top: var(--hair) solid var(--rule); padding-top: var(--sp-2); gap: var(--sp-2) var(--sp-3); }
+.tmc-clockwrap { display: inline-flex; }
+.tmc-why { color: var(--text-2); font-size: var(--t-micro); }
+.tmc-why:empty { display: none; }
+.tmc-run[data-run="held"] { color: var(--bg); background: var(--s-maint); padding: 0.1rem 0.45rem; font-weight: 600; }
+.tmc-run[data-run="running"] { color: var(--s-online); }
+.tmc-badge { font-family: var(--f-mono); font-size: var(--t-micro); letter-spacing: var(--track-caps); text-transform: uppercase;
+  color: var(--s-maint); border: var(--hair) solid var(--s-maint); padding: 0.15rem 0.45rem; }
+.tmc-select { font: inherit; color: var(--text); background: var(--bg); border: var(--hair) solid var(--rule); padding: 0.35rem 0.5rem; max-width: 100%; }
+.tmc-clock { font-family: var(--f-mono); font-size: var(--t-body); color: var(--text); min-width: 7.5ch; font-variant-numeric: tabular-nums; }
+.tmc-seek { flex: 1 1 10rem; min-width: 8rem; min-height: 1.5rem; margin: 0; accent-color: var(--accent); }
+.tmc-run { font-family: var(--f-mono); font-size: var(--t-micro); color: var(--text-3); min-width: 16ch; }
+.tmc-seg { display: inline-flex; }
+.tmc-seg .seg__opt { font: inherit; font-family: var(--f-mono); font-size: var(--t-micro); color: var(--text-2); background: transparent;
+  border: var(--hair) solid var(--rule); min-height: 2.25rem; padding: 0.3rem 0.55rem; cursor: pointer; }
+.tmc-seg .seg__opt + .seg__opt { border-left: 0; }
+.tmc-seg .seg__opt[aria-pressed="true"] { color: var(--bg); background: var(--text-2); }
+.tmc-seg .seg__opt:focus-visible { outline-offset: -2px; }
+.tmc-trigger:not([disabled]) { border-color: var(--s-emergency); }
+.tmc button[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+.tmc-hold { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4);
+  border-left: 3px solid var(--s-maint); background: color-mix(in srgb, var(--s-maint) 12%, var(--surface)); padding: var(--sp-2) var(--sp-4); color: var(--text); }
+.tmc-hold[hidden] { display: none; }
+.tmc-hold__x { flex: 1 1 30rem; }
+.tmc-branch { margin: 0; padding: var(--sp-2) var(--sp-4); border-left: 3px solid var(--text-3); color: var(--text-2); }
+
+/* ---- dashboard grid (CP3) ----
+   Wide: corridor band; node list | 3D view | incident and inspector; event log under the list and 3D view.
+   Medium: corridor; incident and inspector side by side; node list | 3D; log. Narrow: one column in DOM order. */
+.tmc { gap: var(--sp-3); }
+.tmc-grid { display: grid; gap: var(--sp-3); align-items: start;
+  grid-template-columns: minmax(13rem, 15rem) minmax(0, 1fr) minmax(19rem, 22rem);
+  grid-template-areas: "map map map" "net v3d side" "net log side"; grid-template-rows: auto auto 1fr; }
+.tmc-map { grid-area: map; } .tmc-net { grid-area: net; } .tmc-3d { grid-area: v3d; } .tmc-log { grid-area: log; } .tmc-side { grid-area: side; }
+.tmc-side { display: grid; gap: var(--sp-3); align-content: start; min-width: 0; }
+@media (max-width: 1099px) {
+  .tmc-grid { grid-template-columns: minmax(12rem, 14rem) minmax(0, 1fr); grid-template-areas: "map map" "side side" "net v3d" "log log"; grid-template-rows: none; }
+  .tmc-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 759px) {
+  .tmc-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "side" "net" "v3d" "log"; }
+  .tmc-side { grid-template-columns: minmax(0, 1fr); }
+}
+
+.tmc-panel { background: var(--surface); border: var(--hair) solid var(--rule); padding: var(--sp-3) var(--sp-4); min-width: 0; }
+.tmc-panel__h { margin: 0 0 var(--sp-2); font-family: var(--f-mono); font-size: var(--t-micro); font-weight: 500;
+  letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-2); }
+.tmc-note { margin: var(--sp-3) 0 0; color: var(--text-3); font-size: var(--t-micro); line-height: 1.5; }
+.tmc-note--dev { border-top: var(--hair) dashed var(--rule); padding-top: var(--sp-2); }
+.tmc-note--warn { color: var(--s-maint); }
+.tmc-empty { margin: 0; color: var(--text-2); }
+
+/* ---- network status and node list ---- */
+.tmc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); margin: 0 0 var(--sp-3); }
+.tmc-stat { border: var(--hair) solid var(--rule); padding: var(--sp-2); }
+.tmc-stat dt { color: var(--text-3); font-size: var(--t-micro); }
+.tmc-stat dd { margin: 0; font-family: var(--f-mono); font-size: var(--t-body); color: var(--text); font-variant-numeric: tabular-nums; }
+.tmc-stat__n { display: block; font-size: var(--t-micro); color: var(--text-3); }
+.tmc-nodes { width: 100%; border-collapse: collapse; margin-top: var(--sp-3); }
+.tmc-nodes th { text-align: left; font-weight: 500; color: var(--text-3); font-size: var(--t-micro); padding: 0 0 var(--sp-1); border-bottom: var(--hair) solid var(--rule); }
+.tmc-nodes td { padding: 0.2rem 0.25rem 0.2rem 0; border-bottom: var(--hair) solid var(--rule); vertical-align: middle; font-size: var(--t-micro); }
+.tmc-nodes tr.is-selected td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.tmc-nodes__btn { font: inherit; font-family: var(--f-mono); color: var(--text); background: none; border: 0; padding: 0.2rem 0.25rem; cursor: pointer; }
+.tmc-state { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--text-2); }
+.tmc-link--overdue { color: var(--s-maint); }
+.tmc-link--offline { color: var(--s-offline); }
+.tmc-legend__g { width: 1.1rem; height: 1.1rem; flex: none; }
+
+/* ---- schematic ---- */
+.tmc-map__svg { display: block; width: 100%; height: auto; font-family: var(--f-mono); font-size: 13px; }
+.tmc-map__carriageway { fill: color-mix(in srgb, var(--bg) 70%, black); }
+.tmc-map__lane { stroke: var(--text-3); stroke-dasharray: 18 14; stroke-width: 1.5; }
+.tmc-map__rail { stroke: var(--c-silver); stroke-width: 3; }
+.tmc-map__dir line { stroke: var(--text-2); stroke-width: 2; }
+.tmc-map__dir text, .tmc-map__gw text, .tmc-map__camlbl { fill: var(--text-2); }
+.tmc-map__arrowhead { fill: var(--text-2); }
+.tmc-map__gwbox { fill: var(--bg); stroke: var(--s-online); stroke-width: 2; }
+.tmc-map__link { stroke: var(--s-online); stroke-width: 1; opacity: 0.45; }
+.tmc-map__link--overdue { stroke: var(--s-maint); stroke-dasharray: 6 5; opacity: 0.9; }
+.tmc-map__link--offline { stroke: var(--s-offline); stroke-dasharray: 2 6; opacity: 0.8; }
+.tmc-map__fov { fill: var(--text-2); opacity: 0.06; }
+.tmc-map__cam.is-cued .tmc-map__fov { fill: var(--accent); opacity: 0.22; }
+.tmc-map__cambody, .tmc-map__camlens { fill: var(--text-2); }
+.tmc-map__cam.is-cued .tmc-map__cambody, .tmc-map__cam.is-cued .tmc-map__camlens { fill: var(--accent); }
+.tmc-map__zone { fill: color-mix(in srgb, var(--s-maint) 14%, transparent); stroke: var(--s-maint); stroke-dasharray: 5 4; }
+.tmc-map__zonelbl { fill: var(--s-maint); font-size: 12px; }
+.tmc-map__node { cursor: pointer; outline: none; }
+.tmc-map__nlbl { fill: var(--text-2); font-size: 13px; }
+.tmc-map__sel { fill: none; stroke: none; }
+.tmc-map__node.is-selected .tmc-map__sel { stroke: var(--accent); stroke-width: 2.5; }
+.tmc-map__node:focus-visible .tmc-map__sel { stroke: var(--focus); stroke-width: 3; stroke-dasharray: 4 3; }
+.tmc-map__alert { fill: none; stroke: none; }
+.tmc-map__node.is-incident .tmc-map__alert { stroke: var(--s-emergency); stroke-width: 2; transform-origin: center; animation: tmc-pulse 1.6s var(--ease-out) infinite; }
+@keyframes tmc-pulse { from { transform: scale(0.9); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+html[data-motion="reduce"] .tmc-map__node.is-incident .tmc-map__alert { animation: none; stroke-width: 3; }
+
+/* glyphs (shared by schematic, node list and legend) */
+.tg__fill { stroke: var(--bg); stroke-width: 1.5; }
+.tg__ring { fill: none; stroke-width: 2; }
+.tg__mark { font: 700 12px var(--f-mono); fill: var(--bg); }
+.tg--normal_night .tg__fill { fill: var(--s-normal); }
+.tg--standby_day .tg__ring { stroke: var(--s-normal); }
+.tg--maintenance .tg__fill, .tg--pending .tg__fill, .tg--maintenance_warned .tg__fill { fill: var(--s-maint); }
+.tg__warnring { fill: none; stroke: var(--s-emergency); stroke-width: 2; stroke-dasharray: 3 2; }
+.tg--emergency .tg__fill { fill: var(--s-emergency); }
+.tg--propagated_warning .tg__fill { fill: color-mix(in srgb, var(--s-emergency) 45%, transparent); stroke: var(--s-emergency); stroke-width: 2; }
+.tg--offline .tg__ring, .tg--offline .tg__x { stroke: var(--s-offline); stroke-width: 2; fill: none; }
+
+.tmc-legend { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); color: var(--text-2); font-size: var(--t-micro); }
+.tmc-legend li { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+/* ---- incident and inspector ---- */
+.tmc-inc__list { list-style: none; margin: 0 0 var(--sp-3); padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.tmc-inc__pick { font: inherit; font-family: var(--f-mono); font-size: var(--t-micro); color: var(--text-2); background: none; border: var(--hair) solid var(--rule); padding: 0.2rem 0.45rem; cursor: pointer; }
+.tmc-inc__pick[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
+.tmc-inc__title, .tmc-ins__id { margin: 0 0 var(--sp-2); color: var(--text); }
+.tmc-dl { margin: 0; display: grid; gap: 0.3rem; }
+.tmc-dl > div { display: grid; grid-template-columns: minmax(7rem, 40%) 1fr; gap: var(--sp-2); }
+.tmc-dl dt { color: var(--text-3); }
+.tmc-dl dd { margin: 0; color: var(--text); }
+.tmc-steps { list-style: none; margin: var(--sp-3) 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.tmc-steps__s { font-size: var(--t-micro); padding: 0.15rem 0.4rem; border: var(--hair) solid var(--rule); color: var(--text-3); }
+.tmc-steps__s.is-done { color: var(--text-2); border-color: var(--text-3); }
+.tmc-steps__s.is-current { color: var(--bg); background: var(--text); border-color: var(--text); font-weight: 600; }
+.tmc-steps__s.is-dismissed { border-style: dashed; }
+.tmc-acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+
+/* ---- event log ---- */
+.tmc-log__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2); }
+.tmc-log__filter { color: var(--text-2); font-size: var(--t-micro); }
+.tmc-log__list { list-style: none; margin: 0; padding: 0; max-height: 16rem; overflow: auto; font-size: var(--t-micro); }
+.tmc-log__e { display: grid; grid-template-columns: 8ch 9ch 1fr; gap: var(--sp-2); padding: 0.25rem 0; border-bottom: var(--hair) solid var(--rule); }
+.tmc-log__t { font-family: var(--f-mono); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.tmc-log__src { font-family: var(--f-mono); color: var(--text-3); text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.06em; }
+.tmc-log__x { color: var(--text-2); }
+.tmc-log__e--scenario .tmc-log__x { font-style: italic; color: var(--text-3); }
+.tmc-log__e--operator .tmc-log__x { color: var(--text); }
+.tmc-log__e.is-alert .tmc-log__x { color: var(--text); font-weight: 600; }
+.tmc-log__e.is-alert .tmc-log__src { color: var(--s-emergency); }
+.tmc-log__e.is-rejected .tmc-log__x { color: var(--s-maint); }
+@media (max-width: 599px) { .tmc-log__e { grid-template-columns: 8ch 1fr; } .tmc-log__src { display: none; } }
+
+.tmc-evidence { margin: 0; color: var(--text-3); font-size: var(--t-micro); }
+
+/* ---- 3D corridor view (M5 CP2) ---- */
+/* The stage keeps one size in every state (idle, loading, ready, fallback), so loading the view never moves the page. */
+.tmc-3d__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin: 0 0 var(--sp-3); }
+.tmc-3d__cam, .tmc-3d__inset { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--text-2); font-size: var(--fs-sm, 0.875rem); }
+.tmc-3d__stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-2, 6px);
+  background: color-mix(in srgb, var(--bg) 60%, black); contain: layout paint; }
+.tmc-3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tmc-3d__status { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-3);
+  padding: var(--sp-4); text-align: center; color: var(--text-2); pointer-events: none; }
+.tmc-3d__status:empty { display: none; }
+.tmc-3d__status button { pointer-events: auto; }
+.tmc-3d__status p { margin: 0; max-width: 46ch; }
+/* On-screen label over the lower edge of the CCTV picture (inset at the bottom right, or the full view). */
+.tmc-3d__cctv { position: absolute; right: 16px; bottom: 16px; max-width: calc(100% - 32px); margin: 0; z-index: 1;
+  padding: 0.15rem 0.45rem; border-radius: 3px; background: rgb(0 0 0 / 0.65); color: #f2f2ee; font: 600 0.72rem/1.3 var(--f-mono); }
+@media (max-width: 759px) { .tmc-3d__stage { aspect-ratio: 16 / 10; } }
+/* ---- CP3 dashboard details ---- */
+.tmc-map__svg { max-height: 12.5rem; }
+.tmc-map .tmc-legend { gap: 0.2rem var(--sp-3); }
+.tmc-map .tmc-legend { margin-top: var(--sp-2); }
+.tmc-map .tmc-note { margin-top: var(--sp-2); }
+.tmc-net .tmc-stats { grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: var(--sp-2); }
+.tmc-net .tmc-stat { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); padding: 0.15rem 0; border: 0; border-bottom: var(--hair) solid var(--rule); }
+.tmc-net .tmc-stat dd { font-size: var(--t-small); text-align: right; }
+.tmc-net .tmc-stat__n { display: inline; margin-left: 0.35rem; }
+.tmc-net .tmc-note { margin-top: 0; }
+.tmc-nodes { margin-top: var(--sp-2); }
+.tmc-nodes td:nth-child(2) { width: 100%; }
+.tmc-chip { font-family: var(--f-mono); font-size: var(--t-micro); padding: 0.1rem 0.4rem; border: var(--hair) solid var(--text-3); color: var(--text); white-space: nowrap; }
+.tmc-chip[data-open="false"] { color: var(--text-3); border-style: dashed; }
+.tmc-steps { margin: var(--sp-2) 0; }
+.tmc-steps__s { display: inline-flex; gap: 0.3rem; align-items: baseline; }
+.tmc-steps__m { font-family: var(--f-mono); }
+.tmc-next { margin: var(--sp-2) 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); border: var(--hair) solid var(--rule); }
+.tmc-next[data-held="true"] { border-color: var(--s-maint); border-left-width: 3px; }
+.tmc-next__h { margin: 0; font-family: var(--f-mono); font-size: var(--t-micro); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--s-maint); }
+.tmc-next[data-held="false"] .tmc-next__h { color: var(--text-2); }
+.tmc-next__x { margin: var(--sp-1) 0 0; color: var(--text); }
+.tmc-next .tmc-acts { margin-top: var(--sp-2); }
+.tmc-next--none { color: var(--text-2); border-style: dashed; }
+.tmc-flow { margin: var(--sp-3) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; color: var(--text-3); font-size: var(--t-micro); }
+.tmc-flow li + li::before { content: "→"; margin-right: 0.5rem; color: var(--text-3); }
+.tmc-cams .btn { margin: 0.2rem 0.25rem 0 0; min-height: 1.9rem; }
+.tmc-inc__list[hidden] { display: none; }
+.tmc-log__n { color: var(--text-3); letter-spacing: 0; }
+.tmc-log__head { margin-bottom: var(--sp-2); }
+.tmc-log__head .tmc-panel__h { margin: 0; }
+.tmc-log__list { max-height: 11rem; }
+.tmc-log.is-open .tmc-log__list { max-height: 40rem; }
+.tmc-3d .tmc-note { margin-top: var(--sp-2); }
+.tmc-nodes__btn, .tmc-link { white-space: nowrap; }
+.tmc-net .tmc-nodes td { padding-block: 0.1rem; }
+
+/* the decision box and primary action are accent-coloured: a light focus ring stays distinct from both */
+.tmc-next .btn:focus-visible, .tmc-hold .btn:focus-visible { outline-color: var(--text); }

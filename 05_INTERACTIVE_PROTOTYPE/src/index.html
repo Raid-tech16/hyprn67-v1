@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en-MY" data-mode="explore">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYPRN-67 · From Invisible Energy to Intelligent Infrastructure</title>
+<meta name="description" content="HYPRN-67 by TK-HEH: an interactive digital proof of concept for highway infrastructure decision support. Modelled and simulated; not a certified or physically tested product.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#17191c">
+<link rel="icon" href="../../03_SHARED_ASSETS/Brand_Assets/Derived/HYPRN67_monogram_trace.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../03_SHARED_ASSETS/vendor/fonts/archivo-2111276/ArchivoSemiExpanded-SemiBold.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../03_SHARED_ASSETS/vendor/fonts/ibm-plex-sans-1.3.6/IBMPlexSans-Regular-Latin1.woff2">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/chrome.css">
+<link rel="stylesheet" href="styles/explorer.css">
+<!-- Before first paint: marks script support (script-only controls never flash or appear dead) and the motion preference,
+     data-motion="full|reduce" from prefers-reduced-motion. ?motion=reduce forces the reduced path so it can be tested at runtime. -->
+<script>(function (d) { d.classList.add("js"); d.dataset.motion = /[?&]motion=reduce\b/.test(location.search) || matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduce" : "full"; })(document.documentElement);</script>
+<!-- One place to re-point paths when the site is packaged (M8). No remote URLs. -->
+<script type="importmap">
+{ "imports": {
+    "three": "../../03_SHARED_ASSETS/vendor/three-0.187.0/build/three.module.js",
+    "three/addons/": "../../03_SHARED_ASSETS/vendor/three-0.187.0/examples/jsm/",
+    "h67/eng/": "../../04_ENGINEERING_ENGINE/src/",
+    "h67/cost/": "../../07_BUSINESS_AND_TMC/cost_engine/src/"
+} }
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- Navigation bar (brand, section rail, mode switch, index): built by js/ui/nav.js from the sections below. -->
+<div id="nav-root"></div>
+
+<main id="main" tabindex="-1">
+
+  <!-- Journey (CP2 refinement, transition specimen): Arrival and Dark to Signal share one visual stage.
+       The stage stays in view while the two scenes scroll over it; scroll progress between the two
+       section anchors (0 at Arrival, 1 at Dark to Signal) drives the product's position and scale,
+       the studio-to-road environment and the typography. Reversible, never auto-playing; the sections,
+       anchors and modules are unchanged. CP3's shared renderer can take the product layer's place and
+       read the same progress (js/ui/journey.js). Desktop with motion allowed only; elsewhere the
+       sections render as before. -->
+  <div class="journey" data-journey>
+    <div class="journey__stage" aria-hidden="true">
+      <div class="stage__studio"></div>
+      <svg class="stage__road" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <radialGradient id="st-glow" cx="0.625" cy="0.46" r="0.5"><stop offset="0" stop-color="#b8733a" stop-opacity="0.16"/><stop offset="1" stop-color="#b8733a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="st-beam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#5b6168"/><stop offset="1" stop-color="#2a2e33" stop-opacity="0"/></linearGradient>
+          <radialGradient id="st-lamp"><stop offset="0" stop-color="#e0a067" stop-opacity="0.8"/><stop offset="1" stop-color="#cd8a50" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect class="road__glow" width="1600" height="900" fill="url(#st-glow)"/>
+        <g class="road__lines" fill="none" stroke-linecap="round">
+          <line x1="0" y1="410" x2="1600" y2="410" stroke="#3b4047" pathLength="1"/>
+          <line x1="1000" y1="410" x2="40" y2="900" stroke="#5b6168" pathLength="1"/>
+          <line x1="1000" y1="410" x2="1500" y2="900" stroke="#5b6168" pathLength="1"/>
+        </g>
+        <line class="road__lane" x1="1000" y1="410" x2="700" y2="900" stroke="#5b6168" stroke-dasharray="14 22" fill="none"/>
+        <g class="road__rail">
+          <polygon points="1000,410 1700,700 1700,770" fill="url(#st-beam)"/>
+          <line x1="1000" y1="410" x2="1700" y2="700" stroke="#b4b9bf" stroke-width="2" pathLength="1"/>
+          <line x1="1000" y1="410" x2="1700" y2="770" stroke="#7c828a" stroke-width="2" pathLength="1"/>
+          <g stroke="#5b6168" stroke-width="2.5">
+            <line x1="1060" y1="441" x2="1060" y2="456"/><line x1="1120" y1="472" x2="1120" y2="502"/><line x1="1200" y1="513" x2="1200" y2="563"/>
+            <line x1="1300" y1="564" x2="1300" y2="639"/><line x1="1440" y1="636" x2="1440" y2="746"/><line x1="1620" y1="729" x2="1620" y2="884"/>
+          </g>
+        </g>
+        <g class="road__lamps">
+          <g style="--i:5"><circle cx="1060" cy="435" r="34" fill="url(#st-lamp)"/><circle cx="1060" cy="435" r="2.5" fill="#f2c08c"/></g>
+          <g style="--i:4"><circle cx="1120" cy="460" r="46" fill="url(#st-lamp)"/><circle cx="1120" cy="460" r="3" fill="#f2c08c"/></g>
+          <g style="--i:3"><circle cx="1200" cy="493" r="62" fill="url(#st-lamp)"/><circle cx="1200" cy="493" r="4" fill="#f2c08c"/></g>
+          <g style="--i:1"><circle cx="1440" cy="592" r="96" fill="url(#st-lamp)"/><circle cx="1440" cy="592" r="6" fill="#f2c08c"/></g>
+          <g style="--i:0"><circle cx="1620" cy="667" r="120" fill="url(#st-lamp)"/><circle cx="1620" cy="667" r="7" fill="#f2c08c"/></g>
+        </g>
+      </svg>
+      <picture>
+        <source type="image/webp" srcset="assets/img/hero_34_right_1000.webp 1000w, assets/img/hero_34_right_1600.webp 1600w" sizes="(min-width: 900px) 60vw, 100vw">
+        <img class="stage__product" src="assets/img/hero_34_right_1600.jpg" srcset="assets/img/hero_34_right_1000.jpg 1000w, assets/img/hero_34_right_1600.jpg 1600w" sizes="(min-width: 900px) 60vw, 100vw"
+             width="1600" height="900" decoding="async" alt="">
+      </picture>
+    </div>
+
+  <!-- 01 Arrival: immersive. Value statement sources: M3_CP2_REPORT.md §4 (SRC-02 §1.3-1.4, SRC-05 §1 and §3.5). -->
+  <section id="arrival" class="sec sec--immersive night arrival" data-section data-label="Arrival" data-short="Arrival" data-kind="immersive" data-owner="M3" aria-labelledby="arrival-title">
+    <div class="wrap arrival__inner">
+      <div class="arrival__copy">
+        <p class="t-eyebrow">TK-HEH · HYPRN-67</p>
+        <h1 id="arrival-title" class="t-display">From Invisible Energy to Intelligent Infrastructure</h1>
+        <div class="ramp-rule" aria-hidden="true"></div>
+        <p class="t-lead arrival__lead">HYPRN-67 is a proposed modular node for existing W-beam guardrails, designed to harvest roadside heat and vibration for low-power guidance lighting and sensing.</p>
+        <div class="arrival__actions" data-requires-js>
+          <button class="btn btn--primary" type="button" data-action="start">Start presentation</button>
+          <a class="btn" href="#explorer">Explore the product</a>
+        </div>
+      </div>
+      <figure class="arrival__media">
+        <picture>
+          <source type="image/webp" srcset="assets/img/hero_34_right_1000.webp 1000w, assets/img/hero_34_right_1600.webp 1600w" sizes="(min-width: 900px) 60vw, 100vw">
+          <img src="assets/img/hero_34_right_1600.jpg" srcset="assets/img/hero_34_right_1000.jpg 1000w, assets/img/hero_34_right_1600.jpg 1600w" sizes="(min-width: 900px) 60vw, 100vw"
+               width="1600" height="900" fetchpriority="high" decoding="async"
+               alt="HYPRN-67 node, three-quarter front view: graphite anodised enclosure with louvred copper heatsink, engraved HYPRN-67 and TK-HEH branding, and the optical pod on the right.">
+        </picture>
+        <figcaption class="arrival__evidence">Visual model of the proposed node</figcaption>
+      </figure>
+    </div>
+    <a class="arrival__cue" href="#story" data-requires-js><span aria-hidden="true" class="arrival__cue-line"></span>Begin: Dark to Signal</a>
+  </section>
+
+  <!-- 02 Dark to Signal: immersive; M7 cinematic story (js/sections/story.js; track height reserved in layout.css) -->
+  <section id="story" class="sec sec--immersive night story" data-section data-label="Dark to Signal" data-short="Story" data-kind="immersive" data-owner="M7" data-status="available" aria-labelledby="story-title">
+    <div class="wrap">
+      <header class="mod-head">
+        <div class="mod-head__meta"><span class="mod-head__num">02</span><span class="t-eyebrow">Cinematic story</span></div>
+        <h2 id="story-title" class="t-h1 mod-head__title">Dark to Signal</h2>
+        <p class="t-lead">From a dark stretch of road to an intelligent corridor: the problem, the energy already at the barrier, and the proposed node.</p>
+      </header>
+      <p class="story__note" data-journey-note>An illustrated story with the visual model of the proposed node.</p>
+    </div>
+  </section>
+  </div><!-- /journey -->
+
+  <!-- 03 Product Explorer: M4 -->
+  <section id="explorer" class="sec sec--functional" data-section data-label="Product Explorer" data-short="Explorer" data-kind="functional" data-owner="M4" data-status="available" aria-labelledby="explorer-title">
+    <div class="wrap">
+      <header class="mod-head">
+        <div class="mod-head__meta"><span class="mod-head__num">03</span><span class="t-eyebrow">Product</span></div>
+        <h2 id="explorer-title" class="t-h1 mod-head__title">Product Explorer</h2>
+        <p class="t-lead">The HYPRN-67 node and its components, explored in 3D from the single frozen product geometry.</p>
+      </header>
+      <!-- Built by js/sections/explorer.js. Without scripts or 3D, the rendered still and this text remain. -->
+      <div class="xp" data-xp data-mode="idle">
+        <div class="xp__main">
+          <div class="xp__toolbar" data-xp-toolbar role="toolbar" aria-label="Viewer controls"></div>
+          <div class="xp__stage" data-xp-stage tabindex="0" role="group" aria-roledescription="3D viewer" aria-label="Product model viewer">
+            <picture class="xp__still">
+              <source type="image/webp" srcset="assets/img/hero_34_right_1000.webp 1000w, assets/img/hero_34_right_1600.webp 1600w" sizes="(min-width: 64rem) 62vw, 100vw">
+              <img src="assets/img/hero_34_right_1000.jpg" width="1000" height="562" loading="lazy" decoding="async"
+                alt="Rendered still of the HYPRN-67 node: a dark anodised aluminium cassette with a copper heatsink behind louvres and an angled optical pod at one end.">
+            </picture>
+            <div class="xp__overlay" data-xp-overlay></div>
+          </div>
+          <p class="xp__status evidence-note" data-xp-status>Rendered still of the product model (Visualisation). The component list and information do not depend on the 3D view.</p>
+        </div>
+        <aside class="xp__rail" data-xp-rail aria-label="Components">
+          <p class="xp__static">56 components in six subsystems: thermal energy harvesting, vibration energy harvesting, energy storage and power management, electronics and communications, the optical and lighting assembly, and the enclosure and mounting. Each part's function, source-stated specifications, modelled envelope, evidence and limitations appear here when scripts run. No component prices are shown.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Engineering Lab: M4 (engineering editorial; no financial metrics) -->
+  <section id="lab" class="sec sec--functional sheet" data-section data-label="Engineering Lab" data-short="Lab" data-kind="functional" data-owner="M4" data-status="available" aria-labelledby="lab-title">
+    <div class="wrap">
+      <header class="mod-head">
+        <div class="mod-head__meta"><span class="mod-head__num">04</span><span class="t-eyebrow">Engineering editorial</span></div>
+        <h2 id="lab-title" class="t-h1 mod-head__title">Engineering Lab</h2>
+        <p class="t-lead">Thermal, energy, reserve, optical and spatial calculations from the approved engineering engine, with units, assumptions and limitations alongside every result.</p>
+      </header>
+      <!-- Built by js/sections/lab.js from the engineering engine. Without scripts, this text remains. -->
+      <div class="lab" data-lab data-state="idle">
+        <p class="lab__static">Thermal, energy, storage, optical and engineering-check analysis of the design model, calculated live by the approved engineering engine with adjustable scenarios. Results are computational: a conceptual model, not a certified engineering assessment or a physical test.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Costing & Decision Simulator: M6 -->
+  <section id="costing" class="sec sec--functional sheet" data-section data-label="Costing &amp; Decision Simulator" data-short="Costing" data-kind="functional" data-owner="M6" data-status="available" aria-labelledby="costing-title">
+    <div class="wrap">
+      <header class="mod-head">
+        <div class="mod-head__meta"><span class="mod-head__num">05</span><span class="t-eyebrow">Costing and decision</span></div>
+        <h2 id="costing-title" class="t-h1 mod-head__title">Costing &amp; Decision Simulator</h2>
+        <p class="t-lead">Manufacturer and concessionaire perspectives, kept separate, leading to a decision that a person makes and records.</p>
+      </header>
+      <!-- Built by js/sections/costing.js from the cost and decision engines. Without scripts, this text remains. -->
+      <div class="cost" data-costing data-state="idle">
+        <p class="cost__static">Aggregate manufacturing, deployment and life-cycle costs from the project's cost engine, five separate decision dimensions and a decision recorded by a person. No component prices are shown.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 TMC Command Centre: M5 (operational) -->
+  <section id="tmc" class="sec sec--functional" data-section data-label="TMC Command Centre" data-short="TMC" data-kind="functional" data-owner="M5" data-status="available" aria-labelledby="tmc-title">
+    <div class="wrap">
+      <header class="mod-head">
+        <div class="mod-head__meta"><span class="mod-head__num">06</span><span class="t-eyebrow">Operations</span></div>
+        <h2 id="tmc-title" class="t-h1 mod-head__title">TMC Command Centre</h2>
+        <p class="t-lead">A simulated traffic management centre view: node status, synthetic telemetry, an incident cascade and human verification before any action.</p>
+      </header>
+      <div class="tmc" data-tmc data-state="loading">
+        <p class="placeholder__tag">Simulated demonstration: synthetic data, no live CCTV, hardware, emergency dispatch or validated detection.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Commercial Portal: M6 -->
+  <section id="commercial" class="sec sec--functional" data-section data-label="Commercial Portal" data-short="Commercial" data-kind="functional" data-owner="M6" data-status="available" aria-labelledby="commercial-title">
+    <div class="wrap">
+      <header class="mod-head">
+        <div class="mod-head__meta"><span class="mod-head__num">07</span><span class="t-eyebrow">Commercial</span></div>
+        <h2 id="commercial-title" class="t-h1 mod-head__title">Commercial Portal</h2>
+        <p class="t-lead">A proposed roadside solution for highway concessionaires: who pays, who uses it, how it is deployed and supported.</p>
+      </header>
+      <!-- Built by js/sections/commercial.js from the shared financial projection. Without scripts, this text remains. -->
+      <div class="com" data-commercial data-state="idle">
+        <p class="com__static">The proposed solution, its commercial ecosystem and the route from feasibility to pilot and long-term support, with a deployment configurator and a downloadable Indicative Deployment Estimate. Non-binding; no ordering or payment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 Lifecycle & Support: M6 (engineering editorial) -->
+  <section id="lifecycle" class="sec sec--functional sheet" data-section data-label="Lifecycle &amp; Customer Support" data-short="Lifecycle" data-kind="functional" data-owner="M6" data-status="available" aria-labelledby="lifecycle-title">
+    <div class="wrap">
+      <header class="mod-head">
+        <div class="mod-head__meta"><span class="mod-head__num">08</span><span class="t-eyebrow">Lifecycle</span></div>
+        <h2 id="lifecycle-title" class="t-h1 mod-head__title">Lifecycle &amp; Customer Support</h2>
+        <p class="t-lead">How a proposed deployment is supported through its operating life: scheduled work, simulated observations, human decisions and the life-cycle cost they belong to.</p>
+      </header>
+      <!-- Built by js/sections/lifecycle.js from the shared projection, the TMC simulation and the engineering model. -->
+      <div class="lc" data-lifecycle data-state="idle">
+        <p class="lc__static">A simulated maintenance and support journey: the lifecycle schedule, eight diagnostic states, human decisions, component identification and a session-only support log. No live data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 Future Vision: immersive; closing (M7) -->
+  <section id="vision" class="sec sec--immersive night horizon" data-section data-label="Future Vision" data-short="Vision" data-kind="immersive" data-owner="M7" data-status="available" aria-labelledby="vision-title">
+    <div class="wrap">
+      <header class="mod-head">
+        <div class="mod-head__meta"><span class="mod-head__num">09</span><span class="t-eyebrow">Closing</span></div>
+        <h2 id="vision-title" class="t-h1 mod-head__title">Future Vision</h2>
+        <p class="t-lead">Transforming existing highway infrastructure into a smarter, safer and more energy-efficient network.</p>
+      </header>
+      <div class="placeholder" data-placeholder>
+        <p class="placeholder__tag">The next step: a pilot corridor</p>
+        <p>Guardrails that harvest, sense, warn and report.</p>
+        <p>A controlled field pilot would evaluate energy harvesting performance, operational reliability and infrastructure monitoring under real-world environmental and traffic conditions, informing future deployment decisions.</p>
+        <p>With Gentari as the proposed distribution partner, HYPRN-67 envisions a scalable pathway towards intelligent highway infrastructure.</p>
+        <p><strong>From Invisible Energy to Intelligent Infrastructure.</strong></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>HYPRN-67 is an academic proof of concept. Engineering and financial results are computational outputs from documented models and provisional inputs. They are not physical test results, certified engineering analysis, verified supplier prices or market findings.</p>
+  </div>
+</footer>
+
+<noscript><p class="wrap evidence-note" style="padding-block:1rem">Interactive modules need JavaScript. The text content above remains readable.</p></noscript>
+</body>
+</html>

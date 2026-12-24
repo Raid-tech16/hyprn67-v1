@@ -1,0 +1,35 @@
+{
+  "manifest": "HYPRN-67 website asset manifest",
+  "revision": "M6-CP1",
+  "revision_note": "M6 CP1 (19 Dec 2026): data.conditional_commercial added (conditional commercial target config, S14). M4 CP1 (15 Dec 2026): component_content added for the Product Explorer. Earlier entries unchanged since M3-CP1.",
+  "date": "2026-12-19",
+  "note": "Paths are relative to the website root (05_INTERACTIVE_PROTOTYPE/src/). Data files are the authoritative project files, loaded in place: no copies, no derived datasets. The GLBs are git-ignored frozen binaries loaded in place during M3 (D7); final binary packaging for deployment and the offline showcase is an M8 task (Verification_Evidence/M1a/BINARY_ASSETS_MANIFEST.md, Requirement 1-4).",
+  "data": {
+    "financial_dataset": { "path": "../../07_BUSINESS_AND_TMC/cost_engine/data/hyprn67_financial_dataset.json", "owner": "M2b", "authoritative": true },
+    "m2b_verification_record": { "path": "../../10_FINAL_DELIVERABLES/Verification_Evidence/M2b/cp3/verification_record.json", "owner": "M2b CP3", "note": "Record of checks run at M2b CP3 (15 Dec 2026); read by the decision engine's computational-validity dimension" },
+    "engineering_presets": { "path": "../../04_ENGINEERING_ENGINE/data/engineering_presets.json", "owner": "M2a" },
+    "component_registry": { "path": "../../03_SHARED_ASSETS/3D_Models/registry/component_registry.json", "owner": "M1a r2", "frozen": true },
+    "visual_materials": { "path": "../../03_SHARED_ASSETS/3D_Models/registry/visual_materials_M1b.json", "owner": "M1b" },
+    "conditional_commercial": { "path": "../../07_BUSINESS_AND_TMC/cost_engine/data/conditional_commercial_scenarios.json", "owner": "M6 CP1", "conditional": true, "note": "Director-supplied BMC discussion assumptions (D1), separate from the authoritative dataset; inputs to existing engine functions only." },
+    "component_content": { "path": "../../02_PRODUCT_SPECIFICATIONS/component_content.json", "owner": "M4 CP1", "note": "Product Explorer presentation content (function, subsystem, source-stated specifications, limitations). Pending Director content review; adds no geometry, no calculation inputs and no prices." }
+  },
+  "glb": {
+    "balanced": { "path": "../../03_SHARED_ASSETS/3D_Models/GLB/hyprn67_m1b_balanced.glb", "bytes": 681616, "triangles": 18930, "sha256": "FE02BCB189235C5BE5F5B4C3BC166F50F30D45796BD55663B431F4EAF7FA9AFA", "role": "default (M1b handover)", "frozen": true },
+    "lite": { "path": "../../03_SHARED_ASSETS/3D_Models/GLB/hyprn67_m1b_lite.glb", "bytes": 495708, "triangles": 13166, "sha256": "251F2F864FA6311481AB263B19877BD7667575A1CE1087D71A629F23854FB832", "role": "TMC instances and low-power fallback", "frozen": true },
+    "detail": { "path": "../../03_SHARED_ASSETS/3D_Models/GLB/hyprn67_m1b_detail.glb", "bytes": 749872, "triangles": 20746, "sha256": "7BE56088EE7F0D1CF1AA75F3F25274864C1C9995CD095ABD30AA167870FC734F", "role": "close-up on request (Explorer)", "frozen": true }
+  },
+  "images": {
+    "hero_34_right": {
+      "source": "../../10_FINAL_DELIVERABLES/Verification_Evidence/M1b/renders/m1b_hero_34_right_raw.png",
+      "source_sha256": "DE41B4611D49A7BC5F932242AF61C4D55743CB2E589822C1E0AE50798711554D",
+      "generator": "05_INTERACTIVE_PROTOTYPE/tools/make_hero_derivatives.py (Blender 5.3.1 headless, Standard view transform, D3)",
+      "evidence_label": "Visualisation: render of the M1b visual model; computational verification of the model only",
+      "files": [
+        { "path": "assets/img/hero_34_right_1600.webp", "width": 1600, "height": 900, "bytes": 23018, "sha256": "4EC98B4EE64F97A40A20FB84A40B317233E2D9B79C15C97038DA73258E23EC4C" },
+        { "path": "assets/img/hero_34_right_1600.jpg", "width": 1600, "height": 900, "bytes": 63452, "sha256": "426FC84597C819F56025CD1C603ACAB13F68703A22267CBC1EE0A50C8A669D18" },
+        { "path": "assets/img/hero_34_right_1000.webp", "width": 1000, "height": 562, "bytes": 12258, "sha256": "45DA30C32BA261BF95019E6519A74AB7B17432B407C358DA07AABD3B0DA38AB9" },
+        { "path": "assets/img/hero_34_right_1000.jpg", "width": 1000, "height": 562, "bytes": 30588, "sha256": "596AB4DDE9E010D50E5D3905288D5B44339CC7EC40060425A7147DC1301FFFDC" }
+      ]
+    }
+  }
+}

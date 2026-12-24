@@ -1,0 +1,136 @@
+/* Navigation chrome (M3 CP2; M7 CP4): top bar, section rail, section index with the presenter group, presenter bar,
+   and the Presentation Mode scroll behaviour and mode boundary. Compact by design: the bar is one 48 px line. */
+
+/* ---------- top bar ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: var(--z-nav); height: var(--nav-h);
+  background: rgb(14 16 19 / 0.94); border-bottom: var(--hair) solid var(--c-rule-dark); color: var(--c-offwhite);
+  --text: var(--c-offwhite); --text-2: var(--c-silver); --text-3: var(--c-steel); --rule: var(--c-rule-dark);
+  --accent: var(--c-copper); --focus: var(--c-copper-hi); --surface: var(--c-gunmetal); --bg: var(--c-night);
+}
+.nav__inner { height: 100%; display: flex; align-items: center; gap: var(--sp-5); padding-inline: var(--gutter); max-width: none; }
+.nav__brand { display: inline-flex; align-items: center; gap: var(--sp-2); flex: none; text-decoration: none;
+  font: 600 0.8125rem / 1 var(--f-display); letter-spacing: 0.06em; color: var(--text); }
+.nav__brand img { width: 18px; height: auto; }
+.nav__brand:hover { color: var(--text); }
+.nav__brand:hover img { filter: brightness(1.15); }
+
+/* rail: numbers always; the label shows for the active section and on hover/focus */
+.rail { flex: 1; min-width: 0; display: flex; justify-content: center; }
+.rail ol { display: flex; align-items: stretch; gap: var(--sp-1); margin: 0; padding: 0; height: var(--nav-h); }
+.rail__item {
+  position: relative; display: inline-flex; align-items: center; gap: 0; height: 100%; padding-inline: var(--sp-2);
+  font: 500 var(--t-micro) / 1 var(--f-mono); letter-spacing: 0.06em; color: var(--text-3); text-decoration: none; white-space: nowrap;
+  transition: color var(--dur-2) var(--ease-out);
+}
+.rail__label { max-width: 0; overflow: hidden; opacity: 0; font-family: var(--f-sans); letter-spacing: 0.01em; font-size: var(--t-small);
+  transition: max-width var(--dur-3) var(--ease-out), opacity var(--dur-2) var(--ease-out), margin var(--dur-3) var(--ease-out); }
+.rail__item:hover, .rail__item:focus-visible { color: var(--text); }
+.rail__item:hover .rail__label, .rail__item:focus-visible .rail__label,
+.rail__item[aria-current] .rail__label { max-width: 9rem; opacity: 1; margin-left: var(--sp-2); }
+.rail__item[aria-current] { color: var(--text); }
+/* active marker: a short copper stroke rising at the ramp angle from the baseline */
+.rail__item::after { content: ""; position: absolute; left: var(--sp-2); right: var(--sp-2); bottom: -1px; height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-3) var(--ease-out); }
+.rail__item[aria-current]::after { transform: scaleX(1); }
+.rail__item[data-kind="immersive"] .rail__num::before { content: ""; display: inline-block; width: 4px; height: 4px; margin-right: 5px; vertical-align: 2px;
+  border: 1px solid currentColor; transform: rotate(45deg); opacity: 0.7; }
+
+.nav__current { display: none; flex: 1; min-width: 0; align-items: baseline; gap: var(--sp-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: 500 var(--t-small) / 1 var(--f-sans); color: var(--text); }
+.nav__current-num { font: 500 var(--t-micro) / 1 var(--f-mono); color: var(--accent); }
+
+.nav__tools { display: flex; align-items: center; gap: var(--sp-2); flex: none; }
+.nav .seg__opt span { padding: 0.375rem var(--sp-3); font-size: var(--t-micro); }
+.nav .btn--sm { min-height: 2rem; padding-inline: var(--sp-3); }
+.nav__index-glyph { width: 0.75rem; height: 0.625rem; background:
+  linear-gradient(currentColor, currentColor) 0 0 / 100% 1px no-repeat,
+  linear-gradient(currentColor, currentColor) 0 50% / 70% 1px no-repeat,
+  linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+
+/* scroll progress: a 1 px copper line under the bar, driven by the scroll timeline (no script);
+   browsers without scroll timelines simply do not show it */
+.nav__progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .nav__progress { animation: progress linear both; animation-timeline: scroll(root block); }
+  @keyframes progress { to { transform: scaleX(1); } }
+}
+
+@media (max-width: 1099px) {
+  .rail { display: none; }
+  .nav__current { display: flex; }
+}
+@media (max-width: 719px) {
+  .nav .mode-switch { display: none; }
+  .nav__inner { gap: var(--sp-3); }
+}
+
+/* ---------- section index (drawer) ---------- */
+.index { width: min(30rem, 100vw); }
+.index .panel__body { display: grid; gap: var(--sp-6); align-content: start; }
+.index__list { display: grid; margin: 0; padding: 0; border-top: var(--hair) solid var(--rule); }
+.index__item {
+  display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; grid-template-areas: "num label time" "num meta time";
+  gap: 0.125rem var(--sp-3); align-items: baseline; padding: var(--sp-3) var(--sp-2); border-bottom: var(--hair) solid var(--rule);
+  text-decoration: none; color: var(--text); transition: background-color var(--dur-2) var(--ease-out);
+}
+.index__item:hover { background: rgb(255 255 255 / 0.03); color: var(--text); }
+.index__item[aria-current] { box-shadow: inset 2px 0 0 var(--accent); }
+.index__num { grid-area: num; font: 500 var(--t-micro) / 1.6 var(--f-mono); color: var(--accent); }
+.index__label { grid-area: label; font: 500 var(--t-body) / 1.3 var(--f-sans); }
+.index__meta { grid-area: meta; font: 400 var(--t-micro) / 1.4 var(--f-mono); color: var(--text-3); }
+.index__time { grid-area: time; font: 400 var(--t-micro) / 1.6 var(--f-mono); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.index__group { display: grid; gap: var(--sp-3); justify-items: start; }
+.index__note { font-size: var(--t-micro); line-height: 1.5; color: var(--text-3); max-width: 40ch; }
+.keymap { display: grid; grid-template-columns: max-content 1fr; gap: var(--sp-2) var(--sp-4); margin: 0; font-size: var(--t-small); }
+.keymap dt { font: 500 var(--t-micro) / 1.6 var(--f-mono); color: var(--text); }
+.keymap dd { margin: 0; color: var(--text-2); }
+
+/* ---------- presenter bar (Presentation Mode) ---------- */
+.pitch {
+  position: fixed; inset: auto 0 0; z-index: var(--z-nav); color: var(--c-offwhite);
+  background: rgb(14 16 19 / 0.94); border-top: var(--hair) solid var(--c-rule-dark);
+  --text: var(--c-offwhite); --text-2: var(--c-silver); --text-3: var(--c-steel); --rule: var(--c-rule-dark);
+  --accent: var(--c-copper); --focus: var(--c-copper-hi); --surface: var(--c-gunmetal);
+}
+.pitch[hidden] { display: none; }
+.pitch__track { position: relative; display: flex; gap: 2px; height: 3px; }
+.pitch__seg { background: var(--c-rule-dark); transition: background-color var(--dur-2) var(--ease-out); }
+.pitch__seg[data-current] { background: var(--c-steel); }
+.pitch__marker { position: absolute; top: -2px; bottom: -2px; left: 0; width: 2px; background: var(--accent); transition: left 500ms linear; }
+.pitch[data-over] .pitch__marker { background: var(--s-maint); }
+.pitch__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) var(--gutter); }
+.pitch__nav, .pitch__time { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.pitch__stop { display: flex; align-items: baseline; gap: var(--sp-3); min-width: 0; padding-inline: var(--sp-3); white-space: nowrap; }
+.pitch__num { font: 500 var(--t-micro) / 1 var(--f-mono); color: var(--accent); }
+.pitch__label { font: 500 var(--t-small) / 1.2 var(--f-sans); overflow: hidden; text-overflow: ellipsis; }
+.pitch__alloc, .pitch__total { font: 400 var(--t-micro) / 1 var(--f-mono); color: var(--text-3); }
+.pitch__clock { font: 500 var(--t-small) / 1 var(--f-mono); font-variant-numeric: tabular-nums; min-width: 3.5ch; text-align: right; }
+.pitch .btn--sm { min-height: 2rem; padding-inline: var(--sp-3); }
+@media (max-width: 719px) {
+  .pitch__inner { flex-wrap: wrap; row-gap: var(--sp-1); }
+  .pitch__nav { flex: 1 1 100%; justify-content: space-between; }
+  .pitch__alloc, .pitch__exit { display: none; }
+}
+
+/* ---------- Presentation Mode: same content, guided chrome ---------- */
+html[data-mode="present"] { --pitch-h: 3.25rem; }      /* fallback until the bar is measured */
+html[data-mode="present"] body { padding-bottom: var(--pitch-h); }
+html[data-mode="present"] { scroll-padding-bottom: var(--pitch-h); }
+/* audience-facing screen share: the timer can be hidden; the stop track and navigation stay */
+.pitch[data-timer-hidden] .pitch__clockset, .pitch[data-timer-hidden] .pitch__marker { display: none; }
+.pitch__clockset { display: flex; align-items: center; gap: var(--sp-2); }
+.pitch__play { min-width: 5.5rem; }
+.index__quality:empty { display: none; }
+.index__quality { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--t-small); }
+/* CP4 mode boundary: Presentation Mode is Arrival and the story only; functional sections and the footer are not
+   part of it (they are not rendered, so no scroll, key or scrollbar reaches them; choosing one switches to Explore) */
+html[data-mode="present"] main > .sec, html[data-mode="present"] .site-foot { display: none; }
+html[data-mode="present"] .rail__item:not([href="#arrival"], [href="#story"]) { display: none; }
+html[data-mode="present"] .index__item:not([href="#arrival"], [href="#story"]) .index__meta::after { content: " · opens Explore"; }
+/* D6: proximity snapping, immersive sections only, Presentation Mode only. Explore keeps natural
+   scrolling; functional sections never snap, so long content scrolls freely. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-mode="present"] { scroll-snap-type: y proximity; }
+  html[data-mode="present"] .sec--immersive { scroll-snap-align: start; }
+}

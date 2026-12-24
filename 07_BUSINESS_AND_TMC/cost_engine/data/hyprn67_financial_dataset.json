@@ -1,0 +1,5246 @@
+{
+  "dataset": "HYPRN-67 authoritative financial dataset (single source for costing, commercial and lifecycle engines)",
+  "revision": "M2b-CP1",
+  "date": "2026-12-15",
+  "status": "CP1 draft for director review. Rates are public catalogue references or transparent estimates; no supplier quotation, purchase or validated procurement estimate. CP2/CP3 sections are not populated yet.",
+  "methodology": "07_BUSINESS_AND_TMC/COSTING_METHODOLOGY.md",
+  "engineering_registry": {
+    "path": "03_SHARED_ASSETS/3D_Models/registry/component_registry.json",
+    "revision": "M1a-r2",
+    "sha256": "517FEA52396E86F0ED78EF36D62194A1A2963E6C177FBE56802123700CA57A57",
+    "note": "Frozen; read-only (D15). The BOM mapping is held here."
+  },
+  "evidence_support_buckets": {
+    "Catalogue reference": "published_price",
+    "Catalogue reference (snippet)": "published_price_unverified",
+    "Calculated": "calculated_estimate",
+    "Assumed": "unresolved_allowance",
+    "Pending validation": "unresolved_allowance"
+  },
+  "fx": {
+    "source": "Bank Negara Malaysia daily 12:00 exchange rates as republished by data.gov.my (dataset exchangerates_daily_1200); bnm.gov.my returned HTTP 403 to automated fetch",
+    "url": "https://api.data.gov.my/data-catalogue?id=exchangerates_daily_1200&sort=-date&limit=10",
+    "rate_date": "2026-12-14",
+    "access_date": "2026-12-15",
+    "rate_type": "middle",
+    "rates_to_myr": {
+      "MYR": 1.0,
+      "USD": 4.1783,
+      "EUR": 4.5065,
+      "GBP": 5.3973,
+      "CNY": 0.6252,
+      "SGD": 3.2212,
+      "AUD": 2.7213,
+      "NZD": 2.2456
+    },
+    "evidence": "Catalogue reference",
+    "limitations": "Republication of BNM figures by data.gov.my not independently confirmed against bnm.gov.my. Units inferred as MYR per 1 foreign unit."
+  },
+  "batch_basis": {
+    "note": "Production/procurement batch sizes (D2). Not annual sales volumes.",
+    "batch_sizes": [
+      {
+        "units": 1,
+        "phase": "one-off prototype"
+      },
+      {
+        "units": 12,
+        "phase": "small-batch pilot"
+      },
+      {
+        "units": 100,
+        "phase": "commercial batch"
+      },
+      {
+        "units": 200,
+        "phase": "commercial batch"
+      },
+      {
+        "units": 400,
+        "phase": "commercial batch"
+      },
+      {
+        "units": 600,
+        "phase": "commercial batch"
+      },
+      {
+        "units": 800,
+        "phase": "commercial batch"
+      }
+    ]
+  },
+  "procurement_adjustments": {
+    "shipping_per_order_myr": 80.0,
+    "supplier_orders_per_batch": 12,
+    "shipping_evidence": "Assumed",
+    "shipping_basis": "No shipping rate researched. Allowance of RM80 per supplier order over 12 distinct suppliers/orders per batch; free-shipping thresholds not applied. Unresolved allowance.",
+    "import_duty": {
+      "treatment": "excluded_from_base",
+      "evidence": "Pending validation",
+      "note": "No authoritative per-HS-code rate found. MITI (snippet) states 86% of ITA tariff lines are at zero duty; not item-verified."
+    },
+    "sales_tax": {
+      "treatment": "excluded_from_base",
+      "evidence": "Catalogue reference (snippet)",
+      "note": "Sales tax 5%/10% by HS classification (secondary sources); LVG sales tax 10% on goods <= RM500 imported (MOF press release 18 Dec 2023, effective 1 Jan 2024). Applicability per item and for a registered manufacturer is unresolved (D9); shown as sensitivity only."
+    }
+  },
+  "rate_evidence": [
+    {
+      "rate_id": "R-B-TEG",
+      "item": "SP1848-27145 TEG 40x40 mm",
+      "supplier": "Little Bird Electronics (AU)",
+      "url": "https://littlebirdelectronics.com.au/products/thermoelectric-generator-teg-module-sp1848-27145-40-x-40mm",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only (page HTTP 403)",
+      "currency": "AUD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 11.42
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "No volume breaks seen; single price applied to all batches (no volume discount assumed). Thickness 3.4 mm (Little Bird) vs 4.0 mm (Envistia) conflict (G3)."
+    },
+    {
+      "rate_id": "R-B-PZT",
+      "item": "PZT-5H 2-layer (bimorph) bending transducer S233-H5FR-1107XB, approx 2.09 x 0.82 in (53 x 21 mm)",
+      "supplier": "Piezo.com (Piezo Systems)",
+      "url": "https://piezo.com/products/piezoelectric-bending-transducer-s233-h5fr-1107xb",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 425.0
+        },
+        {
+          "qty": 5,
+          "unit_price": 255.0
+        },
+        {
+          "qty": 25,
+          "unit_price": 212.5
+        },
+        {
+          "qty": 100,
+          "unit_price": 170.0
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "Qty 1 USD 425 from snippet. Qty 5/25/100 breaks are Calculated from the snippet statement that volume discounts are roughly 40%/50%/60% at 5+/25+/100+ and vary by model. Alternative seen: Mide PPA-1011 about USD 148.61 at MOQ 40 (Mouser US snippet; size not verified). CP1 refinement: no volume breaks were visible for S233 itself (snippet); the 5/25/100 breaks rest on the general piezo.com discount statement and are unsupported for this part. At list price only, the line would be RM1,775.78/unit at every batch.",
+      "width_correction": "Snippet gives 53.0 x 23.4 x 0.83 mm (not 21 mm wide)."
+    },
+    {
+      "rate_id": "R-B-SCAP",
+      "item": "Eaton PHV-5R4V505-R 5 F 5.4 V supercapacitor",
+      "supplier": "Farnell / element14 (Ireland)",
+      "url": "https://my.element14.com/eaton-bussmann-series/phv-5r4v505-r/cap-5f-5-4v-super-radial/dp/2148516",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only (my.element14.com timed out)",
+      "currency": "EUR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 17.65
+        },
+        {
+          "qty": 100,
+          "unit_price": 8.53
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Ex VAT per snippet. RS UK GBP 10.90 (25-74), 8.18 (250+). Rated 5.4 V, not the source 5.5 V."
+    },
+    {
+      "rate_id": "R-B-CELL",
+      "item": "18650 LiFePO4 3.2 V 1.5 Ah cell (Power Sonic PSL-FP-IFR18650EC)",
+      "supplier": "TRC Electronics (qty 1, snippet); DigiKey US (qty 189, page fetched)",
+      "url": "https://www.digikey.com/en/products/detail/power-sonic-corporation/PSL-FP-IFR18650EC/13577493",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched (189-tier); qty 1 search_snippet_only",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 3.85
+        },
+        {
+          "qty": 189,
+          "unit_price": 3.15698
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "Breaks combine two suppliers; dimensions 18.3 x 65.0 mm (DigiKey). Cycle life not verified."
+    },
+    {
+      "rate_id": "R-B-HOLDER",
+      "item": "Keystone 1042 18650 holder (SMT tab)",
+      "supplier": "DigiKey US",
+      "url": "https://www.digikey.com/en/products/detail/keystone-electronics/1042/2745668",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 5.99
+        },
+        {
+          "qty": 10,
+          "unit_price": 4.973
+        },
+        {
+          "qty": 25,
+          "unit_price": 4.6184
+        },
+        {
+          "qty": 100,
+          "unit_price": 4.25
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "SMT holder; registry places holder on standoffs, not on PCB (A-05)."
+    },
+    {
+      "rate_id": "R-B-LED",
+      "item": "Cree XP-E2 red (XPEBRD-L1-0000-00902), 3535 package",
+      "supplier": "LCSC",
+      "url": "https://ph.rs-online.com/web/p/leds/9047351",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 3.2101
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "LCSC reference start price for the red part (snippet). URL is the RS listing of the amber XP-E2 seen by the researcher; LCSC URL not captured. Used as proxy for amber and white channels (Assumed)."
+    },
+    {
+      "rate_id": "R-B-TIR",
+      "item": "Carclo 10412 TIR lens 9.9 x 9.9 mm, 18 deg",
+      "supplier": "DigiKey US",
+      "url": "https://www.digikey.com/en/products/detail/carclo-technical-plastics/10412/2641658",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 2.32
+        },
+        {
+          "qty": 40,
+          "unit_price": 1.41125
+        },
+        {
+          "qty": 120,
+          "unit_price": 1.25767
+        },
+        {
+          "qty": 520,
+          "unit_price": 1.10585
+        },
+        {
+          "qty": 1000,
+          "unit_price": 1.0534
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "18 deg, not source 15 deg FWHM; no 15 deg 10 mm lens price found."
+    },
+    {
+      "rate_id": "R-A-WIO",
+      "item": "Seeed Wio-E5 module 317990829 (cut tape / reel)",
+      "supplier": "DigiKey Malaysia",
+      "url": "https://www.digikey.my/en/products/detail/seeed-technology-co-ltd/317990829/16128313",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 56.64
+        },
+        {
+          "qty": 10,
+          "unit_price": 49.25
+        },
+        {
+          "qty": 25,
+          "unit_price": 46.6836
+        },
+        {
+          "qty": 100,
+          "unit_price": 43.1642
+        },
+        {
+          "qty": 250,
+          "unit_price": 41.05744
+        },
+        {
+          "qty": 500,
+          "unit_price": 39.57118
+        },
+        {
+          "qty": 1000,
+          "unit_price": 38.0643
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Without-VAT price shown for qty 1; tiers treated on the same basis. 0 stock (1,000 expected 19 Mar 2027). Bulk 317990687 seen at RM 29.10 qty 1 on a search page (tax unclear), not used."
+    },
+    {
+      "rate_id": "R-A-ADXL",
+      "item": "ADXL362BCCZ-RL",
+      "supplier": "DigiKey Malaysia",
+      "url": "https://www.digikey.my/en/products/detail/analog-devices-inc/ADXL362BCCZ-RL/3757930",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 37.37
+        },
+        {
+          "qty": 5,
+          "unit_price": 33.756
+        },
+        {
+          "qty": 10,
+          "unit_price": 32.422
+        },
+        {
+          "qty": 25,
+          "unit_price": 30.8272
+        },
+        {
+          "qty": 50,
+          "unit_price": 29.7368
+        },
+        {
+          "qty": 100,
+          "unit_price": 28.7374
+        },
+        {
+          "qty": 500,
+          "unit_price": 27.11306
+        },
+        {
+          "qty": 5000,
+          "unit_price": 24.46077
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "0 stock, backorder."
+    },
+    {
+      "rate_id": "R-A-VEML",
+      "item": "VEML7700-TT",
+      "supplier": "DigiKey Malaysia",
+      "url": "https://www.digikey.my/en/products/detail/vishay-semiconductor-opto-division/VEML7700-TT/6210690",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 5.89
+        },
+        {
+          "qty": 5,
+          "unit_price": 5.206
+        },
+        {
+          "qty": 10,
+          "unit_price": 4.948
+        },
+        {
+          "qty": 25,
+          "unit_price": 4.646
+        },
+        {
+          "qty": 50,
+          "unit_price": 4.4396
+        },
+        {
+          "qty": 100,
+          "unit_price": 4.251
+        },
+        {
+          "qty": 500,
+          "unit_price": 3.8712
+        },
+        {
+          "qty": 1000,
+          "unit_price": 3.72991
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": ""
+    },
+    {
+      "rate_id": "R-A-ST25",
+      "item": "ST25DV04K-IER6S3 (SO8)",
+      "supplier": "DigiKey Malaysia",
+      "url": "https://www.digikey.my/en/products/detail/stmicroelectronics/ST25DV04K-IER6S3/6691417",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 4.22
+        },
+        {
+          "qty": 10,
+          "unit_price": 3.634
+        },
+        {
+          "qty": 25,
+          "unit_price": 3.428
+        },
+        {
+          "qty": 100,
+          "unit_price": 3.1423
+        },
+        {
+          "qty": 250,
+          "unit_price": 2.97056
+        },
+        {
+          "qty": 500,
+          "unit_price": 2.8491
+        },
+        {
+          "qty": 1000,
+          "unit_price": 2.73443
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "0 stock; lead time 26 weeks."
+    },
+    {
+      "rate_id": "R-A-REED",
+      "item": "Standex-Meder MK24-A-1 SMD reed switch",
+      "supplier": "DigiKey Malaysia",
+      "url": "https://www.digikey.my/en/products/detail/standex-meder-electronics/MK24-A-1/2440230",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 20.14
+        },
+        {
+          "qty": 10,
+          "unit_price": 16.808
+        },
+        {
+          "qty": 25,
+          "unit_price": 15.5732
+        },
+        {
+          "qty": 100,
+          "unit_price": 13.885
+        },
+        {
+          "qty": 250,
+          "unit_price": 12.91396
+        },
+        {
+          "qty": 500,
+          "unit_price": 12.26036
+        },
+        {
+          "qty": 1000,
+          "unit_price": 12.02242
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Only candidate checked."
+    },
+    {
+      "rate_id": "R-A-LTC3108",
+      "item": "LTC3108EDE#PBF (DFN-12 4 x 3)",
+      "supplier": "DigiKey Malaysia",
+      "url": "https://www.digikey.my/en/products/detail/analog-devices-inc/LTC3108EDE-PBF/2186967",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 42.77
+        },
+        {
+          "qty": 10,
+          "unit_price": 33.375
+        },
+        {
+          "qty": 91,
+          "unit_price": 28.59604
+        },
+        {
+          "qty": 182,
+          "unit_price": 27.61225
+        },
+        {
+          "qty": 273,
+          "unit_price": 27.11971
+        },
+        {
+          "qty": 546,
+          "unit_price": 26.3972
+        },
+        {
+          "qty": 1001,
+          "unit_price": 25.87104
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Tube."
+    },
+    {
+      "rate_id": "R-A-AEM20940",
+      "item": "e-peas AEM20940-QFN (QFN28 5 x 5)",
+      "supplier": "Xonelec",
+      "url": "https://www.xonelec.com/mpn/e-peas/aem20940qfn",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 8.676
+        },
+        {
+          "qty": 10,
+          "unit_price": 6.314
+        },
+        {
+          "qty": 25,
+          "unit_price": 5.94
+        },
+        {
+          "qty": 100,
+          "unit_price": 5.478
+        },
+        {
+          "qty": 250,
+          "unit_price": 5.159
+        },
+        {
+          "qty": 1000,
+          "unit_price": 4.983
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Page: all prices exclude GST. Alternative Solsta UK GBP 5.25 ex VAT. Alternative candidate only (not summed)."
+    },
+    {
+      "rate_id": "R-A-LTC3588",
+      "item": "LTC3588EMSE-1#PBF (MSOP-10 EP)",
+      "supplier": "DigiKey Malaysia",
+      "url": "https://www.digikey.my/en/products/detail/analog-devices-inc/LTC3588EMSE-1-PBF/2213929",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 46.53
+        },
+        {
+          "qty": 10,
+          "unit_price": 36.441
+        },
+        {
+          "qty": 50,
+          "unit_price": 32.388
+        },
+        {
+          "qty": 100,
+          "unit_price": 31.1336
+        },
+        {
+          "qty": 250,
+          "unit_price": 29.80936
+        },
+        {
+          "qty": 500,
+          "unit_price": 29.01138
+        },
+        {
+          "qty": 1000,
+          "unit_price": 28.35435
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": ""
+    },
+    {
+      "rate_id": "R-A-MOSFET",
+      "item": "onsemi 2N7002 SOT-23",
+      "supplier": "DigiKey Malaysia",
+      "url": "https://www.digikey.my/en/products/detail/onsemi/2N7002/244664",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 2.82
+        },
+        {
+          "qty": 10,
+          "unit_price": 1.735
+        },
+        {
+          "qty": 50,
+          "unit_price": 1.2654
+        },
+        {
+          "qty": 100,
+          "unit_price": 1.1124
+        },
+        {
+          "qty": 500,
+          "unit_price": 0.84234
+        },
+        {
+          "qty": 3000,
+          "unit_price": 0.58412
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Vgs(th) max 2.5 V; suitability for 3.3 V gate drive at pulse current not established (DSC-19)."
+    },
+    {
+      "rate_id": "R-A-ANT",
+      "item": "Johanson 0915AT43A0026001E 902-928 MHz chip antenna, 7.0 x 2.0 x 0.8 mm",
+      "supplier": "DigiKey Malaysia",
+      "url": "https://www.digikey.my/en/products/detail/johanson-technology-inc/0915AT43A0026001E/2392134",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 3.48
+        },
+        {
+          "qty": 10,
+          "unit_price": 2.975
+        },
+        {
+          "qty": 25,
+          "unit_price": 2.8028
+        },
+        {
+          "qty": 100,
+          "unit_price": 2.5681
+        },
+        {
+          "qty": 250,
+          "unit_price": 2.42644
+        },
+        {
+          "qty": 500,
+          "unit_price": 2.3264
+        },
+        {
+          "qty": 1000,
+          "unit_price": 2.23198
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Passband includes AS923 920-923 MHz."
+    },
+    {
+      "rate_id": "R-C-AL-PLATE38",
+      "item": "Al 6061-T651 machine-ready blank 1.5 x 6 x 12 in",
+      "supplier": "Zoro (US)",
+      "url": "https://www.zoro.com/zoro-select-precision-machine-ready-blank-ub-6061-1500-06-12/i/G616214423/",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 210.99
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "US retail precision blank; likely above Malaysian stockist or mill price (LME cash USD 2,978/t on 9 Dec 2026, context only). Snippet alternative OnlineMetals USD 153.93."
+    },
+    {
+      "rate_id": "R-C-AL-SHEET3",
+      "item": "Aluminium sheet 600 x 600 x 3 mm (RS PRO, alloy not stated)",
+      "supplier": "RS Malaysia",
+      "url": "https://my.rs-online.com/web/p/metal-sheets/0676889",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only (page 403)",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 228.0
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "Alloy not confirmed as 6061."
+    },
+    {
+      "rate_id": "R-C-CU-PLATE38",
+      "item": "C110 copper plate 1.5 x 12 x 12 in (69.552 lb)",
+      "supplier": "Speedy Metals (US)",
+      "url": "https://speedymetals.com/p-160-1-12-ca-110-copper-plate.aspx",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only (connection refused)",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 1987.2
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "Equivalent to about USD 62.8/kg; US retail plate. Cut-to-size purchase not priced."
+    },
+    {
+      "rate_id": "R-C-SS-FLAT",
+      "item": "304 stainless flat bar 20 x 6 x 1000 mm",
+      "supplier": "The Metal Store (UK)",
+      "url": "https://www.themetalstore.co.uk/products/1-metre-lengths-6mm-thick-304-grade-stainless-steel-flat-bar",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "GBP",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 10.0
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "GBP 10.00 ex VAT (12.00 inc VAT); 0.94 kg."
+    },
+    {
+      "rate_id": "R-C-PTFE-SHEET3",
+      "item": "White PTFE-based sheet 600 x 300 x 3 mm (lot of 2 for MYR 860.12)",
+      "supplier": "RS Malaysia",
+      "url": "https://my.rs-online.com/",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only (RS stock 068-0678; page 403)",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 430.06
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "Per-sheet price Calculated as 860.12 / 2. May be a PTFE-based laminate, not virgin PTFE (source requires virgin PTFE). Low confidence."
+    },
+    {
+      "rate_id": "R-C-PC-SHEET3",
+      "item": "Polycarbonate sheet 600 x 600 x 3 mm (UV stabilisation not stated)",
+      "supplier": "RS Malaysia",
+      "url": "https://my.rs-online.com/",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only (RS stock 748-1308; page 403)",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 806.05
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "Alternative (marketplace, UV stated): Fruugo MY 400 x 800 x 3 mm RM 339.00. 2 mm sheet not priced; 3 mm used for the 2 mm window (Assumed)."
+    },
+    {
+      "rate_id": "R-C-PEEK-ROD12",
+      "item": "PEEK rod 12 mm x 300 mm (RS PRO beige)",
+      "supplier": "RS UK",
+      "url": "https://uk.rs-online.com/web/p/plastic-rods/0514360",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only",
+      "currency": "GBP",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 18.09
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Ex VAT per snippet. Goodfellow grey equivalent GBP 262.68 (snippet) shows wide spread."
+    },
+    {
+      "rate_id": "R-C-THERMPAD",
+      "item": "Bergquist Gap Pad 3000S30 1 mm 100 x 100 mm, pack of 32",
+      "supplier": "RS UK",
+      "url": "https://uk.rs-online.com/web/p/thermal-interface-pads/0711031",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only",
+      "currency": "GBP",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 235.84
+        }
+      ],
+      "pack_content": 320000,
+      "pack_unit": "mm2",
+      "tax_treatment": "exclusive",
+      "notes": "Ex VAT per snippet; RS product URL reconstructed from stock number 0711031 (not opened). 3 W/mK series nominal."
+    },
+    {
+      "rate_id": "R-C-SILFOAM",
+      "item": "Closed-cell silicone foam 12 x 12 in x 1/16 in (1.6 mm)",
+      "supplier": "Zoro (US)",
+      "url": "https://www.zoro.com/i/G2444673/",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 34.49
+        }
+      ],
+      "pack_content": 92903,
+      "pack_unit": "mm2",
+      "tax_treatment": "unclear",
+      "notes": "1.6 mm, not the source 1.0 mm."
+    },
+    {
+      "rate_id": "R-C-PASTE",
+      "item": "Arctic MX-4 thermal paste 4 g",
+      "supplier": "Jayacom (Malaysia)",
+      "url": "https://www.jayacom.my/arctic-mx-4-4g-premium-performance-thermal-paste-high-thermal-conductivity-long-durability-non-conductive",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 39.0
+        }
+      ],
+      "pack_content": 4.0,
+      "pack_unit": "g",
+      "tax_treatment": "unclear",
+      "notes": "Retail consumer tube; source TIM conductivity spec (k 3.0 W/mK) not checked against product."
+    },
+    {
+      "rate_id": "R-C-ORING",
+      "item": "Silicone O-ring cord 2.5 mm x 5 m (RS PRO 234-2908)",
+      "supplier": "RS UK",
+      "url": "https://uk.rs-online.com/web/p/o-ring-cords/2342908",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only",
+      "currency": "GBP",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 19.6
+        }
+      ],
+      "pack_content": 5000,
+      "pack_unit": "mm",
+      "tax_treatment": "exclusive",
+      "notes": "Cord size vs groove not designed (G7)."
+    },
+    {
+      "rate_id": "R-C-COAT",
+      "item": "MG Chemicals 419D acrylic conformal coating 55 mL",
+      "supplier": "DigiKey US",
+      "url": "https://www.digikey.com/en/products/detail/mg-chemicals/419D-55ML/9657990",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 24.66
+        },
+        {
+          "qty": 5,
+          "unit_price": 21.498
+        },
+        {
+          "qty": 10,
+          "unit_price": 20.371
+        },
+        {
+          "qty": 25,
+          "unit_price": 19.0616
+        },
+        {
+          "qty": 50,
+          "unit_price": 18.1906
+        },
+        {
+          "qty": 100,
+          "unit_price": 17.4103
+        }
+      ],
+      "pack_content": 55,
+      "pack_unit": "mL",
+      "tax_treatment": "unclear",
+      "notes": ""
+    },
+    {
+      "rate_id": "R-C-BOLT-M8",
+      "item": "M8 x 25 A2 stainless security pin-Torx button screw (WF26751)",
+      "supplier": "Westfield Fasteners (UK)",
+      "url": "https://www.westfieldfasteners.co.uk/Bolts-Screws-Metric/Security-Pin-Torx-Button-Screw-M8x25-A2-Stainless.html",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "GBP",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 1.84
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Quantity discounts exist but breaks not listed."
+    },
+    {
+      "rate_id": "R-C-NORDLOCK",
+      "item": "Nord-Lock NL8SS M8 washer pair 316L",
+      "supplier": "Westfield Fasteners (UK)",
+      "url": "https://westfieldfasteners.co.uk/Metric-Washers/Nord-Lock-Washer-M8-8.7mm-x-13.5mm-316L-Stainless-NL8SS,-per-pair.html",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "GBP",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 2.44
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Per pair; prices exclude VAT per page."
+    },
+    {
+      "rate_id": "R-C-INSERT-M8",
+      "item": "PEM CLS-M8-1 self-clinching nut (proxy for blind captive insert)",
+      "supplier": "Zoro (US)",
+      "url": "https://www.zoro.com/pem-clinch-nuts-cls-m8-1/i/G416133252/",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 12.98
+        }
+      ],
+      "pack_size": 2,
+      "tax_treatment": "unclear",
+      "notes": "USD 6.49 each, sold in multiples of 2. A clinch nut is not the blind captive insert in the registry (A-15); proxy only."
+    },
+    {
+      "rate_id": "R-C-M3SCREW",
+      "item": "M3 x 12 18-8 stainless socket cap screw, pack of 100",
+      "supplier": "Zoro (US)",
+      "url": "https://www.zoro.com/newport-fasteners-m3-050-socket-head-cap-screw-standard-18-8-stainless-steel-12-mm-length-100-pk-134969-100/i/G006330498",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 44.99
+        }
+      ],
+      "pack_size": 100,
+      "tax_treatment": "unclear",
+      "notes": "Snippet alternative RS UK DIN912 M3x12 GBP 2.82 per 100."
+    },
+    {
+      "rate_id": "R-C-SHOULDER",
+      "item": "Essentra MNI-M3-1.3 nylon shoulder washer",
+      "supplier": "DigiKey UK",
+      "url": "https://www.digikey.co.uk/en/products/detail/essentra-components/MNIM3-1-0/241676",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched (shown as related item on the MNIM3-1.0 page)",
+      "currency": "GBP",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 0.32
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Nylon (source allows PEEK/nylon). MNIM3-1.0 itself is obsolete."
+    },
+    {
+      "rate_id": "R-C-SPACER",
+      "item": "Harwin R30-6700494 nylon spacer M3, 4 mm",
+      "supplier": "DigiKey UK",
+      "url": "https://www.digikey.co.uk/en/products/detail/harwin-inc/R30-6700494/2264508",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "GBP",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 0.49
+        },
+        {
+          "qty": 10,
+          "unit_price": 0.384
+        },
+        {
+          "qty": 100,
+          "unit_price": 0.3079
+        },
+        {
+          "qty": 500,
+          "unit_price": 0.2696
+        },
+        {
+          "qty": 1000,
+          "unit_price": 0.25593
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Unthreaded nylon spacer; source specifies insulated standoffs (material not PEEK)."
+    },
+    {
+      "rate_id": "R-D-PCB4L",
+      "item": "JLCPCB 4-layer FR-4 board charge USD 70.60 per m2; example 100 pcs 100 x 100 mm total USD 106.30",
+      "supplier": "JLCPCB (blog, 2024-03-06)",
+      "url": "https://jlcpcb.com/blog/special-discount-on-quality-4-layers-pcbs",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 70.6
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "2024 figures; page shows an Aug 2026 'adjusts FR4 pricing' headline without figures, so may be superseded. ENIG surcharge applies only above 30% exposed ENIG area (JLCPCB help)."
+    },
+    {
+      "rate_id": "R-D-PCBA",
+      "item": "JLCPCB PCBA Standard: setup USD 25.56 (single side), stencil USD 8.21, feeder loading USD 1.53 per part type, USD 0.0016 per joint (first 50,000)",
+      "supplier": "JLCPCB help",
+      "url": "https://jlcpcb.com/help/article/pcb-assembly-price",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 0.0016
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "Component cost and shipping excluded; prices may vary with exchange rate."
+    },
+    {
+      "rate_id": "R-D-ANODISE",
+      "item": "Black anodising price references (vendor blogs): about USD 125 single part; about USD 2.50 each at 200 pcs",
+      "supplier": "ecoreprap (vendor blog)",
+      "url": "https://ecoreprap.com/surface-finish/how-much-does-anodizing-cost/",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 125.0
+        },
+        {
+          "qty": 200,
+          "unit_price": 2.5
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "International blog figures, not a price list. Modelled as minimum lot USD 125 plus USD 2.50 per part."
+    },
+    {
+      "rate_id": "R-D-CNC",
+      "item": "CNC 3-axis machine-hour benchmarks: USD 35-120/h (RapidDirect), typical USD 35-80/h; TFG USA USD 20-30/h",
+      "supplier": "RapidDirect, TFG USA (blogs)",
+      "url": "https://www.rapiddirect.com/blog/cnc-milling-cost-guide/",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 57.5
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "No Malaysian shop rate found. Base = midpoint of the typical range (Calculated); applicability to Malaysia Assumed."
+    },
+    {
+      "rate_id": "R-D-WAGE",
+      "item": "DOSM Salaries & Wages Survey 2024: plant and machine-operators and assemblers mean RM 2,404/month (manufacturing mean RM 3,357 in 2025)",
+      "supplier": "Department of Statistics Malaysia",
+      "url": "https://www.dosm.gov.my/portal-main/release-content/salaries-and-wages-survey-report-2024",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 2404.0
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "n/a",
+      "notes": "Minimum wage RM 1,700/month from 1 Feb 2025 (The Star, news source) is the floor reference."
+    },
+    {
+      "rate_id": "R-E-CNC-CN",
+      "item": "China 3-axis CNC milling machine-hour benchmark USD 20-60/h (4-axis 30-80, 5-axis 60-140, turning 18-50)",
+      "supplier": "Haizol (China manufacturing platform blog, dated 9 Nov 2026)",
+      "url": "https://www.haizol.com/blog/cnc-machining-cost-china",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched (via summarising fetch tool)",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 40.0
+        }
+      ],
+      "range": {
+        "low": 20.0,
+        "high": 60.0
+      },
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "geography": "China (regional outsourcing); not a Malaysian rate",
+      "notes": "Base = midpoint (Calculated). Commercial platform blog. No Malaysian machine-hour rate was found (Payscale MY operator wage only)."
+    },
+    {
+      "rate_id": "R-E-AL-BULK",
+      "item": "6061-T6 aluminium bulk/mill price reference USD 4.19-7.05/kg (seller blog; alternative table USD 3.50-4.50/kg)",
+      "supplier": "Alibaba.com Seller Blog (aggregating TBK Metal, MWAlloys)",
+      "url": "https://seller.alibaba.com/blogs/2026/southeast-asia/manufacturing/aluminum-alloy-procurement-strategy-alibaba-b2b",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched (via summarising fetch tool)",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 7.05
+        }
+      ],
+      "unit": "per kg",
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "geography": "global / China bulk supply",
+      "notes": "Upper end of the stated range used (conservative). Undated, internally inconsistent ranges, bulk mill quantities, not cut-to-size thick plate; freight and duty excluded. Bounding reference only."
+    },
+    {
+      "rate_id": "R-E-CU-COMMODITY",
+      "item": "World copper reference price RM 48.58/kg (LME converted at BNM rate), 15 Dec 2026",
+      "supplier": "MeltValue Malaysia (aggregator)",
+      "url": "https://meltvalue.com/my/harga-tembaga.md",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched (via summarising fetch tool)",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 48.58
+        }
+      ],
+      "unit": "per kg",
+      "pack_size": 1,
+      "tax_treatment": "n/a",
+      "geography": "commodity benchmark",
+      "notes": "Cathode-equivalent commodity value: a FLOOR, not a purchasable C11000 plate price. Used only as a lower bound."
+    },
+    {
+      "rate_id": "R-E-PZT-PPA1011",
+      "item": "Piezo.com S128-J1FR-1808YB (= Mide Volture PPA-1011) encapsulated PZT energy harvester, 71 x 25.4 x 0.71 mm, 0.7 mW at +/-8 g rating, 134 Hz base resonance",
+      "supplier": "piezo.com",
+      "url": "https://piezo.com/products/piezoelectric-bending-transducer-s128-j1fr-1808yb",
+      "access_date": "2026-12-15",
+      "verification": "search_snippet_only (piezo.com HTTP 429)",
+      "currency": "USD",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 292.82
+        },
+        {
+          "qty": 5,
+          "unit_price": 175.69
+        },
+        {
+          "qty": 25,
+          "unit_price": 117.13
+        },
+        {
+          "qty": 100,
+          "unit_price": 87.85
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "unclear",
+      "notes": "Mouser US about USD 148.61 at MOQ 40 (snippet). Larger than the 50 x 15 mm element; needs tip-mass tuning to 15-25 Hz; rated output is at +/-8 g and 134 Hz, not in-situ yield."
+    },
+    {
+      "rate_id": "R-E-HS-SKV",
+      "item": "Wakefield Thermal SKV505014-CU copper skived-fin heatsink 50 x 50 x 14 mm",
+      "supplier": "DigiKey Malaysia",
+      "url": "https://www.digikey.my/en/products/detail/wakefield-thermal-solutions/SKV505014-CU/10108365",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched (via summarising fetch tool)",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 105.71
+        },
+        {
+          "qty": 10,
+          "unit_price": 93.54
+        },
+        {
+          "qty": 25,
+          "unit_price": 89.09
+        },
+        {
+          "qty": 50,
+          "unit_price": 85.87
+        },
+        {
+          "qty": 100,
+          "unit_price": 82.76
+        },
+        {
+          "qty": 300,
+          "unit_price": 78.05
+        },
+        {
+          "qty": 500,
+          "unit_price": 75.95
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Fin height 14 mm vs 30 mm design; push-pin mount; 0 stock, 16-week lead."
+    },
+    {
+      "rate_id": "R-E-HS-ATS",
+      "item": "Advanced Thermal Solutions ATS-CPX054054025-128-C2-R0 aluminium heatsink 54 x 54 x 25 mm",
+      "supplier": "DigiKey Malaysia",
+      "url": "https://www.digikey.my/en/products/result?keywords=ATS-CPX054054025-128-C2-R0",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched (via summarising fetch tool)",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 27.34
+        },
+        {
+          "qty": 10,
+          "unit_price": 24.204
+        },
+        {
+          "qty": 25,
+          "unit_price": 23.056
+        },
+        {
+          "qty": 50,
+          "unit_price": 22.2228
+        },
+        {
+          "qty": 100,
+          "unit_price": 21.419
+        },
+        {
+          "qty": 250,
+          "unit_price": 20.40032
+        },
+        {
+          "qty": 500,
+          "unit_price": 19.66094
+        },
+        {
+          "qty": 1000,
+          "unit_price": 18.94751
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "Aluminium (k about 167 vs 400 W/mK copper), fin height 25 mm vs 30 mm, blue anodised."
+    },
+    {
+      "rate_id": "R-E-ENC-HAMMOND",
+      "item": "Hammond 1455L1201BK extruded aluminium enclosure, black, 120 x 103 x 30.5 mm",
+      "supplier": "DigiKey Malaysia",
+      "url": "https://www.digikey.my/en/products/result?keywords=1455L1201BK",
+      "access_date": "2026-12-15",
+      "verification": "page_fetched (via summarising fetch tool)",
+      "currency": "MYR",
+      "price_breaks": [
+        {
+          "qty": 1,
+          "unit_price": 152.86
+        },
+        {
+          "qty": 5,
+          "unit_price": 128.794
+        },
+        {
+          "qty": 10,
+          "unit_price": 119.725
+        },
+        {
+          "qty": 25,
+          "unit_price": 108.7732
+        },
+        {
+          "qty": 50,
+          "unit_price": 101.196
+        },
+        {
+          "qty": 100,
+          "unit_price": 98.17
+        }
+      ],
+      "pack_size": 1,
+      "tax_treatment": "exclusive",
+      "notes": "103 mm wide (design 90) and 30.5 mm high (design 33): envelope non-conforming; 1.52 mm wall; apertures need secondary machining."
+    }
+  ],
+  "fabrication_basis": {
+    "note": "Parametric estimates (Calculated) from published stock and machine-rate references with Assumed drivers (blank sizes, cycle times, setup hours, scrap). Not quotations. One-off NRE is listed separately and excluded from unit cost.",
+    "machine_rates_myr_per_h": {
+      "cnc_3axis": {
+        "low": 146.24,
+        "base": 240.25,
+        "high": 334.26,
+        "basis": "USD 35 / 57.5 / 80 per h x 4.1783 (R-D-CNC typical range; midpoint base)",
+        "evidence": "Calculated"
+      },
+      "workshop": {
+        "low": 83.57,
+        "base": 104.46,
+        "high": 125.35,
+        "basis": "USD 20 / 25 / 30 per h x 4.1783 (TFG USA low-end figure used for sawing, drilling, cutting, routing)",
+        "evidence": "Calculated"
+      }
+    },
+    "materials": [
+      {
+        "material_id": "AL6061_PLATE38",
+        "stock_rate_ref": "R-C-AL-PLATE38",
+        "stock_dims_mm": [
+          152.4,
+          304.8,
+          38.1
+        ],
+        "density_g_cm3": 2.7,
+        "utilisation": 0.78,
+        "utilisation_basis": "Shell blank 126 x 96 nests 3 per 152.4 x 304.8 plate: 3 x 126 x 96 / (152.4 x 304.8) = 0.78"
+      },
+      {
+        "material_id": "AL_SHEET3",
+        "stock_rate_ref": "R-C-AL-SHEET3",
+        "stock_dims_mm": [
+          600,
+          600,
+          3
+        ],
+        "density_g_cm3": 2.7,
+        "utilisation": 0.8,
+        "utilisation_basis": "Base blank 126 x 96 nests 4 x 6 = 24 per 600 x 600 sheet: 24 x 126 x 96 / 360000 = 0.81; 0.80 used"
+      },
+      {
+        "material_id": "CU_PLATE38",
+        "stock_rate_ref": "R-C-CU-PLATE38",
+        "stock_dims_mm": [
+          304.8,
+          304.8,
+          38.1
+        ],
+        "density_g_cm3": 8.94,
+        "utilisation": 0.9,
+        "utilisation_basis": "Heatsink blank 58 x 58 nests 5 x 5 = 25 per plate: 25 x 58 x 58 / 304.8^2 = 0.905"
+      },
+      {
+        "material_id": "SS304_FLAT",
+        "stock_rate_ref": "R-C-SS-FLAT",
+        "stock_dims_mm": [
+          20,
+          6,
+          1000
+        ],
+        "density_g_cm3": 7.93,
+        "utilisation": 0.9,
+        "utilisation_basis": "7 x 129 mm cuts per 1 m bar = 0.903"
+      },
+      {
+        "material_id": "PTFE_SHEET3",
+        "stock_rate_ref": "R-C-PTFE-SHEET3",
+        "stock_dims_mm": [
+          600,
+          300,
+          3
+        ],
+        "density_g_cm3": 2.2,
+        "utilisation": 0.8,
+        "utilisation_basis": "Gasket blank 126 x 96 nests 4 x 3 = 12 per sheet: 0.81"
+      },
+      {
+        "material_id": "PC_SHEET3",
+        "stock_rate_ref": "R-C-PC-SHEET3",
+        "stock_dims_mm": [
+          600,
+          600,
+          3
+        ],
+        "density_g_cm3": 1.2,
+        "utilisation": 0.8,
+        "utilisation_basis": "Assumed"
+      },
+      {
+        "material_id": "PEEK_ROD12",
+        "stock_rate_ref": "R-C-PEEK-ROD12",
+        "stock_shape": "round",
+        "stock_dims_mm": [
+          12,
+          12,
+          300
+        ],
+        "density_g_cm3": 1.3,
+        "utilisation": 0.85,
+        "utilisation_basis": "Assumed (saw kerf and facing)"
+      }
+    ],
+    "density_evidence": "Assumed (standard handbook densities; not sourced in CP1)",
+    "parts": [
+      {
+        "fab_id": "FAB-SHELL",
+        "name": "Anodised Al 6061 outer shell",
+        "machine": "cnc_3axis",
+        "blanks": [
+          {
+            "material_id": "AL6061_PLATE38",
+            "dims_mm": [
+              126,
+              96,
+              38.1
+            ]
+          }
+        ],
+        "cycle_min": 75,
+        "setup_h_per_batch": 4.0,
+        "scrap": 0.05,
+        "finishing": [
+          {
+            "name": "Type II black anodise (lot shared by shell, pod and baffles)",
+            "per_part": 2.5,
+            "min_lot": 125.0,
+            "currency": "USD",
+            "parts": 1,
+            "rate_ref": "R-D-ANODISE",
+            "lot_group": "ANOD-BLACK"
+          }
+        ],
+        "nre": {
+          "cam_programming_h": 12,
+          "fixtures": "2 soft-jaw/vacuum fixtures (not priced)"
+        },
+        "basis": "Finished envelope 120 x 90 x 33 (Z 7-40) plus 3 mm per side; full plate thickness 38.1 used as blank height. Operations: 3 setups (front with 7 louver slots and RF counterbore; rear cavities; -X end wall 7 vent ports). Cycle 75 min Assumed."
+      },
+      {
+        "fab_id": "FAB-POD",
+        "name": "18 deg optical pod housing",
+        "machine": "cnc_3axis",
+        "blanks": [
+          {
+            "material_id": "AL6061_PLATE38",
+            "dims_mm": [
+              22,
+              68,
+              38.1
+            ]
+          }
+        ],
+        "cycle_min": 35,
+        "setup_h_per_batch": 2.0,
+        "scrap": 0.05,
+        "finishing": [
+          {
+            "name": "Type II black anodise (in shell lot)",
+            "per_part": 2.5,
+            "min_lot": 125.0,
+            "currency": "USD",
+            "parts": 1,
+            "rate_ref": "R-D-ANODISE",
+            "lot_group": "ANOD-BLACK"
+          }
+        ],
+        "nre": {
+          "cam_programming_h": 6,
+          "fixtures": "18 deg angle fixture (not priced)"
+        },
+        "basis": "Envelope X 16 x Y 62 x Z 24 plus allowance. Ramp face machined on an 18 deg angled fixture (3-axis). Cycle Assumed."
+      },
+      {
+        "fab_id": "FAB-BASE",
+        "name": "Al 6061 base plate with PTFE thermal-break slot",
+        "machine": "cnc_3axis",
+        "blanks": [
+          {
+            "material_id": "AL_SHEET3",
+            "dims_mm": [
+              126,
+              96,
+              3
+            ]
+          }
+        ],
+        "cycle_min": 20,
+        "setup_h_per_batch": 1.5,
+        "scrap": 0.05,
+        "finishing": [],
+        "nre": {
+          "cam_programming_h": 3
+        },
+        "basis": "Profile, 2.5 mm through slot, insert bores, 4 tapped M3 holes, chassis boss (H67-C-BOSS-01) as a bonded/press-fit stud. Sheet alloy not confirmed 6061. No surface treatment specified (corrosion protection open)."
+      },
+      {
+        "fab_id": "FAB-HS",
+        "name": "C11000 copper heatsink, 8 fins, stepped flange",
+        "machine": "cnc_3axis",
+        "blanks": [
+          {
+            "material_id": "CU_PLATE38",
+            "dims_mm": [
+              58,
+              58,
+              38.1
+            ]
+          }
+        ],
+        "cycle_min": 50,
+        "setup_h_per_batch": 2.0,
+        "scrap": 0.05,
+        "finishing": [],
+        "nre": {
+          "cam_programming_h": 4
+        },
+        "basis": "Bounding 54 x 54 x 30 plus allowance. 7 channels 6 mm x 27 mm deep by slitting/end milling in copper, flange step, 4 sleeve holes. Cycle Assumed. Skived or extruded fins not considered (source specifies CNC copper)."
+      },
+      {
+        "fab_id": "FAB-CLAMP",
+        "name": "304 SS rear clamp bars (2)",
+        "machine": "workshop",
+        "blanks": [
+          {
+            "material_id": "SS304_FLAT",
+            "dims_mm": [
+              20,
+              6,
+              129
+            ],
+            "count": 2
+          }
+        ],
+        "cycle_min": 6,
+        "setup_h_per_batch": 0.5,
+        "scrap": 0.02,
+        "finishing": [],
+        "nre": {},
+        "basis": "Saw to 126 mm, drill 9 mm hole, deburr; 3 min per bar Assumed."
+      },
+      {
+        "fab_id": "FAB-PIEZOMECH",
+        "name": "Piezo anchor block, clamp cap and tip mass",
+        "machine": "cnc_3axis",
+        "blanks": [
+          {
+            "material_id": "AL6061_PLATE38",
+            "dims_mm": [
+              8,
+              20,
+              10
+            ],
+            "count": 2
+          },
+          {
+            "material_id": "CU_PLATE38",
+            "dims_mm": [
+              8,
+              15,
+              5
+            ],
+            "count": 1
+          }
+        ],
+        "cycle_min": 12,
+        "setup_h_per_batch": 1.0,
+        "scrap": 0.05,
+        "finishing": [],
+        "nre": {
+          "cam_programming_h": 2
+        },
+        "basis": "Brass/tungsten tip mass costed with the copper stock rate as proxy (Assumed). Sizes from A-04."
+      },
+      {
+        "fab_id": "FAB-PEEK",
+        "name": "PEEK cell standoffs (2) and cold-base insert sleeve (1)",
+        "machine": "workshop",
+        "blanks": [
+          {
+            "material_id": "PEEK_ROD12",
+            "dims_mm": [
+              12,
+              12,
+              22
+            ],
+            "count": 3
+          }
+        ],
+        "cycle_min": 8,
+        "setup_h_per_batch": 0.5,
+        "scrap": 0.05,
+        "finishing": [],
+        "nre": {},
+        "basis": "The sleeve needs OD 13 mm (A-15) but only 12 mm rod was priced; the same per-kg rate is Assumed for 16 mm rod."
+      },
+      {
+        "fab_id": "FAB-PTFE",
+        "name": "PTFE perimeter gasket and slot fill strip",
+        "machine": "workshop",
+        "blanks": [
+          {
+            "material_id": "PTFE_SHEET3",
+            "dims_mm": [
+              126,
+              96,
+              3
+            ]
+          },
+          {
+            "material_id": "PTFE_SHEET3",
+            "dims_mm": [
+              5,
+              95,
+              3
+            ]
+          }
+        ],
+        "cycle_min": 5,
+        "setup_h_per_batch": 0.5,
+        "scrap": 0.03,
+        "finishing": [],
+        "nre": {},
+        "basis": "Knife/waterjet cut. The 2.5 mm slot fill machined from 3 mm strip and bonded (adhesive in BOM-N-ADHESIVE)."
+      },
+      {
+        "fab_id": "FAB-PC",
+        "name": "PC RF window, impact lens and insulating partition",
+        "machine": "cnc_3axis",
+        "blanks": [
+          {
+            "material_id": "PC_SHEET3",
+            "dims_mm": [
+              20,
+              70,
+              3
+            ]
+          },
+          {
+            "material_id": "PC_SHEET3",
+            "dims_mm": [
+              15,
+              56,
+              3
+            ]
+          },
+          {
+            "material_id": "PC_SHEET3",
+            "dims_mm": [
+              90,
+              40,
+              3
+            ]
+          }
+        ],
+        "cycle_min": 10,
+        "setup_h_per_batch": 1.0,
+        "scrap": 0.05,
+        "finishing": [],
+        "nre": {
+          "cam_programming_h": 2
+        },
+        "basis": "Window 2.0 mm and lens 2.8 mm faced from 3 mm sheet. Partition material unspecified in source (INSUL); costed as PC (Assumed, DSC-08)."
+      },
+      {
+        "fab_id": "FAB-BAFFLE",
+        "name": "Light-isolation baffles (2)",
+        "machine": "workshop",
+        "blanks": [
+          {
+            "material_id": "AL_SHEET3",
+            "dims_mm": [
+              8,
+              16,
+              3
+            ],
+            "count": 2
+          }
+        ],
+        "cycle_min": 4,
+        "setup_h_per_batch": 0.5,
+        "scrap": 0.05,
+        "finishing": [
+          {
+            "name": "Black anodise (in shell lot)",
+            "per_part": 2.5,
+            "min_lot": 125.0,
+            "currency": "USD",
+            "parts": 2,
+            "rate_ref": "R-D-ANODISE",
+            "lot_group": "ANOD-BLACK"
+          }
+        ],
+        "nre": {},
+        "basis": "Matte-black baffle material unspecified; costed as black-anodised Al (Assumed)."
+      }
+    ]
+  },
+  "pcb_fab_basis": {
+    "PCB-MAIN": {
+      "board": "Main PCB 4-layer ENIG 26 x 78 x 1.6 mm",
+      "board_area_m2": 0.002028,
+      "rate_per_m2": 70.6,
+      "order_fee": 35.7,
+      "currency": "USD",
+      "min_order_boards": 5,
+      "rate_ref": "R-D-PCB4L",
+      "basis": "Order fee USD 35.70 Calculated from the JLCPCB 2024 example (total 106.30 - board 70.60 for 100 pcs at 100 x 100 mm). ENIG surcharge assumed nil (exposed ENIG <= 30%). Prices may be superseded (Aug 2026 adjustment)."
+    },
+    "PCB-LED": {
+      "board": "LED carrier 50 x 12 mm (registry H67-O-LEDPCB-01)",
+      "board_area_m2": 0.0006,
+      "rate_per_m2": 70.6,
+      "order_fee": 0.0,
+      "currency": "USD",
+      "min_order_boards": 5,
+      "rate_ref": "R-D-PCB4L",
+      "basis": "Ordered with the main PCB (no separate order fee, Assumed). 4-layer rate used as a conservative proxy; a metal-core board may be needed for LED heat (open)."
+    }
+  },
+  "pcba_basis": {
+    "rate_ref": "R-D-PCBA",
+    "currency": "USD",
+    "setup_fee": 25.56,
+    "stencil_fee": 8.21,
+    "feeder_fee_per_unique_part": 1.53,
+    "unique_part_types": 25,
+    "per_joint": 0.0016,
+    "joints_per_board": 240,
+    "basis": "JLCPCB Standard single-side rates (page fetched). Joint count (about 240) and 25 unique part types are Assumed from the BOM: Wio-E5, ADXL362, VEML7700, ST25DV04K, LTC3108, transformer, LTC3588-1, BMS IC, 3 MOSFETs, antenna, reed switch, about 60 passives, connectors."
+  },
+  "assembly_qc_basis": {
+    "labour": {
+      "base_rate_myr_per_h": 12.328,
+      "base_rate_basis": "DOSM 2024 operator mean RM 2,404/month / 195 h (45 h/week x 52 / 12; working-hours basis Assumed)",
+      "statutory_oncost": 0.1495,
+      "statutory_basis": "EPF 13% + SOCSO 1.75% + EIS 0.2% (Assumed; statutory rates not verified in CP1)",
+      "overhead_factor": 1.0,
+      "overhead_basis": "100% factory overhead on direct labour (Assumed)",
+      "evidence": "Calculated"
+    },
+    "operations": [
+      {
+        "op": "Kitting and incoming inspection",
+        "minutes": 6
+      },
+      {
+        "op": "Base plate: bond PTFE slot fill",
+        "minutes": 5
+      },
+      {
+        "op": "Install mounting inserts and PEEK sleeve",
+        "minutes": 3
+      },
+      {
+        "op": "TEG stack: TIM1/TIM2, TEG, heatsink, 4 screws with bushings, torque",
+        "minutes": 8
+      },
+      {
+        "op": "Piezo: anchor, clamp, tip mass",
+        "minutes": 6
+      },
+      {
+        "op": "Zone B: standoffs, holder, cell, supercapacitor strap",
+        "minutes": 5
+      },
+      {
+        "op": "Main PCB on standoffs; harness to TEG, piezo, cell, supercap and LED carrier",
+        "minutes": 10
+      },
+      {
+        "op": "Conformal coating (masking and application)",
+        "minutes": 6
+      },
+      {
+        "op": "LED carrier, TIR lenses and baffles into pod",
+        "minutes": 8
+      },
+      {
+        "op": "Pod into shell; RF window and impact lens with O-ring cord",
+        "minutes": 8
+      },
+      {
+        "op": "Gasket, shell closure and fasteners",
+        "minutes": 6
+      },
+      {
+        "op": "Rear thermal pad and foam",
+        "minutes": 3
+      },
+      {
+        "op": "Laser engraving (operator time; machine rate not found)",
+        "minutes": 2
+      }
+    ],
+    "tests": [
+      {
+        "test": "Firmware flash and configuration",
+        "minutes": 4
+      },
+      {
+        "test": "Functional test: power path, 3 LED channels, LoRa link, ADXL362, VEML7700, NFC, reed",
+        "minutes": 10
+      },
+      {
+        "test": "Sealing check (pressure decay, per unit; not IP67 certification)",
+        "minutes": 5
+      },
+      {
+        "test": "Final inspection, labelling and packing",
+        "minutes": 5
+      }
+    ],
+    "rework": {
+      "fraction_units": 0.05,
+      "minutes_per_rework": 30
+    },
+    "batch_setup_h": 2.0,
+    "evidence": "Calculated",
+    "note": "All minutes, rework fraction and batch setup are Assumed engineering estimates. Test equipment and fixtures are NRE (not priced). Final-assembly yield loss deferred to CP2 to avoid double counting with fabrication scrap."
+  },
+  "bom_lines": [
+    {
+      "bom_id": "BOM-E-TEG",
+      "eng_ids": [
+        "H67-A-TEG-01"
+      ],
+      "name": "SP1848-27145 Bi2Te3 TEG module",
+      "category": "energy_harvesting",
+      "function": "Thermoelectric harvesting from rail-to-air gradient",
+      "manufacturer": "Generic (not stated)",
+      "model": "SP1848-27145",
+      "spec": "40 x 40 x 3.4 mm (source); alpha 0.0485 V/K, R_int 4.0 ohm (source)",
+      "dimensions_mm": [
+        40,
+        40,
+        3.4
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-B-TEG",
+      "evidence": "Catalogue reference (snippet)",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false,
+        "note": "Solid-state; lifecycle assumption in CP2"
+      },
+      "visual": {
+        "package": "ceramic wafer with leads",
+        "datasheet_url": null,
+        "visual_reference_url": null
+      },
+      "discrepancies": [
+        "DSC-04"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-PZT",
+      "eng_ids": [
+        "H67-A-PZT-01"
+      ],
+      "name": "PZT-5H bimorph cantilever",
+      "category": "energy_harvesting",
+      "function": "Vibration harvesting 15-25 Hz",
+      "manufacturer": "Piezo Systems (candidate)",
+      "model": "S233-H5FR-1107XB (candidate)",
+      "spec": "PZT-5H 2-layer bender, about 53 x 21 mm",
+      "dimensions_mm": [
+        53,
+        21,
+        null
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-B-PZT",
+      "evidence": "Catalogue reference (snippet)",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "bonded bimorph beam",
+        "datasheet_url": "https://info.piezo.com/hubfs/Manuals/PSI-catalog.pdf",
+        "visual_reference_url": null
+      },
+      "discrepancies": [
+        "DSC-05",
+        "DSC-23"
+      ],
+      "representativeness": "NOT REPRESENTATIVE (CP1 refinement, 15 Dec 2026): S233-H5FR-1107XB is a precision PZT-5H bending actuator (53.0 x 23.4 x 0.83 mm per snippet, 443 Hz, actuator ratings only, no harvesting rating). Retained in scenario A as the CP1 price reference only. No dimensionally conforming (50 x 15 mm) harvester with a public price was found; representative harvester PPA-1011 is scenario C4 (envelope and tuning review). MFC M2814-P2 fits the concept geometrically but has no public price."
+    },
+    {
+      "bom_id": "BOM-E-SCAP",
+      "eng_ids": [
+        "H67-B-SCAP-01"
+      ],
+      "name": "5 F supercapacitor",
+      "category": "energy_storage",
+      "function": "Burst buffer for LED pulses and LoRa SOS",
+      "manufacturer": "Eaton (Bussmann)",
+      "model": "PHV-5R4V505-R (candidate)",
+      "spec": "5 F, 5.4 V rated (source 5.5 V)",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-B-SCAP",
+      "evidence": "Catalogue reference (snippet)",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": true,
+        "note": "Interval Pending (CP2)"
+      },
+      "visual": {
+        "package": "radial module",
+        "datasheet_url": null,
+        "visual_reference_url": null
+      },
+      "discrepancies": [
+        "DSC-06"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-CELL",
+      "eng_ids": [
+        "H67-B-CELL-01"
+      ],
+      "name": "18650 LiFePO4 cell 3.2 V 1.5 Ah",
+      "category": "energy_storage",
+      "function": "Primary storage",
+      "manufacturer": "Power Sonic (candidate)",
+      "model": "PSL-FP-IFR18650EC",
+      "spec": "3.2 V 1.5 Ah",
+      "dimensions_mm": [
+        18.3,
+        18.3,
+        65.0
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-B-CELL",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": true,
+        "note": "Interval Pending (CP2; cycle life not verified)"
+      },
+      "visual": {
+        "package": "18650 cylindrical",
+        "datasheet_url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8510/PSL_FP_IFR18650EC_Data_Sheet-1952430.pdf",
+        "visual_reference_url": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/1/100/959/881/MFG_3164_PSL-FP-IFR18650EC_sml.jpg"
+      },
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-E-HOLDER",
+      "eng_ids": [
+        "H67-B-HOLD-01"
+      ],
+      "name": "18650 cell holder",
+      "category": "energy_storage",
+      "function": "Cell retention and contacts",
+      "manufacturer": "Keystone Electronics",
+      "model": "1042",
+      "spec": "1-cell 18650 holder, SMT tab",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-B-HOLDER",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "open holder",
+        "datasheet_url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/9029/Lithium-Ion-Battery_Holders.pdf",
+        "visual_reference_url": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/1/200/311/751/MFG_1042_sml.jpg"
+      },
+      "discrepancies": [
+        "DSC-07"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-LED-RED",
+      "eng_ids": [
+        "H67-O-LED-01"
+      ],
+      "name": "625 nm red emergency LED",
+      "category": "optics",
+      "function": "Emergency strobe",
+      "manufacturer": "Cree (candidate)",
+      "model": "XP-E2 red XPEBRD-L1-0000-00902",
+      "spec": "3535 package; 625 nm bin not confirmed",
+      "dimensions_mm": [
+        3.45,
+        3.45,
+        null
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-B-LED",
+      "evidence": "Catalogue reference (snippet)",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "XP-E2 3535 SMD",
+        "datasheet_url": null,
+        "visual_reference_url": null
+      },
+      "discrepancies": [
+        "DSC-10"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-LED-AMB",
+      "eng_ids": [
+        "H67-O-LED-02"
+      ],
+      "name": "590 nm amber maintenance LED",
+      "category": "optics",
+      "function": "Maintenance/roadwork strobe",
+      "manufacturer": "Cree (candidate)",
+      "model": "XP-E2 amber XPEBPA-L1-R250-00C01",
+      "spec": "3535; price proxy from red part",
+      "dimensions_mm": [
+        3.45,
+        3.45,
+        null
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-B-LED",
+      "evidence": "Assumed",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "XP-E2 3535 SMD",
+        "datasheet_url": null,
+        "visual_reference_url": null
+      },
+      "discrepancies": [
+        "DSC-10"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-LED-WHT",
+      "eng_ids": [
+        "H67-O-LED-03"
+      ],
+      "name": "High-flux white night-guidance LED",
+      "category": "optics",
+      "function": "Dark-zone guidance pulses",
+      "manufacturer": "Cree (candidate)",
+      "model": "XP-E2 white",
+      "spec": "3535; price proxy from red part",
+      "dimensions_mm": [
+        3.45,
+        3.45,
+        null
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-B-LED",
+      "evidence": "Assumed",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "XP-E2 3535 SMD",
+        "datasheet_url": null,
+        "visual_reference_url": null
+      },
+      "discrepancies": [
+        "DSC-10"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-TIR",
+      "eng_ids": [
+        "H67-O-TIR-01",
+        "H67-O-TIR-02",
+        "H67-O-TIR-03"
+      ],
+      "name": "TIR collimating lenses (3)",
+      "category": "optics",
+      "function": "Narrow-beam collimation",
+      "manufacturer": "Carclo",
+      "model": "10412 (18 deg; candidate)",
+      "spec": "9.9 x 9.9 mm, 18 deg (source 15 deg FWHM)",
+      "dimensions_mm": [
+        9.9,
+        9.9,
+        null
+      ],
+      "qty_per_unit": 3,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-B-TIR",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "snap-in PC optic",
+        "datasheet_url": "https://www.carclo-optics.com/sites/default/files/images/optics/10412-REV-2A-05-12-11_0.pdf",
+        "visual_reference_url": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/1/010/135/343/MFG_1041x_sml.jpg"
+      },
+      "discrepancies": [
+        "DSC-11"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-WIO",
+      "eng_ids": [
+        "H67-C-WIO-01"
+      ],
+      "name": "Seeed Wio-E5 LoRa module",
+      "category": "electronics",
+      "function": "MCU and sub-GHz LoRa transceiver; RF pad to external antenna",
+      "manufacturer": "Seeed Technology",
+      "model": "Wio-E5 317990829 (STM32WLE5JC)",
+      "spec": "28-pin SMT module; antenna not included",
+      "dimensions_mm": [
+        12,
+        12,
+        2.5
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-A-WIO",
+      "evidence": "Catalogue reference",
+      "confidence": "high",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "28-pin SMT module, shielded can",
+        "datasheet_url": "https://files.seeedstudio.com/products/317990687/res/LoRa-E5%20module%20datasheet_V1.1.pdf",
+        "visual_reference_url": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/1/002/699/695/MFG_317990829_sml%28200x200%29.jpg",
+        "connections": "SPI to ADXL362, I2C to VEML7700 and ST25DV04K, GPIO to reed and LED drivers, RF to antenna"
+      },
+      "discrepancies": [
+        "DSC-03"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-ADXL",
+      "eng_ids": [
+        "H67-C-ADXL-01"
+      ],
+      "name": "ADXL362 accelerometer",
+      "category": "electronics",
+      "function": "Impact/tilt wake-on-motion",
+      "manufacturer": "Analog Devices",
+      "model": "ADXL362BCCZ-RL",
+      "spec": "16-LGA; +/-2/4/8 g; 270 nA wake-up mode",
+      "dimensions_mm": [
+        3.0,
+        3.25,
+        1.06
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-A-ADXL",
+      "evidence": "Catalogue reference",
+      "confidence": "high",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "16-LGA 3 x 3.25 mm",
+        "datasheet_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL362.pdf",
+        "visual_reference_url": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/1/003/210/132/505%7ECC-16-4%7ECC%7E16_sml%28200x200%29.jpg",
+        "connections": "SPI and INT/awake pin to Wio-E5; coupled to chassis boss"
+      },
+      "discrepancies": [
+        "DSC-12"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-VEML",
+      "eng_ids": [
+        "H67-C-LUX-01"
+      ],
+      "name": "VEML7700 ambient light sensor",
+      "category": "electronics",
+      "function": "Dusk auto-on and day/night mode",
+      "manufacturer": "Vishay",
+      "model": "VEML7700-TT",
+      "spec": "4-SMD J-lead, I2C 16-bit",
+      "dimensions_mm": [
+        6.8,
+        2.35,
+        3.0
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-A-VEML",
+      "evidence": "Catalogue reference",
+      "confidence": "high",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "transparent 4-SMD",
+        "datasheet_url": "https://www.vishay.com/docs/84286/veml7700.pdf",
+        "visual_reference_url": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/1/100/642/304/MFG_VEML7700-TT_sml.jpg",
+        "connections": "I2C to Wio-E5; under RF window"
+      },
+      "discrepancies": [
+        "DSC-20"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-ST25",
+      "eng_ids": [
+        "H67-C-NFCIC-01"
+      ],
+      "name": "ST25DV04K dynamic NFC tag IC",
+      "category": "electronics",
+      "function": "Local maintenance trigger",
+      "manufacturer": "STMicroelectronics",
+      "model": "ST25DV04K-IER6S3",
+      "spec": "8-SOIC 3.90 mm body width; 4 kbit EEPROM",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-A-ST25",
+      "evidence": "Catalogue reference",
+      "confidence": "high",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "SO8",
+        "datasheet_url": "https://www.st.com/resource/en/datasheet/st25dv04k.pdf",
+        "visual_reference_url": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/1/003/241/661/MFG_497%7E8SOIC-3.9%7E%7E8_sml%28200x200%29.jpg",
+        "connections": "I2C to Wio-E5; antenna pins to PCB loop H67-C-NFC-01"
+      },
+      "discrepancies": [
+        "DSC-21"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-REED",
+      "eng_ids": [
+        "H67-C-REED-01"
+      ],
+      "name": "Sealed magnetic reed switch",
+      "category": "electronics",
+      "function": "Backup maintenance trigger (0 uA standby)",
+      "manufacturer": "Standex-Meder",
+      "model": "MK24-A-1 (candidate)",
+      "spec": "SPST-NO SMD",
+      "dimensions_mm": [
+        5.0,
+        2.2,
+        1.7
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-A-REED",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "moulded SMD, 7.7 mm overall",
+        "datasheet_url": "https://4a30d8fd18dae1bf393d-df49f4cedb726ad03ad145d2e3d346bd.ssl.cf5.rackcdn.com/datasheets/92/9240000010e.pdf",
+        "visual_reference_url": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/1/002/690/365/MK24%20Series%202-SMD%20I%20LEAD_sml%28200x200%29.jpg",
+        "connections": "GPIO to Wio-E5"
+      },
+      "discrepancies": [
+        "DSC-20"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-LTC3108",
+      "eng_ids": [
+        "H67-C-PMIC-01"
+      ],
+      "name": "LTC3108 ultralow-voltage step-up converter (provisional candidate baseline, D3)",
+      "category": "electronics",
+      "function": "TEG boost PMIC",
+      "manufacturer": "Analog Devices",
+      "model": "LTC3108EDE#PBF",
+      "spec": "DFN-12 4 x 3; start-up 20 mV typ with 1:100 transformer",
+      "dimensions_mm": [
+        4,
+        3,
+        null
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-A-LTC3108",
+      "evidence": "Catalogue reference",
+      "confidence": "high",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "DFN-12 exposed pad",
+        "datasheet_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/LTC3108.pdf",
+        "visual_reference_url": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/1/100/943/101/505%7E05-08-1695%7EDE%2CUE%7E12_sml%28200x200%29.jpg",
+        "connections": "TEG via 1:100 transformer; VOUT/VSTORE to storage path"
+      },
+      "discrepancies": [
+        "DSC-01",
+        "DSC-02"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-XFMR",
+      "eng_ids": [
+        "H67-C-PMIC-01"
+      ],
+      "name": "1:100 coupled inductor for LTC3108",
+      "category": "electronics",
+      "function": "Step-up transformer",
+      "manufacturer": "Coilcraft",
+      "model": "LPR6235-752SMRC (formerly -752SML)",
+      "spec": "1:100, 7.5 uH, Isat 1.6 A; reels of 350/1500",
+      "dimensions_mm": [
+        6,
+        6,
+        3.5
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "allowance",
+      "allowance_myr_per_unit": 15.0,
+      "evidence": "Pending validation",
+      "confidence": "low",
+      "allowance_basis": "No price found (digikey.my 3 searches; Mouser MY, Farnell, element14, Octopart blocked). RM15 is a placeholder allowance with no evidence; replace before reliance.",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "SMD shielded coupled inductor",
+        "datasheet_url": "https://www.coilcraft.com/pdfs/lpr6235.pdf",
+        "visual_reference_url": null,
+        "connections": "Primary from TEG, secondary to LTC3108 C1/C2"
+      },
+      "discrepancies": [
+        "DSC-01",
+        "DSC-22"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-AEM20940-ALT",
+      "eng_ids": [
+        "H67-C-PMIC-01"
+      ],
+      "name": "e-peas AEM20940 (alternative candidate; not summed)",
+      "category": "electronics",
+      "function": "Alternative TEG harvester PMIC (no transformer; two external inductors)",
+      "manufacturer": "e-peas",
+      "model": "AEM20940-QFN",
+      "spec": "QFN28 5 x 5; cold start 380 mV (60 mV with optional module); Li-ion/thin-film/supercap storage",
+      "dimensions_mm": [
+        5,
+        5,
+        null
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "alternative",
+      "cost_method": "excluded",
+      "rate_ref": "R-A-AEM20940",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "QFN28",
+        "datasheet_url": "https://e-peas.com/documents/AEM20940/DS-AEM20940.pdf",
+        "visual_reference_url": null,
+        "connections": "TEG input; storage element; two LDO outputs"
+      },
+      "discrepancies": [
+        "DSC-01"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-LTC3588",
+      "eng_ids": [
+        "H67-C-PMIC-02"
+      ],
+      "name": "LTC3588-1 piezo energy harvesting supply",
+      "category": "electronics",
+      "function": "Piezo rectifier and buck",
+      "manufacturer": "Analog Devices",
+      "model": "LTC3588EMSE-1#PBF",
+      "spec": "MSOP-10 EP",
+      "dimensions_mm": [
+        3.0,
+        3.0,
+        null
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-A-LTC3588",
+      "evidence": "Catalogue reference",
+      "confidence": "high",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "MSOP-10 exposed pad",
+        "datasheet_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/35881fc.pdf",
+        "visual_reference_url": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/1/300/084/296/505%7E05-08-1664%7EMSE%7E10_sml.jpg",
+        "connections": "PZT bimorph input; output to storage path"
+      },
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-E-BMS",
+      "eng_ids": [
+        "H67-C-BMS-01"
+      ],
+      "name": "1S LiFePO4 protection IC",
+      "category": "electronics",
+      "function": "Cell over-charge/discharge protection",
+      "manufacturer": "HYCON Technology (candidate)",
+      "model": "HY2112 family (HY2112-HB)",
+      "spec": "SOT-23-6, 1-cell LiFePO4 protector, drives external charge/discharge MOSFETs",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "allowance",
+      "allowance_myr_per_unit": 3.0,
+      "evidence": "Pending validation",
+      "confidence": "low",
+      "allowance_basis": "Part identified (LCSC C22375648) but no price shown. RM3 placeholder with no evidence; the two external protection MOSFETs are inside the passives allowance (Assumed).",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "SOT-23-6",
+        "datasheet_url": "https://www.lcsc.com/datasheet/C22375648.pdf",
+        "visual_reference_url": "https://assets.lcsc.com/images/lcsc/900x900/20261128_HYCON-HY2112-HB_C22375648_front.jpg",
+        "connections": "Cell terminals; protection MOSFETs in series"
+      },
+      "discrepancies": [
+        "DSC-13"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-MOSFET",
+      "eng_ids": [
+        "H67-C-DRV-01"
+      ],
+      "name": "N-MOSFETs for 3-channel pulse drivers (3)",
+      "category": "electronics",
+      "function": "Constant-current LED pulse switching",
+      "manufacturer": "onsemi (candidate)",
+      "model": "2N7002",
+      "spec": "SOT-23-3, 60 V; Vgs(th) max 2.5 V",
+      "dimensions_mm": null,
+      "qty_per_unit": 3,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-A-MOSFET",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "SOT-23-3",
+        "datasheet_url": "https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF",
+        "visual_reference_url": null,
+        "connections": "Gate from Wio-E5 GPIO; drain to LED cathode via sense resistor"
+      },
+      "discrepancies": [
+        "DSC-19"
+      ]
+    },
+    {
+      "bom_id": "BOM-E-ANT",
+      "eng_ids": [
+        "H67-C-ANT-01"
+      ],
+      "name": "902-928 MHz LoRa chip antenna",
+      "category": "electronics",
+      "function": "LoRa radiator (source: compact internal antenna, part unspecified)",
+      "manufacturer": "Johanson Technology (candidate)",
+      "model": "0915AT43A0026001E",
+      "spec": "LTCC chip, 50 ohm, peak gain -1.0 dBi typ (eval board)",
+      "dimensions_mm": [
+        7.0,
+        2.0,
+        0.8
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-A-ANT",
+      "evidence": "Catalogue reference",
+      "confidence": "high",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {
+        "package": "2-terminal ceramic chip",
+        "datasheet_url": "https://www.johansontechnology.com/docs/4410/Antenna-0915AT43A0026001E.pdf",
+        "visual_reference_url": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/1/300/625/934/0915AT43A0026E_sml.jpg",
+        "connections": "Wio-E5 RF pad via pi matching network"
+      },
+      "discrepancies": [
+        "DSC-03"
+      ]
+    },
+    {
+      "bom_id": "BOM-P-PCB-MAIN",
+      "eng_ids": [
+        "H67-C-PCB-01"
+      ],
+      "name": "Main PCB 4-layer ENIG 26 x 78 mm (bare board)",
+      "category": "pcb",
+      "function": "Carrier for Zone C electronics, NFC loop trace (H67-C-NFC-01)",
+      "manufacturer": "JLCPCB (reference)",
+      "model": "custom",
+      "spec": "4-layer FR-4, ENIG, 1.6 mm",
+      "dimensions_mm": [
+        26,
+        78,
+        1.6
+      ],
+      "qty_per_unit": 1,
+      "uom": "board",
+      "procurement_class": "custom_fabricated",
+      "cost_method": "pcb_fab",
+      "pcb_ref": "PCB-MAIN",
+      "evidence": "Calculated",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-P-PCB-LED",
+      "eng_ids": [
+        "H67-O-LEDPCB-01"
+      ],
+      "name": "LED carrier board 50 x 12 mm (bare board)",
+      "category": "pcb",
+      "function": "LED mounting",
+      "manufacturer": "JLCPCB (reference)",
+      "model": "custom",
+      "spec": "proxy 4-layer rate",
+      "dimensions_mm": [
+        50,
+        12,
+        1.2
+      ],
+      "qty_per_unit": 1,
+      "uom": "board",
+      "procurement_class": "custom_fabricated",
+      "cost_method": "pcb_fab",
+      "pcb_ref": "PCB-LED",
+      "evidence": "Calculated",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": [
+        "DSC-16"
+      ]
+    },
+    {
+      "bom_id": "BOM-P-PCBA",
+      "eng_ids": [
+        "H67-C-PCB-01"
+      ],
+      "name": "SMT assembly service (main PCB)",
+      "category": "pcb",
+      "function": "Component placement and reflow",
+      "manufacturer": "JLCPCB (reference)",
+      "model": "Standard PCBA",
+      "spec": "single side, about 240 joints, 25 part types (Assumed)",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "board",
+      "procurement_class": "service",
+      "cost_method": "pcba",
+      "evidence": "Calculated",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-F-SHELL",
+      "eng_ids": [
+        "H67-S-SHELL-01"
+      ],
+      "name": "Anodised Al 6061 outer shell (CNC)",
+      "category": "mechanical_custom",
+      "function": "Enclosure, louvers, RF window seat, logo panel",
+      "manufacturer": "Custom",
+      "model": "custom",
+      "spec": "Al 6061, dark anodised",
+      "dimensions_mm": [
+        120,
+        90,
+        33
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "custom_fabricated",
+      "cost_method": "fabrication",
+      "fab_ref": "FAB-SHELL",
+      "evidence": "Calculated",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-F-POD",
+      "eng_ids": [
+        "H67-O-POD-01"
+      ],
+      "name": "18 deg Runway-Ramp optical pod (CNC)",
+      "category": "mechanical_custom",
+      "function": "Optical pocket, ramp, lens seat",
+      "manufacturer": "Custom",
+      "model": "custom",
+      "spec": "Al 6061, dark anodised",
+      "dimensions_mm": [
+        16,
+        62,
+        24
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "custom_fabricated",
+      "cost_method": "fabrication",
+      "fab_ref": "FAB-POD",
+      "evidence": "Calculated",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": [
+        "DSC-09"
+      ]
+    },
+    {
+      "bom_id": "BOM-F-BASE",
+      "eng_ids": [
+        "H67-S-BASE-01",
+        "H67-S-BASE-02",
+        "H67-C-BOSS-01"
+      ],
+      "name": "Al 6061 hot/cold base plate with PTFE slot and chassis boss",
+      "category": "mechanical_custom",
+      "function": "Thermal base, mounting interface",
+      "manufacturer": "Custom",
+      "model": "custom",
+      "spec": "3.0 mm Al",
+      "dimensions_mm": [
+        120,
+        90,
+        3
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "custom_fabricated",
+      "cost_method": "fabrication",
+      "fab_ref": "FAB-BASE",
+      "evidence": "Calculated",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-F-HS",
+      "eng_ids": [
+        "H67-A-HS-01"
+      ],
+      "name": "C11000 copper heatsink (CNC)",
+      "category": "mechanical_custom",
+      "function": "Cold-side heat rejection",
+      "manufacturer": "Custom",
+      "model": "custom",
+      "spec": "50 x 50 x 30, 8 fins, flange 54",
+      "dimensions_mm": [
+        54,
+        54,
+        30
+      ],
+      "qty_per_unit": 1,
+      "uom": "pc",
+      "procurement_class": "custom_fabricated",
+      "cost_method": "fabrication",
+      "fab_ref": "FAB-HS",
+      "evidence": "Calculated",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-F-CLAMP",
+      "eng_ids": [
+        "H67-M-CLAMP-01",
+        "H67-M-CLAMP-02"
+      ],
+      "name": "304 SS rear clamp bars (2)",
+      "category": "mechanical_custom",
+      "function": "Backing plates (A-15 concept)",
+      "manufacturer": "Custom",
+      "model": "custom",
+      "spec": "20 x 6 x 126 mm",
+      "dimensions_mm": [
+        20,
+        6,
+        126
+      ],
+      "qty_per_unit": 1,
+      "uom": "set",
+      "procurement_class": "custom_fabricated",
+      "cost_method": "fabrication",
+      "fab_ref": "FAB-CLAMP",
+      "evidence": "Calculated",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-F-PIEZOMECH",
+      "eng_ids": [
+        "H67-A-PZANC-01",
+        "H67-A-PZCLP-01",
+        "H67-A-PZMASS-01"
+      ],
+      "name": "Piezo anchor, clamp cap and tip mass",
+      "category": "mechanical_custom",
+      "function": "Cantilever root clamp and tuning mass",
+      "manufacturer": "Custom",
+      "model": "custom",
+      "spec": "A-04 sizes",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "set",
+      "procurement_class": "custom_fabricated",
+      "cost_method": "fabrication",
+      "fab_ref": "FAB-PIEZOMECH",
+      "evidence": "Calculated",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-F-PEEK",
+      "eng_ids": [
+        "H67-B-STAND-01",
+        "H67-I-MBUSH-01"
+      ],
+      "name": "PEEK cell standoffs (2) and insert isolation sleeve",
+      "category": "mechanical_custom",
+      "function": "Thermal isolation",
+      "manufacturer": "Custom",
+      "model": "custom",
+      "spec": "PEEK",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "set",
+      "procurement_class": "custom_fabricated",
+      "cost_method": "fabrication",
+      "fab_ref": "FAB-PEEK",
+      "evidence": "Calculated",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-F-PTFE",
+      "eng_ids": [
+        "H67-I-GASK-01",
+        "H67-I-SLOT-01"
+      ],
+      "name": "PTFE perimeter gasket and slot fill",
+      "category": "mechanical_custom",
+      "function": "Thermal break",
+      "manufacturer": "Custom",
+      "model": "custom",
+      "spec": "virgin PTFE 3 mm (source)",
+      "dimensions_mm": [
+        120,
+        90,
+        3
+      ],
+      "qty_per_unit": 1,
+      "uom": "set",
+      "procurement_class": "custom_fabricated",
+      "cost_method": "fabrication",
+      "fab_ref": "FAB-PTFE",
+      "evidence": "Calculated",
+      "confidence": "low",
+      "replacement": {
+        "applicable": true,
+        "note": "Reseal at service opening (CP2)"
+      },
+      "visual": {},
+      "discrepancies": [
+        "DSC-14"
+      ]
+    },
+    {
+      "bom_id": "BOM-F-PC",
+      "eng_ids": [
+        "H67-C-WIN-01",
+        "H67-O-LENS-01",
+        "H67-I-PART-01"
+      ],
+      "name": "PC RF window, impact lens and partition",
+      "category": "mechanical_custom",
+      "function": "RF/NFC/lux window, impact lens, thermal baffle",
+      "manufacturer": "Custom",
+      "model": "custom",
+      "spec": "UV PC 2.0 / 2.8 mm; partition material unspecified",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "set",
+      "procurement_class": "custom_fabricated",
+      "cost_method": "fabrication",
+      "fab_ref": "FAB-PC",
+      "evidence": "Calculated",
+      "confidence": "low",
+      "replacement": {
+        "applicable": true,
+        "note": "Impact lens replaceable after damage (CP2)"
+      },
+      "visual": {},
+      "discrepancies": [
+        "DSC-08",
+        "DSC-15"
+      ]
+    },
+    {
+      "bom_id": "BOM-F-BAFFLE",
+      "eng_ids": [
+        "H67-O-BAFF-01"
+      ],
+      "name": "Light-isolation baffles (2)",
+      "category": "mechanical_custom",
+      "function": "Channel optical isolation",
+      "manufacturer": "Custom",
+      "model": "custom",
+      "spec": "matte black (material unspecified)",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "set",
+      "procurement_class": "custom_fabricated",
+      "cost_method": "fabrication",
+      "fab_ref": "FAB-BAFFLE",
+      "evidence": "Calculated",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-H-BOLT-M8",
+      "eng_ids": [
+        "H67-M-BOLT-01"
+      ],
+      "name": "M8 security pin-Torx stainless bolts",
+      "category": "hardware",
+      "function": "Rail mounting (A-15)",
+      "manufacturer": "Westfield (reference)",
+      "model": "WF26751 M8x25 A2",
+      "spec": "",
+      "dimensions_mm": null,
+      "qty_per_unit": 2,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-C-BOLT-M8",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-H-NORDLOCK",
+      "eng_ids": [
+        "H67-M-WASH-01"
+      ],
+      "name": "Nord-Lock M8 washer pairs",
+      "category": "hardware",
+      "function": "Vibration-resistant locking",
+      "manufacturer": "Nord-Lock",
+      "model": "NL8SS",
+      "spec": "316L",
+      "dimensions_mm": [
+        8.7,
+        13.5,
+        null
+      ],
+      "qty_per_unit": 2,
+      "uom": "pair",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-C-NORDLOCK",
+      "evidence": "Catalogue reference",
+      "confidence": "high",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-H-INSERT-M8",
+      "eng_ids": [
+        "H67-M-INSERT-01"
+      ],
+      "name": "M8 blind captive inserts (proxy: PEM CLS-M8-1)",
+      "category": "hardware",
+      "function": "Bolt anchorage in base plate",
+      "manufacturer": "PEM (proxy)",
+      "model": "CLS-M8-1",
+      "spec": "",
+      "dimensions_mm": null,
+      "qty_per_unit": 2,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-C-INSERT-M8",
+      "evidence": "Assumed",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": [
+        "DSC-17"
+      ]
+    },
+    {
+      "bom_id": "BOM-H-M3SCREW",
+      "eng_ids": [
+        "H67-A-TEGSCR-01"
+      ],
+      "name": "M3 stainless TEG clamp screws",
+      "category": "hardware",
+      "function": "TEG stack clamping",
+      "manufacturer": "Newport Fasteners (reference)",
+      "model": "134969-100 M3x12",
+      "spec": "",
+      "dimensions_mm": null,
+      "qty_per_unit": 4,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-C-M3SCREW",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-H-SHOULDER",
+      "eng_ids": [
+        "H67-I-BUSH-01",
+        "H67-I-TEGBUSH-01"
+      ],
+      "name": "M3 insulating shoulder washers (4 interface + 4 TEG clamp)",
+      "category": "hardware",
+      "function": "Thermal isolation of fasteners (rule 2)",
+      "manufacturer": "Essentra (reference)",
+      "model": "MNI-M3-1.3 (nylon)",
+      "spec": "",
+      "dimensions_mm": null,
+      "qty_per_unit": 8,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-C-SHOULDER",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-H-SPACER",
+      "eng_ids": [
+        "H67-C-STAND-01"
+      ],
+      "name": "PCB insulated standoffs (3)",
+      "category": "hardware",
+      "function": "PCB support",
+      "manufacturer": "Harwin",
+      "model": "R30-6700494",
+      "spec": "nylon M3 x 4",
+      "dimensions_mm": [
+        5.0,
+        5.0,
+        4.0
+      ],
+      "qty_per_unit": 3,
+      "uom": "pc",
+      "procurement_class": "purchased",
+      "cost_method": "catalogue",
+      "rate_ref": "R-C-SPACER",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": []
+    },
+    {
+      "bom_id": "BOM-C-THERMPAD",
+      "eng_ids": [
+        "H67-I-PAD-01"
+      ],
+      "name": "Conductive silicone pad 1 mm (Zone A rear, 58 x 90)",
+      "category": "consumable",
+      "function": "Rail-to-base thermal coupling",
+      "manufacturer": "Bergquist",
+      "model": "Gap Pad 3000S30",
+      "spec": "1 mm, 3 W/mK",
+      "dimensions_mm": [
+        58,
+        90,
+        1
+      ],
+      "qty_per_unit": 5220,
+      "uom": "mm2",
+      "waste": 0.9157,
+      "procurement_class": "consumable",
+      "cost_method": "consumable",
+      "rate_ref": "R-C-THERMPAD",
+      "evidence": "Catalogue reference (snippet)",
+      "confidence": "low",
+      "replacement": {
+        "applicable": true,
+        "note": "Replace if cassette removed (CP2)"
+      },
+      "visual": {},
+      "discrepancies": [],
+      "waste_basis": "58 x 90 piece cut from one 100 x 100 sheet: 10000 / 5220 - 1"
+    },
+    {
+      "bom_id": "BOM-C-SILFOAM",
+      "eng_ids": [
+        "H67-I-FOAM-01"
+      ],
+      "name": "Insulating silicone foam (Zone B/C rear, 62 x 90)",
+      "category": "consumable",
+      "function": "Rear thermal isolation",
+      "manufacturer": "Zoro Select (reference)",
+      "model": "ZUSASSR-B-101",
+      "spec": "1.6 mm (source 1.0 mm)",
+      "dimensions_mm": [
+        62,
+        90,
+        1
+      ],
+      "qty_per_unit": 5580,
+      "uom": "mm2",
+      "waste": 0.387,
+      "procurement_class": "consumable",
+      "cost_method": "consumable",
+      "rate_ref": "R-C-SILFOAM",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": true,
+        "note": "Replace if removed (CP2)"
+      },
+      "visual": {},
+      "discrepancies": [
+        "DSC-18"
+      ],
+      "waste_basis": "12 pieces per 12 x 12 in sheet: 92903 / (12 x 5580) - 1"
+    },
+    {
+      "bom_id": "BOM-C-PASTE",
+      "eng_ids": [
+        "H67-A-TIM1-01",
+        "H67-A-TIM2-01"
+      ],
+      "name": "Thermal paste TIM1 and TIM2",
+      "category": "consumable",
+      "function": "TEG interface layers",
+      "manufacturer": "Arctic (reference)",
+      "model": "MX-4",
+      "spec": "2 x 40 x 40 x 0.1 mm",
+      "dimensions_mm": null,
+      "qty_per_unit": 0.8,
+      "uom": "g",
+      "waste": 0.25,
+      "procurement_class": "consumable",
+      "cost_method": "consumable",
+      "rate_ref": "R-C-PASTE",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": [],
+      "waste_basis": "320 mm3 x about 2.5 g/cm3 (density Assumed) = 0.8 g, plus 25% application waste"
+    },
+    {
+      "bom_id": "BOM-C-ORING",
+      "eng_ids": [
+        "H67-I-ORING-01",
+        "H67-I-ORING-02"
+      ],
+      "name": "Silicone O-ring cord (flange, window, lens)",
+      "category": "consumable",
+      "function": "IP67 design-target sealing (G7)",
+      "manufacturer": "RS PRO (reference)",
+      "model": "234-2908 2.5 mm",
+      "spec": "2.5 mm cord",
+      "dimensions_mm": null,
+      "qty_per_unit": 501,
+      "uom": "mm",
+      "waste": 0.2,
+      "procurement_class": "consumable",
+      "cost_method": "consumable",
+      "rate_ref": "R-C-ORING",
+      "evidence": "Catalogue reference (snippet)",
+      "confidence": "low",
+      "replacement": {
+        "applicable": true,
+        "note": "Replace at each opening (CP2)"
+      },
+      "visual": {},
+      "discrepancies": [],
+      "waste_basis": "Flange 208 + window 164 + lens 129 mm seal paths (registry extents) + 20% splice waste"
+    },
+    {
+      "bom_id": "BOM-N-COAT",
+      "eng_ids": [],
+      "name": "Acrylic conformal coating (main PCB)",
+      "category": "non_modelled",
+      "function": "Moisture protection (source: acrylic conformal coating)",
+      "manufacturer": "MG Chemicals (reference)",
+      "model": "419D",
+      "spec": "",
+      "dimensions_mm": null,
+      "qty_per_unit": 1.0,
+      "uom": "mL",
+      "waste": 0.0,
+      "procurement_class": "non_modelled",
+      "cost_method": "consumable",
+      "rate_ref": "R-C-COAT",
+      "evidence": "Catalogue reference",
+      "confidence": "medium",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": [],
+      "waste_basis": "1.0 mL per board including waste (Assumed coverage)"
+    },
+    {
+      "bom_id": "BOM-N-PASSIVES",
+      "eng_ids": [],
+      "name": "Passives and RF matching network (about 60 parts)",
+      "category": "non_modelled",
+      "function": "Support passives for PMICs, sensors, drivers and 50 ohm matching",
+      "manufacturer": "various",
+      "model": "TBD",
+      "spec": "",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "set",
+      "procurement_class": "non_modelled",
+      "cost_method": "allowance",
+      "allowance_myr_per_unit": 6.0,
+      "evidence": "Assumed",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": [],
+      "allowance_basis": "No passive rates researched; about 60 parts x RM0.10 average (Assumed)."
+    },
+    {
+      "bom_id": "BOM-N-HARNESS",
+      "eng_ids": [],
+      "name": "Harness, connectors and lead sleeving",
+      "category": "non_modelled",
+      "function": "TEG, piezo, cell, supercap and LED-carrier connections (WIR-POD-01 route; A-13 partition pass-through open)",
+      "manufacturer": "various",
+      "model": "TBD",
+      "spec": "",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "set",
+      "procurement_class": "non_modelled",
+      "cost_method": "allowance",
+      "allowance_myr_per_unit": 8.0,
+      "evidence": "Assumed",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": [],
+      "allowance_basis": "Assumed; not researched."
+    },
+    {
+      "bom_id": "BOM-N-ADHESIVE",
+      "eng_ids": [],
+      "name": "Adhesives, sealant and threadlocker",
+      "category": "non_modelled",
+      "function": "PTFE slot bond, tip-mass bond, threadlocker",
+      "manufacturer": "various",
+      "model": "TBD",
+      "spec": "",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "set",
+      "procurement_class": "non_modelled",
+      "cost_method": "allowance",
+      "allowance_myr_per_unit": 2.0,
+      "evidence": "Assumed",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": [],
+      "allowance_basis": "Assumed; not researched."
+    },
+    {
+      "bom_id": "BOM-N-PACK",
+      "eng_ids": [],
+      "name": "Labels and packaging",
+      "category": "non_modelled",
+      "function": "Identification and transport",
+      "manufacturer": "various",
+      "model": "TBD",
+      "spec": "",
+      "dimensions_mm": null,
+      "qty_per_unit": 1,
+      "uom": "set",
+      "procurement_class": "non_modelled",
+      "cost_method": "allowance",
+      "allowance_myr_per_unit": 5.0,
+      "evidence": "Assumed",
+      "confidence": "low",
+      "replacement": {
+        "applicable": false
+      },
+      "visual": {},
+      "discrepancies": [],
+      "allowance_basis": "Assumed; not researched."
+    }
+  ],
+  "component_map": [
+    {
+      "eng_id": "H67-M-CLAMP-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-CLAMP"
+      ],
+      "note": "One of two bars in the clamp set"
+    },
+    {
+      "eng_id": "H67-M-CLAMP-02",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-CLAMP"
+      ],
+      "note": "One of two bars in the clamp set"
+    },
+    {
+      "eng_id": "H67-M-BOLT-01",
+      "registry_qty": 2,
+      "class": "standard_hardware",
+      "bom_ids": [
+        "BOM-H-BOLT-M8"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-M-WASH-01",
+      "registry_qty": 2,
+      "class": "standard_hardware",
+      "bom_ids": [
+        "BOM-H-NORDLOCK"
+      ],
+      "note": "Pairs"
+    },
+    {
+      "eng_id": "H67-M-INSERT-01",
+      "registry_qty": 2,
+      "class": "standard_hardware",
+      "bom_ids": [
+        "BOM-H-INSERT-M8"
+      ],
+      "note": "Proxy part (DSC-17)"
+    },
+    {
+      "eng_id": "H67-I-MBUSH-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-PEEK"
+      ],
+      "note": "Grouped PEEK machined parts"
+    },
+    {
+      "eng_id": "H67-I-PAD-01",
+      "registry_qty": 1,
+      "class": "consumable_bulk",
+      "bom_ids": [
+        "BOM-C-THERMPAD"
+      ],
+      "note": "Area-allocated"
+    },
+    {
+      "eng_id": "H67-I-FOAM-01",
+      "registry_qty": 1,
+      "class": "consumable_bulk",
+      "bom_ids": [
+        "BOM-C-SILFOAM"
+      ],
+      "note": "Area-allocated"
+    },
+    {
+      "eng_id": "H67-S-BASE-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-BASE"
+      ],
+      "note": "Hot section; one BOM line with BASE-02 (A-12)"
+    },
+    {
+      "eng_id": "H67-S-BASE-02",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-BASE"
+      ],
+      "note": "Cold section; one BOM line with BASE-01 (A-12)"
+    },
+    {
+      "eng_id": "H67-I-SLOT-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-PTFE"
+      ],
+      "note": "Cut from PTFE sheet with the gasket"
+    },
+    {
+      "eng_id": "H67-I-GASK-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-PTFE"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-I-PART-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-PC"
+      ],
+      "note": "Material unspecified (DSC-08)"
+    },
+    {
+      "eng_id": "H67-I-BUSH-01",
+      "registry_qty": 4,
+      "class": "standard_hardware",
+      "bom_ids": [
+        "BOM-H-SHOULDER"
+      ],
+      "note": "Registry markers only; costed as 4 shoulder washers"
+    },
+    {
+      "eng_id": "H67-A-TIM1-01",
+      "registry_qty": 1,
+      "class": "consumable_bulk",
+      "bom_ids": [
+        "BOM-C-PASTE"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-A-TEG-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-TEG"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-A-TIM2-01",
+      "registry_qty": 1,
+      "class": "consumable_bulk",
+      "bom_ids": [
+        "BOM-C-PASTE"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-A-PZANC-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-PIEZOMECH"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-A-PZT-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-PZT"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-A-PZCLP-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-PIEZOMECH"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-A-PZMASS-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-PIEZOMECH"
+      ],
+      "note": "Brass/tungsten; copper rate proxy"
+    },
+    {
+      "eng_id": "H67-B-STAND-01",
+      "registry_qty": 2,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-PEEK"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-B-HOLD-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-HOLDER"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-B-CELL-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-CELL"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-B-SCAP-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-SCAP"
+      ],
+      "note": "Assumed envelope (G4)"
+    },
+    {
+      "eng_id": "H67-C-STAND-01",
+      "registry_qty": 3,
+      "class": "standard_hardware",
+      "bom_ids": [
+        "BOM-H-SPACER"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-C-BOSS-01",
+      "registry_qty": 1,
+      "class": "integral_feature",
+      "bom_ids": [
+        "BOM-F-BASE"
+      ],
+      "note": "Costed within base-plate fabrication"
+    },
+    {
+      "eng_id": "H67-C-PCB-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-P-PCB-MAIN",
+        "BOM-P-PCBA"
+      ],
+      "note": "Bare board plus SMT service; components are separate lines"
+    },
+    {
+      "eng_id": "H67-C-WIO-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-WIO"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-C-ANT-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-ANT"
+      ],
+      "note": "Part unspecified in source (DSC-03)"
+    },
+    {
+      "eng_id": "H67-C-NFC-01",
+      "registry_qty": 1,
+      "class": "pcb_integrated",
+      "bom_ids": [
+        "BOM-P-PCB-MAIN"
+      ],
+      "note": "PCB trace loop; no separate purchase"
+    },
+    {
+      "eng_id": "H67-C-NFCIC-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-ST25"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-C-ADXL-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-ADXL"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-C-LUX-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-VEML"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-C-REED-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-REED"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-C-DRV-01",
+      "registry_qty": 1,
+      "class": "split_purchase",
+      "bom_ids": [
+        "BOM-E-MOSFET",
+        "BOM-N-PASSIVES"
+      ],
+      "note": "3 MOSFETs; current-set passives in the passives allowance"
+    },
+    {
+      "eng_id": "H67-C-PMIC-01",
+      "registry_qty": 1,
+      "class": "split_purchase",
+      "bom_ids": [
+        "BOM-E-LTC3108",
+        "BOM-E-XFMR",
+        "BOM-E-AEM20940-ALT"
+      ],
+      "note": "LTC3108 + transformer summed (D3 baseline); AEM20940 alternative not summed"
+    },
+    {
+      "eng_id": "H67-C-PMIC-02",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-LTC3588"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-C-BMS-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-BMS"
+      ],
+      "note": "IC vs module unresolved (DSC-13)"
+    },
+    {
+      "eng_id": "H67-O-LEDPCB-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-P-PCB-LED"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-O-LED-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-LED-RED"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-O-LED-02",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-LED-AMB"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-O-LED-03",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-LED-WHT"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-S-SHELL-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-SHELL"
+      ],
+      "note": "Includes anodise lot; engraving in assembly"
+    },
+    {
+      "eng_id": "H67-O-POD-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-POD"
+      ],
+      "note": "Costed as separate part (DSC-09)"
+    },
+    {
+      "eng_id": "H67-O-BAFF-01",
+      "registry_qty": 2,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-BAFFLE"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-A-HS-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-HS"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-A-TEGSCR-01",
+      "registry_qty": 4,
+      "class": "standard_hardware",
+      "bom_ids": [
+        "BOM-H-M3SCREW"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-I-TEGBUSH-01",
+      "registry_qty": 4,
+      "class": "standard_hardware",
+      "bom_ids": [
+        "BOM-H-SHOULDER"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-I-ORING-01",
+      "registry_qty": 1,
+      "class": "metadata_only_consumable",
+      "bom_ids": [
+        "BOM-C-ORING"
+      ],
+      "note": "No geometry in registry (A-14); costed by seal-path length"
+    },
+    {
+      "eng_id": "H67-C-WIN-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-PC"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-O-LENS-01",
+      "registry_qty": 1,
+      "class": "custom_fabricated",
+      "bom_ids": [
+        "BOM-F-PC"
+      ],
+      "note": "2.8 mm non-standard thickness (DSC-15)"
+    },
+    {
+      "eng_id": "H67-O-TIR-01",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-TIR"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-O-TIR-02",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-TIR"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-O-TIR-03",
+      "registry_qty": 1,
+      "class": "purchased_component",
+      "bom_ids": [
+        "BOM-E-TIR"
+      ],
+      "note": ""
+    },
+    {
+      "eng_id": "H67-I-ORING-02",
+      "registry_qty": 1,
+      "class": "metadata_only_consumable",
+      "bom_ids": [
+        "BOM-C-ORING"
+      ],
+      "note": "No geometry in registry (A-14)"
+    }
+  ],
+  "not_costed": [
+    {
+      "id": "CTX-RAIL-01",
+      "kind": "context",
+      "reason": "Existing W-beam (not product)"
+    },
+    {
+      "id": "KO-ANT-01",
+      "kind": "keepout",
+      "reason": "Helper volume"
+    },
+    {
+      "id": "KO-NFC-01",
+      "kind": "keepout",
+      "reason": "Helper volume"
+    },
+    {
+      "id": "WIR-POD-01",
+      "kind": "route",
+      "reason": "Helper route; harness cost in BOM-N-HARNESS"
+    },
+    {
+      "id": "REF-LOGO-01",
+      "kind": "reference",
+      "reason": "Engraving operation costed in assembly"
+    },
+    {
+      "id": "H67-V-*",
+      "kind": "visual-only (M1b)",
+      "reason": "Decorative/illustrative; never costed"
+    }
+  ],
+  "legacy_reconciliation": {
+    "legacy_hardware_estimate_myr": 706.16,
+    "legacy_hardware_source": "VALIDATION_UPDATE/FINANCIAL_SCENARIOS.json ('synthetic test inputs; not market validated'); no itemisation anywhere in the repository or in the SRC-02/03/04 extracts",
+    "legacy_price_myr": 882.7,
+    "legacy_price_note": "882.70 = 706.16 x 1.25 exactly (Calculated); a 25% mark-up is inferred, not source-stated",
+    "assembly_qc_allowance_myr": 45.0,
+    "assembly_qc_provenance": "Appears only in the PROJECT_STATUS decision log (13 Dec 2026) and VALIDATION_REGISTER F05. Not in FINANCIAL_SCENARIOS.json or any source extract. Source not established.",
+    "legacy_npv_checks": {
+      "npv_with_706_16": 178755.87,
+      "npv_with_751_16": 108237.37,
+      "note": "Calculated hand checks (M2b planning, 15 Dec 2026): business scenario NPV at 8% with unit variable cost 706.16 vs 706.16 + 45"
+    }
+  },
+  "provisional_commercial": {
+    "selling_price_myr": 1100.0,
+    "selling_price_status": "Provisional commercial scenario (director 13 Dec 2026); not an approved price",
+    "distributor_margin": 0.15,
+    "distributor_margin_status": "Editable assumption; proposed Gentari term, not agreed",
+    "warranty_provision": {
+      "value": null,
+      "status": "Separate editable allowance to be set in CP2 (D13); excluded from CP1 manufacturing cost"
+    }
+  },
+  "cp1_refinement_scenarios": {
+    "note": "Scenario definitions applied by cost_engine/tools/cp1r_scenarios.py to copies of this dataset. A = current design (audit-corrected CP1). B = current design, sourcing and manufacturing assumptions only (no functional change). C = design-to-cost alternatives that REQUIRE ENGINEERING REVIEW (each applied on top of B-base). Removal of the piezo channel changes the hybrid concept and is not a functionally equivalent cost reduction. The frozen engineering model (M1a, M1b, M2a) is not modified.",
+    "pricing": {
+      "distributor_margin": 0.15,
+      "manufacturer_contribution_margins": [
+        0.2,
+        0.3,
+        0.4
+      ],
+      "basis": "Calculated pricing scenarios: price = cost / ((1 - m) x (1 - distributor margin)); m is manufacturer contribution as a share of net revenue. Editable policy assumptions; not evidence of market acceptance or willingness to pay. Warranty, contingency, overheads and NRE are excluded (CP2)."
+    },
+    "scenarios": [
+      {
+        "id": "A",
+        "family": "A",
+        "name": "Current design, current reconstructed cost (CP1, audit-corrected)",
+        "ops": []
+      },
+      {
+        "id": "B1",
+        "family": "B",
+        "name": "Regional (China) outsourced CNC rate, midpoint USD 40/h",
+        "ops": [
+          {
+            "op": "machine_rate_base",
+            "machine": "cnc_3axis",
+            "value_myr": 167.13,
+            "basis": "R-E-CNC-CN midpoint USD 40/h"
+          }
+        ]
+      },
+      {
+        "id": "B2",
+        "family": "B",
+        "name": "Plate thickness nearer finished height (shell 1.375 in, heatsink 1.25 in, pod 1 in) at the same per-kg rate",
+        "ops": [
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-SHELL",
+            "blank_index": 0,
+            "dims_mm": [
+              126,
+              96,
+              34.925
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-HS",
+            "blank_index": 0,
+            "dims_mm": [
+              58,
+              58,
+              31.75
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-POD",
+            "blank_index": 0,
+            "dims_mm": [
+              22,
+              68,
+              25.4
+            ]
+          }
+        ],
+        "assumption": "Availability and per-kg price of these thicknesses Assumed equal to the 1.5 in plate; facing allowance about 0.7-1.0 mm per side to be confirmed by manufacturing review"
+      },
+      {
+        "id": "B3",
+        "family": "B",
+        "name": "Al 6061 at bulk reference USD 7.05/kg (bounding)",
+        "ops": [
+          {
+            "op": "material_rate_override",
+            "material_id": "AL6061_PLATE38",
+            "rate_ref": "R-E-AL-BULK"
+          }
+        ]
+      },
+      {
+        "id": "B4",
+        "family": "B",
+        "name": "Copper at commodity floor RM48.58/kg (lower bound, not a purchase price)",
+        "ops": [
+          {
+            "op": "material_rate_override",
+            "material_id": "CU_PLATE38",
+            "rate_ref": "R-E-CU-COMMODITY"
+          }
+        ]
+      },
+      {
+        "id": "B5",
+        "family": "B",
+        "name": "Production CNC cycle times -25% (fixtures, multi-part setups; Assumed)",
+        "ops": [
+          {
+            "op": "cycle_factor",
+            "machine": "cnc_3axis",
+            "factor": 0.75
+          }
+        ]
+      },
+      {
+        "id": "B-base",
+        "family": "B",
+        "name": "B base: B1 + B2",
+        "ops": [
+          {
+            "op": "machine_rate_base",
+            "machine": "cnc_3axis",
+            "value_myr": 167.13,
+            "basis": "R-E-CNC-CN midpoint USD 40/h"
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-SHELL",
+            "blank_index": 0,
+            "dims_mm": [
+              126,
+              96,
+              34.925
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-HS",
+            "blank_index": 0,
+            "dims_mm": [
+              58,
+              58,
+              31.75
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-POD",
+            "blank_index": 0,
+            "dims_mm": [
+              22,
+              68,
+              25.4
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B-bound",
+        "family": "B",
+        "name": "B favourable bound: CNC USD 20/h + B2 + B3 + B4 + B5 (not a forecast)",
+        "ops": [
+          {
+            "op": "machine_rate_base",
+            "machine": "cnc_3axis",
+            "value_myr": 83.57,
+            "basis": "R-E-CNC-CN low USD 20/h"
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-SHELL",
+            "blank_index": 0,
+            "dims_mm": [
+              126,
+              96,
+              34.925
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-HS",
+            "blank_index": 0,
+            "dims_mm": [
+              58,
+              58,
+              31.75
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-POD",
+            "blank_index": 0,
+            "dims_mm": [
+              22,
+              68,
+              25.4
+            ]
+          },
+          {
+            "op": "material_rate_override",
+            "material_id": "AL6061_PLATE38",
+            "rate_ref": "R-E-AL-BULK"
+          },
+          {
+            "op": "material_rate_override",
+            "material_id": "CU_PLATE38",
+            "rate_ref": "R-E-CU-COMMODITY"
+          },
+          {
+            "op": "cycle_factor",
+            "machine": "cnc_3axis",
+            "factor": 0.75
+          }
+        ]
+      },
+      {
+        "id": "C1",
+        "family": "C",
+        "name": "B-base + copper skived catalogue heatsink 50x50x14 (thermal review required)",
+        "ops": [
+          {
+            "op": "machine_rate_base",
+            "machine": "cnc_3axis",
+            "value_myr": 167.13,
+            "basis": "R-E-CNC-CN midpoint USD 40/h"
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-SHELL",
+            "blank_index": 0,
+            "dims_mm": [
+              126,
+              96,
+              34.925
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-HS",
+            "blank_index": 0,
+            "dims_mm": [
+              58,
+              58,
+              31.75
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-POD",
+            "blank_index": 0,
+            "dims_mm": [
+              22,
+              68,
+              25.4
+            ]
+          },
+          {
+            "op": "line_catalogue",
+            "bom_id": "BOM-F-HS",
+            "rate_ref": "R-E-HS-SKV",
+            "evidence": "Catalogue reference",
+            "note": "Copper skived catalogue heatsink"
+          },
+          {
+            "op": "add_machining_allowance",
+            "bom_id": "BOM-F-HS-SEC",
+            "eng_ids": [
+              "H67-A-HS-01"
+            ],
+            "machine": "cnc_3axis",
+            "minutes": 10,
+            "note": "Secondary machining for 4 clamp-screw holes and flange interface (Assumed minutes)"
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "family": "C",
+        "name": "B-base + aluminium catalogue heatsink 54x54x25 (thermal review required)",
+        "ops": [
+          {
+            "op": "machine_rate_base",
+            "machine": "cnc_3axis",
+            "value_myr": 167.13,
+            "basis": "R-E-CNC-CN midpoint USD 40/h"
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-SHELL",
+            "blank_index": 0,
+            "dims_mm": [
+              126,
+              96,
+              34.925
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-HS",
+            "blank_index": 0,
+            "dims_mm": [
+              58,
+              58,
+              31.75
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-POD",
+            "blank_index": 0,
+            "dims_mm": [
+              22,
+              68,
+              25.4
+            ]
+          },
+          {
+            "op": "line_catalogue",
+            "bom_id": "BOM-F-HS",
+            "rate_ref": "R-E-HS-ATS",
+            "evidence": "Catalogue reference",
+            "note": "Aluminium catalogue heatsink"
+          },
+          {
+            "op": "add_machining_allowance",
+            "bom_id": "BOM-F-HS-SEC",
+            "eng_ids": [
+              "H67-A-HS-01"
+            ],
+            "machine": "cnc_3axis",
+            "minutes": 10,
+            "note": "Secondary machining (Assumed minutes)"
+          }
+        ]
+      },
+      {
+        "id": "C3",
+        "family": "C",
+        "name": "B-base + extruded catalogue enclosure 120x103x30.5 (envelope review required)",
+        "ops": [
+          {
+            "op": "machine_rate_base",
+            "machine": "cnc_3axis",
+            "value_myr": 167.13,
+            "basis": "R-E-CNC-CN midpoint USD 40/h"
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-SHELL",
+            "blank_index": 0,
+            "dims_mm": [
+              126,
+              96,
+              34.925
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-HS",
+            "blank_index": 0,
+            "dims_mm": [
+              58,
+              58,
+              31.75
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-POD",
+            "blank_index": 0,
+            "dims_mm": [
+              22,
+              68,
+              25.4
+            ]
+          },
+          {
+            "op": "line_catalogue",
+            "bom_id": "BOM-F-SHELL",
+            "rate_ref": "R-E-ENC-HAMMOND",
+            "evidence": "Catalogue reference",
+            "note": "Extruded catalogue enclosure"
+          },
+          {
+            "op": "add_machining_allowance",
+            "bom_id": "BOM-F-SHELL-SEC",
+            "eng_ids": [
+              "H67-S-SHELL-01"
+            ],
+            "machine": "cnc_3axis",
+            "minutes": 45,
+            "note": "Secondary machining: 7 louver slots, RF window seat, vent ports, pod aperture, mounting (Assumed minutes)"
+          }
+        ]
+      },
+      {
+        "id": "C4",
+        "family": "C",
+        "name": "B-base + representative PZT harvester PPA-1011 (envelope and tuning review required)",
+        "ops": [
+          {
+            "op": "machine_rate_base",
+            "machine": "cnc_3axis",
+            "value_myr": 167.13,
+            "basis": "R-E-CNC-CN midpoint USD 40/h"
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-SHELL",
+            "blank_index": 0,
+            "dims_mm": [
+              126,
+              96,
+              34.925
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-HS",
+            "blank_index": 0,
+            "dims_mm": [
+              58,
+              58,
+              31.75
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-POD",
+            "blank_index": 0,
+            "dims_mm": [
+              22,
+              68,
+              25.4
+            ]
+          },
+          {
+            "op": "line_catalogue",
+            "bom_id": "BOM-E-PZT",
+            "rate_ref": "R-E-PZT-PPA1011",
+            "evidence": "Catalogue reference (snippet)",
+            "note": "Representative encapsulated harvester"
+          }
+        ]
+      },
+      {
+        "id": "C5",
+        "family": "C",
+        "name": "B-base + C1 + C3 + C4",
+        "ops": [
+          {
+            "op": "machine_rate_base",
+            "machine": "cnc_3axis",
+            "value_myr": 167.13,
+            "basis": "R-E-CNC-CN midpoint USD 40/h"
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-SHELL",
+            "blank_index": 0,
+            "dims_mm": [
+              126,
+              96,
+              34.925
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-HS",
+            "blank_index": 0,
+            "dims_mm": [
+              58,
+              58,
+              31.75
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-POD",
+            "blank_index": 0,
+            "dims_mm": [
+              22,
+              68,
+              25.4
+            ]
+          },
+          {
+            "op": "line_catalogue",
+            "bom_id": "BOM-F-HS",
+            "rate_ref": "R-E-HS-SKV",
+            "evidence": "Catalogue reference",
+            "note": "Copper skived catalogue heatsink"
+          },
+          {
+            "op": "add_machining_allowance",
+            "bom_id": "BOM-F-HS-SEC",
+            "eng_ids": [
+              "H67-A-HS-01"
+            ],
+            "machine": "cnc_3axis",
+            "minutes": 10,
+            "note": "Secondary machining for 4 clamp-screw holes and flange interface (Assumed minutes)"
+          },
+          {
+            "op": "line_catalogue",
+            "bom_id": "BOM-F-SHELL",
+            "rate_ref": "R-E-ENC-HAMMOND",
+            "evidence": "Catalogue reference",
+            "note": "Extruded catalogue enclosure"
+          },
+          {
+            "op": "add_machining_allowance",
+            "bom_id": "BOM-F-SHELL-SEC",
+            "eng_ids": [
+              "H67-S-SHELL-01"
+            ],
+            "machine": "cnc_3axis",
+            "minutes": 45,
+            "note": "Secondary machining: 7 louver slots, RF window seat, vent ports, pod aperture, mounting (Assumed minutes)"
+          },
+          {
+            "op": "line_catalogue",
+            "bom_id": "BOM-E-PZT",
+            "rate_ref": "R-E-PZT-PPA1011",
+            "evidence": "Catalogue reference (snippet)",
+            "note": "Representative encapsulated harvester"
+          }
+        ]
+      },
+      {
+        "id": "C6",
+        "family": "C",
+        "name": "B-base + C2 + C3 + C4",
+        "ops": [
+          {
+            "op": "machine_rate_base",
+            "machine": "cnc_3axis",
+            "value_myr": 167.13,
+            "basis": "R-E-CNC-CN midpoint USD 40/h"
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-SHELL",
+            "blank_index": 0,
+            "dims_mm": [
+              126,
+              96,
+              34.925
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-HS",
+            "blank_index": 0,
+            "dims_mm": [
+              58,
+              58,
+              31.75
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-POD",
+            "blank_index": 0,
+            "dims_mm": [
+              22,
+              68,
+              25.4
+            ]
+          },
+          {
+            "op": "line_catalogue",
+            "bom_id": "BOM-F-HS",
+            "rate_ref": "R-E-HS-ATS",
+            "evidence": "Catalogue reference",
+            "note": "Aluminium catalogue heatsink"
+          },
+          {
+            "op": "add_machining_allowance",
+            "bom_id": "BOM-F-HS-SEC",
+            "eng_ids": [
+              "H67-A-HS-01"
+            ],
+            "machine": "cnc_3axis",
+            "minutes": 10,
+            "note": "Secondary machining (Assumed minutes)"
+          },
+          {
+            "op": "line_catalogue",
+            "bom_id": "BOM-F-SHELL",
+            "rate_ref": "R-E-ENC-HAMMOND",
+            "evidence": "Catalogue reference",
+            "note": "Extruded catalogue enclosure"
+          },
+          {
+            "op": "add_machining_allowance",
+            "bom_id": "BOM-F-SHELL-SEC",
+            "eng_ids": [
+              "H67-S-SHELL-01"
+            ],
+            "machine": "cnc_3axis",
+            "minutes": 45,
+            "note": "Secondary machining: 7 louver slots, RF window seat, vent ports, pod aperture, mounting (Assumed minutes)"
+          },
+          {
+            "op": "line_catalogue",
+            "bom_id": "BOM-E-PZT",
+            "rate_ref": "R-E-PZT-PPA1011",
+            "evidence": "Catalogue reference (snippet)",
+            "note": "Representative encapsulated harvester"
+          }
+        ]
+      },
+      {
+        "id": "CX",
+        "family": "C-concept",
+        "name": "B-base with piezo channel removed: CHANGES THE HYBRID HARVESTING CONCEPT; not functionally equivalent; information only",
+        "ops": [
+          {
+            "op": "machine_rate_base",
+            "machine": "cnc_3axis",
+            "value_myr": 167.13,
+            "basis": "R-E-CNC-CN midpoint USD 40/h"
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-SHELL",
+            "blank_index": 0,
+            "dims_mm": [
+              126,
+              96,
+              34.925
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-HS",
+            "blank_index": 0,
+            "dims_mm": [
+              58,
+              58,
+              31.75
+            ]
+          },
+          {
+            "op": "blank_dims",
+            "fab_id": "FAB-POD",
+            "blank_index": 0,
+            "dims_mm": [
+              22,
+              68,
+              25.4
+            ]
+          },
+          {
+            "op": "exclude_line",
+            "bom_id": "BOM-E-PZT"
+          },
+          {
+            "op": "exclude_line",
+            "bom_id": "BOM-F-PIEZOMECH"
+          },
+          {
+            "op": "exclude_line",
+            "bom_id": "BOM-E-LTC3588"
+          }
+        ]
+      }
+    ]
+  },
+  "cp2_inputs": {
+    "status": "CP2 inputs, 15 Dec 2026. All editable. 'Assumed' values are provisional assumptions without evidence (Director instruction, CP2 authorisation section 5). Legacy-synthetic manufacturer inputs are Director-approved provisional values (15 Dec 2026). Nothing here is a quotation, a verified procurement price or a market finding.",
+    "manufacturing": {
+      "scenario_id": "A",
+      "reference_batch": 100,
+      "warranty_allowance_myr_per_unit": null
+    },
+    "contingency": {
+      "risk_base_buckets": [
+        "published_price_unverified",
+        "unresolved_allowance"
+      ],
+      "sensitivity_rates": [
+        0.25,
+        0.5
+      ],
+      "headline_includes_contingency": false
+    },
+    "commercial": {
+      "selling_price_myr": 1100.0,
+      "distributor_margin": 0.15,
+      "target_contribution_margins": [
+        0.2,
+        0.3,
+        0.4
+      ],
+      "target_manufacturing_cost_myr": null,
+      "commercial_target_price_myr": null
+    },
+    "manufacturer": {
+      "initial_investment_myr": 100000.0,
+      "annual_fixed_overhead_myr": 20000.0,
+      "annual_sales_units": [
+        100,
+        200,
+        400,
+        600,
+        800
+      ],
+      "discount_rate": 0.08
+    },
+    "deployment": {
+      "case_id": "pilot",
+      "cases": {
+        "pilot": {
+          "node_mode": "explicit",
+          "explicit_nodes": 12,
+          "length_km": null,
+          "spacing_m": null,
+          "sides": 1,
+          "gateway_mode": "explicit",
+          "explicit_gateways": 1,
+          "topology": "shared",
+          "coverage_km": null,
+          "capacity_nodes": null,
+          "redundant_gateways": 0
+        },
+        "corridor_example": {
+          "node_mode": "ceil",
+          "explicit_nodes": null,
+          "length_km": 5.0,
+          "spacing_m": 50.0,
+          "sides": 1,
+          "gateway_mode": "computed",
+          "explicit_gateways": null,
+          "topology": "shared",
+          "coverage_km": 2.0,
+          "capacity_nodes": 500,
+          "redundant_gateways": 0
+        }
+      },
+      "rates": {
+        "gateway_unit_myr": 1873.96755,
+        "gateway_install_myr": 1500.0,
+        "install_h_per_node": 0.5,
+        "install_crew": 2,
+        "commissioning_h_per_node": 0.25,
+        "traffic_mgmt_myr_per_day": 2000.0,
+        "nodes_per_day": 12,
+        "mobilisation_myr": 1000.0,
+        "labour_rate_myr_per_h": 28.342071999999998
+      }
+    },
+    "opex": {
+      "inspection_visits_per_node_year": 1,
+      "inspection_h_per_visit": 0.25,
+      "inspection_crew": 2,
+      "gateway_backhaul_myr_per_gateway_year": 600.0,
+      "spares_cost_factor": 1.0,
+      "lens_damage_rate_per_node_year": 0.02,
+      "lens_bom_ids": [
+        "BOM-F-PC"
+      ],
+      "lens_labour_h": 0.5,
+      "lens_crew": 2,
+      "reseal_bom_ids": [
+        "BOM-C-ORING",
+        "BOM-F-PTFE"
+      ]
+    },
+    "replacements": [
+      {
+        "id": "RPL-CELL",
+        "asset": "node",
+        "bom_ids": [
+          "BOM-E-CELL"
+        ],
+        "interval_years": 5,
+        "labour_h": 0.5,
+        "crew": 2,
+        "with_reseal": true,
+        "campaign_traffic_mgmt": true
+      },
+      {
+        "id": "RPL-SCAP",
+        "asset": "node",
+        "bom_ids": [
+          "BOM-E-SCAP"
+        ],
+        "interval_years": 10,
+        "labour_h": 0.5,
+        "crew": 2,
+        "with_reseal": true,
+        "campaign_traffic_mgmt": true
+      },
+      {
+        "id": "RPL-GW",
+        "asset": "gateway",
+        "bom_ids": [],
+        "interval_years": 7,
+        "labour_h": 0.0,
+        "crew": 0,
+        "with_reseal": false,
+        "campaign_traffic_mgmt": false
+      }
+    ],
+    "end_of_life": {
+      "node": {
+        "treatment": "disposal",
+        "disposal_myr": 10.0
+      },
+      "gateway": {
+        "treatment": "residual",
+        "disposal_myr": 50.0
+      }
+    },
+    "lifecycle": {
+      "study_years": 10,
+      "real_discount_rate": 0.05,
+      "mode": "real",
+      "inflation": 0.02
+    },
+    "evidence": {
+      "manufacturing.scenario_id": "Director-approved (Section 7 item 4): scenario A default; B/C selectable",
+      "manufacturing.reference_batch": "Director-approved (Section 7 item 1)",
+      "manufacturing.warranty_allowance_myr_per_unit": "Not set (D13). Null = not applied; flagged in outputs",
+      "contingency": "Director-approved sensitivity allowances 25% / 50% of the risk-cost base; not evidence-based standards; headline excludes contingency",
+      "commercial.selling_price_myr": "Original provisional selling-price scenario (Director 13 Dec 2026); not an approved price",
+      "commercial.distributor_margin": "Assumed: proposed term, not agreed (Director-approved default)",
+      "commercial.target_contribution_margins": "Editable policy values for illustration; not evidence",
+      "commercial.commercial_target_price_myr": "Not set: to be determined at the BMC review",
+      "manufacturer": "Legacy-synthetic provisional inputs (VALIDATION_UPDATE/FINANCIAL_SCENARIOS.json origin), Director-approved 15 Dec 2026; 5-year projection, no extrapolation to years 6-10; discount rate 8% (D5)",
+      "deployment.cases.pilot": "Assumed: 12-node explicit pilot matching the SRC-05 TMC demo; 1 gateway Assumed",
+      "deployment.cases.corridor_example": "Illustrative only: 5 km, 50 m spacing (Assumed; no source spacing), coverage 2 km (Assumed; E02 open), capacity 500 nodes (Assumed)",
+      "deployment.rates.gateway_unit_myr": "Catalogue reference (snippet): RAK7289 USD 372-525 midpoint USD 448.50 x 4.1783 (CP1 research; search snippet only)",
+      "deployment.rates.gateway_install_myr": "Assumed",
+      "deployment.rates.install_h_per_node": "Assumed",
+      "deployment.rates.install_crew": "Assumed",
+      "deployment.rates.commissioning_h_per_node": "Assumed",
+      "deployment.rates.traffic_mgmt_myr_per_day": "Assumed (no traffic-management rate found)",
+      "deployment.rates.nodes_per_day": "Assumed",
+      "deployment.rates.mobilisation_myr": "Assumed",
+      "deployment.rates.labour_rate_myr_per_h": "Calculated: CP1 loaded labour basis (DOSM operator mean, Assumed on-cost and overhead) applied to field crews (Assumed)",
+      "opex": "Assumed (all OPEX drivers provisional; no maintenance-rate evidence)",
+      "opex.spares_cost_factor": "Assumed: spares at manufacturer consumed cost x 1.0 (no spare-part price set)",
+      "replacements": "Assumed intervals: cell 5 y (LiFePO4 cycle life not verified), supercapacitor 10 y, gateway 7 y. Replacement only when k x I < study years (D7)",
+      "end_of_life": "Assumed: node disposal RM10 (no node service life defined, so no residual); gateway straight-line residual on the last installation; each asset gets residual OR disposal, never both (D7)",
+      "lifecycle": "D5 5% real, D6 10 years (editable); inflation 2% used only for the nominal-mode equivalence check (Assumed)",
+      "decision_policy": "Editable policy (D11); null thresholds are not set by the Director and evaluate to NEED-MORE-DATA"
+    },
+    "decision_policy": {
+      "status": "CP3 decision policy (15 Dec 2026). Thresholds are editable policy choices, not evidence (D11). A threshold left null cannot be evaluated: the criterion is reported as NEED-MORE-DATA, never as a pass. The engine recommends; the decision is always recorded by a human.",
+      "precedence": "NO-GO (any criterion fails) > NEED-MORE-DATA (any criterion missing, unset or open) > GO (all pass)",
+      "thresholds": {
+        "min_net_energy_mwh_per_day": 0.0,
+        "required_monsoon_reserve_days": null,
+        "min_unit_contribution_myr": 0.0,
+        "min_manufacturer_npv_myr": 0.0,
+        "max_evidence_gap_pct": null,
+        "pilot_capex_budget_myr": null
+      },
+      "engineering_presets": {
+        "base": "target_breeze",
+        "pessimistic": "monsoon"
+      },
+      "evidence_gap": {
+        "numerator_buckets": [
+          "published_price_unverified",
+          "unresolved_allowance"
+        ],
+        "denominator": "Manufacturing cost per unit at the reference batch (consumed cost; excludes contingency and warranty)"
+      },
+      "pessimistic_commercial": {
+        "contingency_rate": 0.5,
+        "note": "Pessimistic manufacturer case = selected scenario + 50% sensitivity allowance on the risk-cost base (Director-approved sensitivity, not a standard)"
+      },
+      "technical_open_items": [
+        {
+          "id": "E01",
+          "register": "VALIDATION_UPDATE/ASSURANCE_REGISTER.md",
+          "item": "ADXL362 range vs >8 g impact threshold",
+          "status": "open"
+        },
+        {
+          "id": "E03",
+          "register": "VALIDATION_UPDATE/ASSURANCE_REGISTER.md",
+          "item": "TEG thickness 3.4 vs 3.8/4.0 mm",
+          "status": "open"
+        },
+        {
+          "id": "E04",
+          "register": "VALIDATION_UPDATE/ASSURANCE_REGISTER.md",
+          "item": "Thermal and piezo yield; PMIC cold start (LTC3108 baseline provisional, D3)",
+          "status": "open"
+        },
+        {
+          "id": "E07",
+          "register": "VALIDATION_UPDATE/ASSURANCE_REGISTER.md",
+          "item": "Battery reserve; self-discharge, temperature and BMS quiescent not modelled",
+          "status": "open"
+        },
+        {
+          "id": "DSC-23",
+          "register": "Verification_Evidence/M2b/cp1",
+          "item": "Costed PZT (S233) is an actuator, not a representative harvester",
+          "status": "open"
+        }
+      ],
+      "physical_gates": [
+        {
+          "id": "E06",
+          "register": "VALIDATION_UPDATE/ASSURANCE_REGISTER.md",
+          "item": "IP67, mounting and structural safety: physical testing and engineering approval",
+          "status": "open",
+          "pilot_treatment": null
+        },
+        {
+          "id": "A-15",
+          "register": "VALIDATION_REGISTER.md",
+          "item": "Mounting concept (M8 into existing perforations) Assumed, not approved",
+          "status": "open",
+          "pilot_treatment": null
+        },
+        {
+          "id": "G7",
+          "register": "VALIDATION_REGISTER.md",
+          "item": "Seals, clamps and mounting: design target only, no seal groove",
+          "status": "open",
+          "pilot_treatment": null
+        },
+        {
+          "id": "E01",
+          "register": "VALIDATION_UPDATE/ASSURANCE_REGISTER.md",
+          "item": "Impact detection threshold vs sensor range",
+          "status": "open",
+          "pilot_treatment": null
+        },
+        {
+          "id": "E02",
+          "register": "VALIDATION_UPDATE/ASSURANCE_REGISTER.md",
+          "item": "LoRa range, mesh, timing and regulatory constraints",
+          "status": "open",
+          "pilot_treatment": null
+        },
+        {
+          "id": "P01",
+          "register": "VALIDATION_UPDATE/ASSURANCE_REGISTER.md",
+          "item": "No prototype has been built or validated",
+          "status": "open",
+          "pilot_treatment": null
+        },
+        {
+          "id": "AUTHORITY",
+          "register": "none (not yet registered)",
+          "item": "Highway authority / concessionaire approval, site permits and road-safety review for any roadside installation",
+          "status": "open",
+          "pilot_treatment": null
+        }
+      ],
+      "sensitivity": {
+        "factors": [
+          0.5,
+          1.5
+        ],
+        "drivers": [
+          {
+            "id": "traffic_management",
+            "path": [
+              "deployment",
+              "rates",
+              "traffic_mgmt_myr_per_day"
+            ],
+            "label": "Traffic management rate (Assumed)"
+          },
+          {
+            "id": "labour_rate",
+            "path": [
+              "deployment",
+              "rates",
+              "labour_rate_myr_per_h"
+            ],
+            "label": "Field labour rate (Calculated from Assumed basis)"
+          },
+          {
+            "id": "gateway_unit",
+            "path": [
+              "deployment",
+              "rates",
+              "gateway_unit_myr"
+            ],
+            "label": "Gateway unit price (snippet)"
+          },
+          {
+            "id": "gateway_backhaul",
+            "path": [
+              "opex",
+              "gateway_backhaul_myr_per_gateway_year"
+            ],
+            "label": "Gateway backhaul (Assumed)"
+          },
+          {
+            "id": "inspection_time",
+            "path": [
+              "opex",
+              "inspection_h_per_visit"
+            ],
+            "label": "Inspection time (Assumed)"
+          },
+          {
+            "id": "lens_damage_rate",
+            "path": [
+              "opex",
+              "lens_damage_rate_per_node_year"
+            ],
+            "label": "Lens damage rate (Assumed)"
+          },
+          {
+            "id": "selling_price",
+            "path": [
+              "commercial",
+              "selling_price_myr"
+            ],
+            "label": "Selling price (provisional)"
+          }
+        ]
+      },
+      "conventional_alternatives": {
+        "treatment": "qualitative only",
+        "reason": "No comparable, dated cost evidence for conventional alternatives at equivalent service scope (F02). Legacy grid/solar LCC values are regression fixtures only (F07); no cost comparison is made.",
+        "items": [
+          {
+            "id": "ALT-PASSIVE",
+            "name": "Passive reflective delineators (no power, no data)",
+            "comparison": "qualitative",
+            "cost_evidence": null
+          },
+          {
+            "id": "ALT-SOLAR",
+            "name": "Solar-powered active delineators / studs",
+            "comparison": "qualitative",
+            "cost_evidence": null
+          },
+          {
+            "id": "ALT-GRID",
+            "name": "Grid-powered roadside lighting or signalling",
+            "comparison": "qualitative",
+            "cost_evidence": null
+          }
+        ]
+      }
+    }
+  },
+  "risk_register": [
+    {
+      "id": "RR-01",
+      "risk": "Machining cycle times and setup hours are Assumed engineering estimates",
+      "lines": [
+        "BOM-F-*"
+      ],
+      "treatment": "scenario_sensitivity",
+      "scenarios": [
+        "B5",
+        "B-bound"
+      ],
+      "in_contingency_base": false,
+      "note": "Calculated lines are excluded from the contingency base to avoid double counting with the B scenarios"
+    },
+    {
+      "id": "RR-02",
+      "risk": "Machine-hour rate is a US outsourced rate; no Malaysian rate found",
+      "lines": [
+        "BOM-F-*"
+      ],
+      "treatment": "scenario_sensitivity",
+      "scenarios": [
+        "B1",
+        "B-bound"
+      ],
+      "in_contingency_base": false
+    },
+    {
+      "id": "RR-03",
+      "risk": "Al and Cu stock priced from US retail plate; no Malaysian plate price",
+      "lines": [
+        "BOM-F-SHELL",
+        "BOM-F-POD",
+        "BOM-F-HS",
+        "BOM-F-PIEZOMECH"
+      ],
+      "treatment": "scenario_sensitivity",
+      "scenarios": [
+        "B3",
+        "B4",
+        "B-bound"
+      ],
+      "in_contingency_base": false
+    },
+    {
+      "id": "RR-04",
+      "risk": "Plate thickness exceeds finished heights (material yield)",
+      "lines": [
+        "BOM-F-SHELL",
+        "BOM-F-POD",
+        "BOM-F-HS"
+      ],
+      "treatment": "scenario_sensitivity",
+      "scenarios": [
+        "B2"
+      ],
+      "in_contingency_base": false
+    },
+    {
+      "id": "RR-05",
+      "risk": "Prices seen only in search snippets",
+      "lines": "evidence = Catalogue reference (snippet)",
+      "treatment": "contingency_base",
+      "scenarios": [],
+      "in_contingency_base": true
+    },
+    {
+      "id": "RR-06",
+      "risk": "Placeholder allowances and Assumed procurement lines (passives, harness, adhesives, packaging, transformer, BMS, shipping, LED and insert proxies)",
+      "lines": "evidence = Assumed / Pending validation; inbound shipping",
+      "treatment": "contingency_base",
+      "scenarios": [],
+      "in_contingency_base": true
+    },
+    {
+      "id": "RR-07",
+      "risk": "PZT S233 is an actuator, not a representative harvester (DSC-23)",
+      "lines": [
+        "BOM-E-PZT"
+      ],
+      "treatment": "scenario_and_discrepancy",
+      "scenarios": [
+        "C4"
+      ],
+      "in_contingency_base": true,
+      "note": "Snippet-priced, so its current price is already in the contingency base; C4 is an engineering-review alternative, not a risk allowance"
+    },
+    {
+      "id": "RR-08",
+      "risk": "S233 volume breaks unsupported for that part",
+      "lines": [
+        "BOM-E-PZT"
+      ],
+      "treatment": "disclosed_sensitivity",
+      "scenarios": [],
+      "in_contingency_base": true,
+      "quantified": "+RM1,065.47/unit at B>=100 at list price (CP1 refinement)"
+    },
+    {
+      "id": "RR-09",
+      "risk": "Catalogue heatsink/enclosure alternatives do not conform to the frozen envelope or materials (DSC-24)",
+      "lines": [
+        "BOM-F-HS",
+        "BOM-F-SHELL"
+      ],
+      "treatment": "engineering_review",
+      "scenarios": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6"
+      ],
+      "in_contingency_base": false
+    },
+    {
+      "id": "RR-10",
+      "risk": "Deployment, OPEX, replacement and end-of-life rates are provisional assumptions",
+      "lines": "cp2_inputs.deployment / opex / replacements / end_of_life",
+      "treatment": "capex_contingency_sensitivity",
+      "scenarios": [],
+      "in_contingency_base": "concessionaire CAPEX provisional lines",
+      "note": "25% / 50% sensitivity on provisional CAPEX lines; OPEX and replacement assumptions disclosed, not contingency-loaded"
+    },
+    {
+      "id": "RR-11",
+      "risk": "FX dated 14 Dec 2026",
+      "lines": "foreign-currency rates",
+      "treatment": "disclosed",
+      "scenarios": [],
+      "in_contingency_base": false
+    },
+    {
+      "id": "RR-12",
+      "risk": "Tax/duty applicability (D9)",
+      "lines": "all purchased lines",
+      "treatment": "excluded_from_base_disclosed",
+      "scenarios": [],
+      "in_contingency_base": false
+    }
+  ],
+  "legacy_fixtures": {
+    "note": "Historical synthetic regression fixtures only (VALIDATION_UPDATE/FINANCIAL_SCENARIOS.json). Never used as base inputs.",
+    "lcc": [
+      {
+        "id": "legacy_lcc",
+        "capex": 121297.0,
+        "annual_opex": 6500.0,
+        "replacement_cost": 6000.0,
+        "replacement_interval": 4,
+        "disposal": 1000.0,
+        "rate": 0.05,
+        "years": 10,
+        "expected": 181099.44
+      },
+      {
+        "id": "grid",
+        "capex": 150000.0,
+        "annual_opex": 8000.0,
+        "replacement_cost": 0.0,
+        "replacement_interval": null,
+        "disposal": 1000.0,
+        "rate": 0.05,
+        "years": 10,
+        "expected": 212387.79
+      },
+      {
+        "id": "solar",
+        "capex": 110000.0,
+        "annual_opex": 7500.0,
+        "replacement_cost": 10000.0,
+        "replacement_interval": 4,
+        "disposal": 1000.0,
+        "rate": 0.05,
+        "years": 10,
+        "expected": 183522.34
+      }
+    ],
+    "capex": [
+      {
+        "id": "capex_1100",
+        "price": 1100.0,
+        "nodes": 100,
+        "other": 22000.0,
+        "uplift": 0.1,
+        "expected": 145200.0
+      },
+      {
+        "id": "capex_882_70",
+        "price": 882.7,
+        "nodes": 100,
+        "other": 22000.0,
+        "uplift": 0.1,
+        "expected": 121297.0
+      }
+    ],
+    "npv": [
+      {
+        "id": "npv_706_16",
+        "price": 1100.0,
+        "margin": 0.15,
+        "unit_cost": 706.16,
+        "sales": [
+          100,
+          200,
+          400,
+          600,
+          800
+        ],
+        "fixed": 20000.0,
+        "investment": 100000.0,
+        "rate": 0.08,
+        "expected": 178755.87
+      },
+      {
+        "id": "npv_751_16",
+        "price": 1100.0,
+        "margin": 0.15,
+        "unit_cost": 751.16,
+        "sales": [
+          100,
+          200,
+          400,
+          600,
+          800
+        ],
+        "fixed": 20000.0,
+        "investment": 100000.0,
+        "rate": 0.08,
+        "expected": 108237.37
+      }
+    ],
+    "tolerance_myr": 0.005
+  }
+}

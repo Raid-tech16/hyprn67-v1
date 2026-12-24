@@ -1,0 +1,53 @@
+{
+  "dataset": "HYPRN-67 engineering presets and source-stated reference values",
+  "revision": "M2a-r1",
+  "date": "2026-12-14",
+  "source": "SRC-03 (GATHER INFO 10122026.pdf) pp.3, 5-9, 26. Values are source-stated, not measured.",
+  "presets": {
+    "target_breeze": {"label": "Target Breeze (Default)", "page": "p.5", "inputs": {"T_rail": 58.0, "T_air": 33.0, "h": 11.5, "t_sun": 5.0}},
+    "dead_still": {"label": "Dead-Still Traffic Jam", "page": "p.5", "inputs": {"T_rail": 58.0, "T_air": 33.0, "h": 8.0, "t_sun": 5.0}},
+    "slipstream": {"label": "Active Expressway Slipstream", "page": "p.5", "inputs": {"T_rail": 58.0, "T_air": 33.0, "h": 20.0, "t_sun": 5.0}},
+    "monsoon": {"label": "Monsoon Overcast Day", "page": "p.5", "inputs": {"T_rail": 36.0, "T_air": 28.0, "h": 12.0, "t_sun": 1.0}},
+    "ptfe_short": {"label": "Al-to-Al short-circuit demo (defaults, t_PTFE = 0)", "page": "p.5", "inputs": {"t_PTFE": 0.0}}
+  },
+  "comparison_method": "Each stated value is compared three ways: (1) rounds-to-stated: the full-precision result rounded to the number of decimals printed in the source equals the stated value; (2) half-unit: |result - stated| <= 0.5 x 10^-d (equivalent to 1, shown for transparency); (3) the approved acceptance tolerance |result - stated| <= 0.01. A value failing (1) is examined to see whether it is explained by the source rounding an upstream quantity before printing (rounding-consistent) or is a genuine discrepancy.",
+  "source_stated_values": [
+    {"case": "target_breeze", "key": "dT_TEG", "stated": 8.05, "decimals": 2, "page": "p.5, p.9, p.26"},
+    {"case": "target_breeze", "key": "P_TEG", "stated": 9.53, "decimals": 2, "page": "p.5, p.9, p.16"},
+    {"case": "target_breeze", "key": "E_TEG_day", "stated": 30.99, "decimals": 2, "page": "p.26"},
+    {"case": "target_breeze", "key": "E_in", "stated": 33.33, "decimals": 2, "page": "p.5, p.26"},
+    {"case": "target_breeze", "key": "E_net", "stated": 9.52, "decimals": 2, "page": "p.5, p.9"},
+    {"case": "target_breeze", "key": "margin_pct", "stated": 40.0, "decimals": 1, "page": "p.5, p.9, p.26"},
+    {"case": "target_breeze", "key": "R_PTFE", "stated": 9.52, "decimals": 2, "page": "p.3, p.17"},
+    {"case": "target_breeze", "key": "E_batt_usable", "stated": 3360, "decimals": 0, "page": "p.8, p.18, p.27"},
+    {"case": "target_breeze", "key": "N_monsoon", "stated": 141.1, "decimals": 1, "page": "p.5, p.8, p.27"},
+    {"case": "target_breeze", "key": "t_maint_hr", "stated": 134.4, "decimals": 1, "page": "p.5, p.8, p.27"},
+    {"case": "target_breeze", "key": "t_emerg_hr", "stated": 104.0, "decimals": 1, "page": "p.5, p.8, p.27"},
+    {"case": "target_breeze", "key": "derived.t_maint_days", "stated": 5.6, "decimals": 1, "page": "p.5"},
+    {"case": "target_breeze", "key": "derived.t_emerg_days", "stated": 4.3, "decimals": 1, "page": "p.5"},
+    {"case": "target_breeze", "key": "eye_candela_pct", "stated": 93.5, "decimals": 1, "page": "p.9, p.26"},
+    {"case": "target_breeze", "key": "tir_axial_gain", "stated": 58.4, "decimals": 1, "page": "p.2, p.7"},
+    {"case": "target_breeze", "key": "normal_force_reduction_pct", "stated": 69.1, "decimals": 1, "page": "p.7, p.9, p.26"},
+    {"case": "target_breeze", "key": "W_HS", "stated": 50, "decimals": 0, "page": "p.1 (50 x 50 mm heatsink)"},
+    {"case": "target_breeze", "key": "Z_stack", "stated": 37.6, "decimals": 1, "page": "p.3 (heatsink top Z = 37.6)"},
+    {"case": "target_breeze", "key": "Z_clearance", "stated": 2.4, "decimals": 1, "page": "p.3 (2.4 mm front clearance)"},
+    {"case": "target_breeze", "key": "Z_shadow", "stated": 43.0, "decimals": 1, "page": "p.3, p.7"},
+    {"case": "dead_still", "key": "dT_TEG", "stated": 6.42, "decimals": 2, "page": "p.5"},
+    {"case": "dead_still", "key": "P_TEG", "stated": 6.06, "decimals": 2, "page": "p.5"},
+    {"case": "dead_still", "key": "E_net", "stated": -1.77, "decimals": 2, "page": "p.5"},
+    {"case": "dead_still", "key": "margin_pct", "stated": -7.4, "decimals": 1, "page": "p.5"},
+    {"case": "slipstream", "key": "dT_TEG", "stated": 10.69, "decimals": 2, "page": "p.5"},
+    {"case": "slipstream", "key": "P_TEG", "stated": 16.81, "decimals": 2, "page": "p.5"},
+    {"case": "slipstream", "key": "E_net", "stated": 33.18, "decimals": 2, "page": "p.5"},
+    {"case": "slipstream", "key": "margin_pct", "stated": 139.3, "decimals": 1, "page": "p.5"},
+    {"case": "monsoon", "key": "dT_TEG", "stated": 2.64, "decimals": 2, "page": "p.5"},
+    {"case": "monsoon", "key": "P_TEG", "stated": 1.03, "decimals": 2, "page": "p.5"},
+    {"case": "monsoon", "key": "E_net", "stated": -20.80, "decimals": 2, "page": "p.5"},
+    {"case": "ptfe_short", "key": "R_PTFE", "stated": 0.0143, "decimals": 4, "page": "p.5, p.8"},
+    {"case": "ptfe_short", "key": "dT_TEG", "stated": 0.22, "decimals": 2, "page": "p.5"},
+    {"case": "ptfe_short", "key": "P_TEG", "stated": 0.007, "decimals": 3, "page": "p.5"}
+  ],
+  "m0_hand_checks": [
+    {"case": "monsoon", "key": "derived.reserve_scenario_days", "value": 161.5, "decimals": 1, "label": "Calculated (M0 planning hand check, VALIDATION_REGISTER E07-a): 3,360 / 20.80. Not a source-stated figure."}
+  ]
+}

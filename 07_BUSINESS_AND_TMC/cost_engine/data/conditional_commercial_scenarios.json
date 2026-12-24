@@ -1,0 +1,43 @@
+{
+  "config": "HYPRN-67 conditional commercial scenario configuration",
+  "version": "M6-CP1-1",
+  "date": "2026-12-19",
+  "status": "Conditional. Director-supplied BMC discussion assumptions, subject to final commercial approval. Not an approved price, not an achieved manufacturing cost, not a market finding.",
+  "authority": "Director decision D1, M6 CP1 authorisation (19 Dec 2026). Kept separate from hyprn67_financial_dataset.json, which is unchanged: the verified default manufacturing assumptions and the RM1,100 baseline scenario are not overwritten.",
+  "use": "Read by the website adapter (js/integration/financial.js). The figures are passed as inputs to the existing M2b engine functions (manufacturerFinancials, targetCosting); no formula is evaluated from this file. Derived values are never stored here.",
+  "scenarios": [
+    {
+      "id": "BMC-TARGET-1",
+      "label": "Commercial target scenario",
+      "kind": "conditional_target",
+      "provenance": {
+        "source": "Director (M6 CP1, decision D1): BMC discussion assumptions",
+        "earlier_record": "RM1,500 selling price and RM1,020 target manufacturing cost first recorded as provisional BMC discussion figures at M2b closure (PROJECT_STATUS decisions log, 15 Dec 2026)",
+        "evidence": "assumed",
+        "approval": "Subject to final commercial approval"
+      },
+      "inputs": {
+        "target_selling_price_myr": 1500,
+        "distributor_margin": 0.15,
+        "target_manufacturing_cost_myr": 1020,
+        "initial_investment_myr": 100000,
+        "annual_fixed_operating_cost_myr": 20000,
+        "annual_sales_units": [100, 200, 400, 600, 800]
+      },
+      "inherited": {
+        "discount_rate": "cp2_inputs.manufacturer.discount_rate (effective value of the current session inputs; used for NPV and discounted payback only)"
+      },
+      "illustrative": ["annual_sales_units"],
+      "proposed_terms": ["distributor_margin: proposed Gentari term, not agreed"],
+      "exclusions": [
+        "Warranty allowance is unset (D13) and is not included in the target unit cost",
+        "Contingency is excluded, as in the current-estimate headline cost",
+        "Pre-tax: no corporate tax, SST or import duty treatment",
+        "No financing, interest or working capital",
+        "Recurring revenue (subscription, usage fees, licensing) is excluded (D7, D14); equity is not revenue",
+        "Sales volumes are illustrative, not a demand forecast"
+      ],
+      "not_achieved": "The target manufacturing cost is a commercial target. It does not replace the current estimated manufacturing cost, and the required cost reduction has not been achieved or validated."
+    }
+  ]
+}

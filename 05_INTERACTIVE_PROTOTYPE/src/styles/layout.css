@@ -1,0 +1,198 @@
+/* Layout: section kinds (hybrid viewport), content wrap, module header, arrival composition. */
+.wrap { width: 100%; max-width: var(--content-max); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* main starts below the nav bar, so every section, Arrival included, opens at the same place: the top
+   of the visible frame (scroll-padding-top = nav height). */
+main { display: block; padding-top: var(--nav-h); background: var(--c-night); }
+
+/* ---- section kinds ----
+   immersive: one frame tall (viewport minus nav bar minus presenter bar), so the composition fits the
+     visible frame when the section is reached by link, key or snap; content may still grow past it
+     (never clipped)
+   functional: natural document flow, height from content */
+.sec { position: relative; padding-block: var(--section-pad); background: var(--bg); color: var(--text); }
+.sec--immersive { min-height: var(--frame-h); display: grid; align-content: center; padding-block: var(--imm-pad); }
+.sec--functional { padding-top: calc(var(--section-pad) * 0.8); }
+.sec + .sec { border-top: var(--hair) solid var(--rule); }
+.sec--immersive + .sec, .sec + .sec--immersive { border-top: 0; }
+
+/* 18 degree hairline divider (signature motif) */
+.ramp-rule { position: relative; height: 1px; background: var(--rule); margin-block: var(--sp-5); max-width: 24rem; }
+.ramp-rule::after {
+  content: ""; position: absolute; left: 0; top: 0; width: 3.5rem; height: 1px; background: var(--accent);
+  transform-origin: left center; transform: rotate(calc(var(--ramp-deg) * -1));
+}
+
+/* ---- module header: consistent across all nine sections ---- */
+.mod-head { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-7); }
+.mod-head__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2) var(--sp-4); }
+.mod-head__num { font: 500 var(--t-small) / 1 var(--f-mono); color: var(--accent); letter-spacing: 0.08em; }
+.mod-head__title { max-width: 22ch; }
+.mod-head .t-lead { margin-top: var(--sp-2); }
+
+/* two-column editorial grid used by placeholders and later modules */
+.grid-2 { display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .grid-2 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-8); } }
+
+/* ---- arrival composition ----
+   Copy left, product right; the image bleeds under the copy column and fades out through its mask,
+   so the product reads as one object in the dark rather than a framed picture. */
+.arrival { overflow: hidden; }
+.arrival__inner { display: grid; gap: var(--sp-6); align-items: center; grid-template-columns: minmax(0, 1fr); }
+.arrival__copy { position: relative; z-index: 1; display: grid; gap: var(--sp-4); max-width: 38rem; }
+.arrival__copy .ramp-rule { margin-block: var(--sp-2); }
+.arrival__lead { color: var(--text); }
+.arrival__support { max-width: 34rem; font-size: var(--t-small); line-height: 1.55; color: var(--text-2); }
+.arrival__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-3); }
+.arrival__media { position: relative; margin-inline: calc(var(--gutter) * -1); display: grid; gap: var(--sp-3); }
+.arrival__media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 54% 50%, #000 58%, transparent 100%);
+          mask-image: radial-gradient(ellipse 72% 78% at 54% 50%, #000 58%, transparent 100%); }
+.arrival__evidence { max-width: 40rem; padding-inline: var(--gutter); }
+.arrival__cue { position: absolute; left: var(--gutter); bottom: var(--sp-5); display: none; align-items: center; gap: var(--sp-3);
+  font: 500 var(--t-micro) / 1 var(--f-mono); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-3); text-decoration: none; }
+.arrival__cue:hover { color: var(--text); }
+.arrival__cue-line { position: relative; width: 2.5rem; height: 1px; background: var(--rule); overflow: hidden; }
+.arrival__cue-line::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: translateX(-100%);
+  animation: cue 2.4s var(--ease-in-out) 1.2s infinite; }
+@keyframes cue { 50% { transform: none; } 100% { transform: translateX(100%); } }
+@media (min-width: 900px) {
+  .arrival__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0; }
+  .arrival__media { margin-inline: -16% calc(var(--gutter) * -1); }
+  .arrival__evidence { padding-inline: 16% 0; }
+  .arrival__cue { display: inline-flex; }
+}
+/* wide screens: give the headline room for three lines instead of five */
+@media (min-width: 1600px) {
+  .arrival__inner { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+  .arrival__copy { max-width: 46rem; }
+  .arrival__lead { max-width: 38rem; }
+}
+/* desktop: the headline also follows the frame height, so the whole composition fits 1280 x 720 to
+   1920 x 1080 without shrinking body text; the cue sits in the frame's bottom padding */
+@media (min-width: 900px) {
+  .arrival .t-display { font-size: clamp(2.5rem, min(1.2rem + 3.4vw, var(--frame-h) * 0.09), 5.5rem); }
+  .arrival { padding-bottom: calc(var(--imm-pad) + 1.5rem); }
+  .arrival__cue { bottom: calc(var(--imm-pad) * 0.5); }
+}
+@media (min-width: 900px) and (max-height: 820px) { .arrival__copy { gap: var(--sp-3); } }
+@media (min-width: 900px) and (max-height: 760px) {         /* 1280 x 720: spacing tightens, type does not */
+  .arrival__copy { gap: var(--sp-2); }
+  .arrival__copy .ramp-rule { margin-block: var(--sp-3) var(--sp-1); }   /* the rising accent needs ~18 px above */
+  .arrival__actions { margin-top: var(--sp-2); }
+}
+/* Presentation Mode: the presenter bar's Next replaces the cue */
+html[data-mode="present"] .arrival__cue { display: none; }
+html[data-mode="present"] .arrival { padding-bottom: var(--imm-pad); }
+/* Motion switch: <html data-motion="full|reduce"> is set before first paint from prefers-reduced-motion
+   (?motion=reduce forces the reduced path). Every motion rule below keys on it, so the reduced path can
+   be exercised at runtime. */
+html:not([data-motion="full"]) .arrival__cue-line::after { animation: none; transform: none; }
+
+/* closing scene: a low horizon glow and line so the frame reads as one composition, not an empty page */
+.sec--immersive.horizon { background:
+  linear-gradient(transparent calc(84% - 0.5px), var(--c-rule-dark) calc(84% - 0.5px), var(--c-rule-dark) calc(84% + 0.5px), transparent calc(84% + 0.5px)),
+  radial-gradient(ellipse 60% 26% at 62% 84%, rgb(184 115 58 / 0.10), transparent 70%),
+  var(--c-night); }
+.horizon .placeholder { background: var(--c-night); }   /* the horizon line passes behind the box, never through or under its text */
+
+/* ---- continuity between section kinds ----
+   night (immersive) -> graphite (functional): a short tonal fade instead of a hard edge.
+   graphite -> drawing sheet: the sheet's top-right corner is cut at the 18 degree ramp angle. */
+.sec--immersive.night + .sec--functional:not(.sheet)::before, .journey + .sec--functional:not(.sheet)::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 8rem; pointer-events: none;
+  background: linear-gradient(var(--c-night), transparent);
+}
+.sec--immersive.night + .sec--functional:not(.sheet) > .wrap, .journey + .sec--functional:not(.sheet) > .wrap { position: relative; }   /* content paints above the fade */
+.sec--functional.sheet { clip-path: polygon(0 0, calc(100% - 9.25rem) 0, 100% 3rem, 100% 100%, 0 100%); }  /* 3rem / tan(18 deg) = 9.23rem */
+.sec + .sec.sheet { border-top: 0; }
+.sheet + .sheet { clip-path: none; border-top: var(--hair) solid var(--rule); }
+
+/* ---- entrance: each section's header settles once when it first comes on screen ----
+   Script-only and never under reduced motion; content is focusable and readable throughout.
+   Arrival is on screen at load: its entrance is pure CSS from the first paint (no script wait), and
+   the hero image is never hidden (only a slight settle), so it does not delay the largest paint. */
+html.js[data-motion="full"] .sec:not([data-seen]):not(.arrival) .mod-head > * { opacity: 0; transform: translateY(0.75rem); }
+html.js[data-motion="full"] .sec[data-seen] .mod-head > * { transition: opacity var(--dur-4) var(--ease-out), transform var(--dur-4) var(--ease-out); }
+html.js[data-motion="full"] .sec[data-seen] .mod-head > :nth-child(2) { transition-delay: 60ms; }
+html.js[data-motion="full"] .sec[data-seen] .mod-head > :nth-child(3) { transition-delay: 120ms; }
+html[data-motion="full"] .arrival__copy > * { animation: rise var(--dur-4) var(--ease-out) both; }
+html[data-motion="full"] .arrival__copy > :nth-child(2) { animation-delay: 60ms; }
+html[data-motion="full"] .arrival__copy > :nth-child(3) { animation-delay: 120ms; }
+html[data-motion="full"] .arrival__copy > :nth-child(n+4) { animation-delay: 180ms; }
+html[data-motion="full"] .arrival__media img { animation: settle 1400ms var(--ease-out) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(0.75rem); } }
+@keyframes settle { from { transform: scale(1.015); } }
+html:not(.js) [data-requires-js] { display: none !important; }
+
+/* ---- journey: one visual stage across Arrival and Dark to Signal ----
+   --p (0..1) comes from js/ui/journey.js (scroll position between the two anchors), so every state is
+   reversible and a direct link lands on the right state at once. Two presentations of the same scene:
+   A. live journey (desktop, motion allowed, script): sticky stage, scroll-driven;
+   B. static storytelling composition (narrow screens, reduced motion, no script): the Story scene shows
+      the finished state (p = 1) as a still composition behind or below its text. */
+.journey { position: relative; --p: 0; background: var(--c-night); }
+.journey__stage, [data-journey-note] { display: none; }
+.journey > .sec { background: transparent; z-index: 1; }
+.journey__stage { z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
+/* the scene settles into the night tone at its lower edge, so the exit into Product Explorer has no seam */
+.journey__stage::after { content: ""; position: absolute; inset: auto 0 0; height: 16%; background: linear-gradient(transparent, var(--c-night)); }
+.stage__product { position: absolute; aspect-ratio: 16 / 9; object-fit: cover;
+  /* tighter than Arrival's mask: the render backdrop equals the night tone, so at p = 0 the two are
+     indistinguishable, and over the road glow no backdrop edge shows */
+  -webkit-mask-image: radial-gradient(ellipse 46% 60% at 55% 50%, #000 62%, transparent 100%);
+          mask-image: radial-gradient(ellipse 46% 60% at 55% 50%, #000 62%, transparent 100%); }
+/* live 3D layer (CP3): the shared renderer's canvas, drawn into the product's rect. The high-quality
+   still stays in front at rest (p < 0.02); the live model takes over by p = 0.08 and hands back on the
+   way up. Without data-live (loading, fallback, context lost) the canvas is invisible and the still shows. */
+.stage__live { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: 0; }
+.journey[data-live] .stage__live { opacity: clamp(0, (var(--p) - 0.02) * 16, 1); }
+.journey[data-live] .stage__product { opacity: clamp(0, 1 - (var(--p) - 0.02) * 16, 1); }
+/* environment: studio light gives way to the road; lines draw in, lamps light along the guardrail */
+.stage__studio { position: absolute; inset: 0;
+  background: radial-gradient(ellipse 42% 55% at 68% 46%, rgb(200 204 209 / 0.07), transparent 70%),
+              linear-gradient(transparent 78%, rgb(200 204 209 / 0.03) 78%, transparent 92%);
+  opacity: clamp(0, 1 - (var(--p) - 0.1) * 2.2, 1); }
+.stage__road { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: clamp(0, (var(--p) - 0.18) * 2.2, 1); }
+.road__lines line, .road__rail line[pathLength] { stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, (var(--p) - 0.22) * 1.7, 1)); }
+.road__lane { opacity: clamp(0, (var(--p) - 0.5) * 3, 0.6); }
+.road__lamps > g { opacity: clamp(0, (var(--p) - 0.62 - var(--i) * 0.05) * 7, 1); }
+
+/* A. live journey */
+@media (min-width: 900px) {
+  html.js[data-motion="full"] .journey__stage { display: block; position: sticky; top: var(--nav-h); height: var(--frame-h); }
+  /* Arrival slides up over the stage (rather than a negative margin on the stage itself: sticky keeps
+     the margin box inside the journey, so this way the stage leaves exactly when the journey ends) */
+  html.js[data-motion="full"] .journey > .arrival { margin-top: calc(var(--frame-h) * -1); }
+  html.js[data-motion="full"] [data-journey-note] { display: block; }
+  /* product: the same still, handed from the Arrival layout to the stage once measured */
+  html.js[data-motion="full"] .stage__product { left: 0; top: 0; width: var(--pw, 50%); transform-origin: 0 0; will-change: transform; visibility: hidden; }
+  html.js[data-motion="full"] .journey[data-ready] .stage__product { visibility: visible; }
+  html.js[data-motion="full"] .journey[data-ready] .arrival__media img { visibility: hidden; }     /* keeps its box for the caption */
+  html.js[data-motion="full"] .journey .arrival__media img { animation: none; }
+  /* typography: Arrival's copy steps back as the scene changes; the story's title card comes forward */
+  html.js[data-motion="full"] .journey .arrival__copy, html.js[data-motion="full"] .journey .arrival__cue { opacity: clamp(0, 1 - (var(--p) - 0.04) * 3, 1); }
+  html.js[data-motion="full"] .journey .arrival__evidence { opacity: clamp(0, 1 - (var(--p) - 0.02) * 6, 1); }   /* clears before the product passes over it */
+  html.js[data-motion="full"] .journey .story .wrap { opacity: clamp(0, (var(--p) - 0.45) * 3, 1); transform: translateY(calc((1 - clamp(0, (var(--p) - 0.45) * 3, 1)) * 2rem)); }
+  /* M7: the story track's height, reserved before its module loads (STORY_FR in js/content/story.js; S16) */
+  html.js[data-motion="full"] .journey .story { --story-fr: 49.55; min-height: calc(var(--frame-h) * var(--story-fr)); align-content: start; }
+  .journey .story .wrap > * { max-width: 38rem; }
+  .journey .story .t-lead { max-width: 36rem; }
+
+  /* B. static composition, desktop (reduced motion or no script): the finished scene behind the story */
+  html:not([data-motion="full"]) .journey { --p: 1; }
+  html:not([data-motion="full"]) .journey__stage { display: block; position: absolute; inset: auto 0 0; height: var(--frame-h); }
+  html:not([data-motion="full"]) [data-journey-note] { display: block; }
+  html:not([data-motion="full"]) .stage__product { left: 62%; top: 56%; width: 34%; transform: translateY(-50%); }
+}
+/* B. static composition, narrow screens: the finished scene sits below the story text */
+@media (max-width: 899px) {
+  .journey { --p: 1; }
+  .journey .story { padding-bottom: calc(min(62vw, 22rem) + var(--sp-6)); }
+  .journey__stage { display: block; position: absolute; inset: auto 0 0; height: min(62vw, 22rem); }
+  [data-journey-note] { display: block; }
+  .stage__product { left: 26%; top: 54%; width: 70%; transform: translateY(-50%); }
+}
+/* ---- footer ---- */
+.site-foot { padding-block: var(--sp-7); border-top: var(--hair) solid var(--rule); color: var(--text-3); font-size: var(--t-small); }
+.site-foot p { max-width: var(--measure); }
